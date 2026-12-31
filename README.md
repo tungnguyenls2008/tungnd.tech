@@ -61,4 +61,5 @@ from a WSL path).
 - CORS on the Function URL allows `https://tungnd.tech`, `https://www.tungnd.tech`, `http://localhost:4173`.
 - **SES:** domain `tungnd.tech` is verified (DKIM CNAMEs in Route53) and sender is `Tung Nguyen <hello@tungnd.tech>` with Reply-To = visitor email; verification-email address `tungnguyenls2008@gmail.com` is also verified for sandbox sending. Lambda stores `emailSent`, `emailMessageId` and `emailError` on every row and logs outcomes to CloudWatch.
 - **Contact form copy** is plain-language for visitors; technical details live here and in the Stack architecture panel.
+- **Notification email:** SES sends a branded HTML email (plain-text fallback included) built by `infra/lambda/email_template.py` (tracked alongside `infra/lambda/index.py`); design uses inline CSS/table layout for Gmail/Outlook compatibility.
 - Inspect submissions: `aws dynamodb scan --table-name tungnd-contact --profile portfolio --region ap-southeast-1`.
