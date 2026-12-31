@@ -1,0 +1,1005 @@
+/* ==========================================================================
+   Theme system — Classic (default, existing handwritten look) + Digital,
+   Designer and Sketch. All overrides are scoped to html[data-theme="..."]
+   so the Classic theme stays pixel-identical to the original design.
+   ========================================================================== */
+
+/* Theme chooser (shared UI, uses --tc-* tokens per theme) */
+:root {
+  --tc-bg: #fff;
+  --tc-ink: #2d2e5f;
+  --tc-hover: rgba(73, 194, 223, 0.12);
+  --tc-border: rgba(45, 46, 95, 0.16);
+  --tc-active-bg: linear-gradient(135deg, #49c2df, #2ec774);
+  --tc-active-ink: #fff;
+  --tc-shadow: 0 10px 30px rgba(45, 46, 95, 0.18);
+}
+
+.theme-mobile-list a.is-active {
+  background: var(--tc-hover, rgba(73, 194, 223, 0.12));
+  color: var(--t-accent, #2d2e5f) !important;
+  font-weight: 700;
+}
+
+.theme-mobile-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-right: 0.65rem;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   Theme tokens
+   -------------------------------------------------------------------------- */
+html[data-theme='digital'] {
+  --t-bg: #05080f;
+  --t-surface: #0b1424;
+  --t-surface-2: #111c33;
+  --t-header: rgba(5, 8, 15, 0.9);
+  --t-header-shadow: 0 1px 0 rgba(34, 211, 238, 0.18), 0 12px 30px rgba(0, 0, 0, 0.45);
+  --t-ink: #e6f0ff;
+  --t-ink-2: #a8b9d4;
+  --t-muted: #7d8fae;
+  --t-accent: #22d3ee;
+  --t-on-accent: #04121a;
+  --t-border: rgba(34, 211, 238, 0.22);
+  --t-hover: rgba(34, 211, 238, 0.1);
+  --t-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --t-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --t-card-radius: 14px;
+  --t-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 16px 40px rgba(0, 0, 0, 0.4);
+  --t-hero-bg:
+    radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.18), transparent 44%),
+    radial-gradient(circle at 82% 72%, rgba(167, 139, 250, 0.16), transparent 48%),
+    linear-gradient(180deg, #05080f 0%, #0a1326 100%);
+  --t-hero-scrim:
+    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  --t-hero-scrim-size: 44px 44px;
+  --t-hero-title: #e6f0ff;
+  --t-hero-title-shadow: 0 0 30px rgba(34, 211, 238, 0.35);
+  --t-hero-size: clamp(44px, 7.5vw, 112px);
+  --t-heading: #22d3ee;
+  --t-heading-tracking: 0.02em;
+  --t-heading-shadow: 0 0 26px rgba(34, 211, 238, 0.28);
+  --t-section-heading-size: clamp(34px, 4.6vw, 68px);
+  --t-hero-sub: #b9c9e2;
+  --t-btn-primary-bg: linear-gradient(135deg, #22d3ee 0%, #34d399 100%);
+  --t-btn-primary-ink: #04121a;
+  --t-btn-secondary-bg: rgba(167, 139, 250, 0.16);
+  --t-btn-secondary-ink: #c4b5fd;
+  --t-btn-radius: 8px;
+  --t-btn-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+  --t-btn-border: 1px solid rgba(34, 211, 238, 0.35);
+  --t-section-bg: linear-gradient(180deg, rgba(8, 14, 27, 0.85) 0%, rgba(5, 8, 15, 0.95) 100%);
+  --t-contact-bg: linear-gradient(180deg, #070d19 0%, #05080f 100%);
+  --t-badge-bg: rgba(34, 211, 238, 0.08);
+  --t-badge-ink: #8ce9f5;
+  --t-badge-border: rgba(34, 211, 238, 0.28);
+  --t-badge-radius: 6px;
+  --t-track: #101b2f;
+  --t-bar: linear-gradient(90deg, #22d3ee, #34d399);
+  --t-icon-bg: linear-gradient(135deg, #22d3ee, #16738a);
+  --t-icon-ink: #04121a;
+  --t-scroll-bg: linear-gradient(135deg, #22d3ee, #34d399);
+  --t-scroll-ink: #04121a;
+  --t-scroll-radius: 10px;
+  --t-photo-radius: 14px;
+  --tc-bg: rgba(11, 20, 36, 0.96);
+  --tc-ink: #dbe9ff;
+  --tc-hover: rgba(34, 211, 238, 0.14);
+  --tc-border: rgba(34, 211, 238, 0.25);
+  --tc-active-bg: linear-gradient(135deg, #22d3ee, #34d399);
+  --tc-active-ink: #04121a;
+  --tc-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='designer'] {
+  --t-bg: #f5f0e6;
+  --t-surface: #fbf8f1;
+  --t-surface-2: #efe7d8;
+  --t-header: rgba(250, 246, 238, 0.94);
+  --t-header-shadow: 0 1px 0 rgba(30, 27, 24, 0.12);
+  --t-ink: #1e1b18;
+  --t-ink-2: #4a4036;
+  --t-muted: #7a6e5f;
+  --t-accent: #9a3d2e;
+  --t-on-accent: #fbf8f1;
+  --t-border: rgba(30, 27, 24, 0.15);
+  --t-hover: rgba(154, 61, 46, 0.07);
+  --t-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --t-body: 'Manrope', 'Segoe UI', sans-serif;
+  --t-card-radius: 4px;
+  --t-shadow: 0 8px 26px rgba(40, 30, 20, 0.06);
+  --t-hero-bg:
+    radial-gradient(circle at 78% 22%, rgba(154, 61, 46, 0.12), transparent 42%),
+    radial-gradient(circle at 18% 76%, rgba(36, 71, 59, 0.1), transparent 46%),
+    linear-gradient(180deg, #f7f2e9 0%, #efe7d8 100%);
+  --t-hero-scrim: none;
+  --t-hero-scrim-size: auto;
+  --t-hero-title: #1e1b18;
+  --t-hero-title-shadow: none;
+  --t-hero-size: clamp(46px, 8vw, 112px);
+  --t-heading: #1e1b18;
+  --t-heading-tracking: -0.02em;
+  --t-heading-shadow: none;
+  --t-section-heading-size: clamp(40px, 5.4vw, 84px);
+  --t-hero-sub: #4a4036;
+  --t-btn-primary-bg: #1e1b18;
+  --t-btn-primary-ink: #fbf8f1;
+  --t-btn-secondary-bg: transparent;
+  --t-btn-secondary-ink: #1e1b18;
+  --t-btn-radius: 2px;
+  --t-btn-shadow: none;
+  --t-btn-border: 1px solid #1e1b18;
+  --t-section-bg: #f5f0e6;
+  --t-contact-bg: #efe7d8;
+  --t-badge-bg: transparent;
+  --t-badge-ink: #1e1b18;
+  --t-badge-border: rgba(30, 27, 24, 0.24);
+  --t-badge-radius: 2px;
+  --t-track: #e4dccd;
+  --t-bar: linear-gradient(90deg, #9a3d2e, #24473b);
+  --t-icon-bg: #1e1b18;
+  --t-icon-ink: #fbf8f1;
+  --t-scroll-bg: #1e1b18;
+  --t-scroll-ink: #f5f0e6;
+  --t-scroll-radius: 50%;
+  --t-photo-radius: 4px;
+  --tc-bg: rgba(251, 248, 241, 0.98);
+  --tc-ink: #1e1b18;
+  --tc-hover: rgba(154, 61, 46, 0.08);
+  --tc-border: rgba(30, 27, 24, 0.18);
+  --tc-active-bg: #1e1b18;
+  --tc-active-ink: #fbf8f1;
+  --tc-shadow: 0 14px 34px rgba(40, 30, 20, 0.16);
+}
+
+html[data-theme='sketch'] {
+  --t-bg: #fbfaf5;
+  --t-surface: #ffffff;
+  --t-surface-2: #f4f1e6;
+  --t-header: rgba(251, 250, 245, 0.95);
+  --t-header-shadow: 0 2px 0 rgba(43, 76, 126, 0.25);
+  --t-ink: #1f2a44;
+  --t-ink-2: #33405e;
+  --t-muted: #6a7690;
+  --t-accent: #2b4c7e;
+  --t-on-accent: #ffffff;
+  --t-border: #2b4c7e;
+  --t-hover: rgba(43, 76, 126, 0.08);
+  --t-display: 'Architects Daughter', 'Caveat', cursive;
+  --t-body: 'Quicksand', sans-serif;
+  --t-card-radius: 8px;
+  --t-shadow: 4px 4px 0 rgba(43, 76, 126, 0.18);
+  --t-hero-bg:
+    linear-gradient(rgba(43, 76, 126, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 76, 126, 0.09) 1px, transparent 1px), #fbfaf5;
+  --t-hero-scrim: none;
+  --t-hero-scrim-size: auto;
+  --t-hero-title: #1f2a44;
+  --t-hero-title-shadow: none;
+  --t-hero-size: clamp(42px, 8vw, 110px);
+  --t-heading: #2b4c7e;
+  --t-heading-tracking: 0;
+  --t-heading-shadow: 2px 2px 0 rgba(43, 76, 126, 0.18);
+  --t-section-heading-size: clamp(38px, 6.5vw, 96px);
+  --t-hero-sub: #33405e;
+  --t-btn-primary-bg: #ffffff;
+  --t-btn-primary-ink: #2b4c7e;
+  --t-btn-secondary-bg: #ffffff;
+  --t-btn-secondary-ink: #c0392b;
+  --t-btn-radius: 8px;
+  --t-btn-shadow: 3px 3px 0 #2b4c7e;
+  --t-btn-border: 2px solid #2b4c7e;
+  --t-section-bg:
+    linear-gradient(rgba(43, 76, 126, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 76, 126, 0.075) 1px, transparent 1px), #fbfaf5;
+  --t-contact-bg:
+    linear-gradient(rgba(43, 76, 126, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 76, 126, 0.075) 1px, transparent 1px), #f7f5ec;
+  --t-badge-bg: #ffffff;
+  --t-badge-ink: #1f2a44;
+  --t-badge-border: #2b4c7e;
+  --t-badge-radius: 4px;
+  --t-track: #e8e4d8;
+  --t-bar: linear-gradient(90deg, #2b4c7e, #c0392b);
+  --t-icon-bg: #ffffff;
+  --t-icon-ink: #2b4c7e;
+  --t-scroll-bg: #ffffff;
+  --t-scroll-ink: #2b4c7e;
+  --t-scroll-radius: 8px;
+  --t-photo-radius: 50%;
+  --tc-bg: #ffffff;
+  --tc-ink: #1f2a44;
+  --tc-hover: rgba(43, 76, 126, 0.08);
+  --tc-border: #2b4c7e;
+  --tc-active-bg: #2b4c7e;
+  --tc-active-ink: #ffffff;
+  --tc-shadow: 4px 4px 0 rgba(43, 76, 126, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Shared structural overrides for the three new themes
+   -------------------------------------------------------------------------- */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch']) body {
+  background-color: var(--t-bg) !important;
+  color: var(--t-ink) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .particles-bg {
+  display: none !important;
+}
+
+/* Header */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch']) .header {
+  background: var(--t-header) !important;
+  border-bottom: 1px solid var(--t-border) !important;
+  box-shadow: var(--t-header-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header-logo__text {
+  background: none !important;
+  -webkit-text-fill-color: var(--t-accent) !important;
+  color: var(--t-accent) !important;
+  font-family: var(--t-display) !important;
+  font-size: 2.1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  transform: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header-contact
+  .contact-item,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header-contact
+  .contact-link {
+  color: var(--t-ink-2) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header-contact
+  .contact-item
+  i {
+  color: var(--t-accent) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .main-menu__link
+  span {
+  color: var(--t-ink) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .main-menu__link:hover {
+  background: var(--t-hover) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .lang-toggle {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .lang-toggle__btn {
+  color: var(--t-muted) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .lang-toggle__btn.is-active {
+  background: var(--t-accent) !important;
+  color: var(--t-on-accent) !important;
+  box-shadow: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .button--squared {
+  background: var(--t-accent) !important;
+  color: var(--t-on-accent) !important;
+  border-radius: var(--t-btn-radius) !important;
+  font-family: var(--t-body) !important;
+}
+
+/* Keep the header on one row in the new themes (their fonts run wider than the classic theme) */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .row.no-gutters {
+  flex-wrap: nowrap !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .main-menu {
+  gap: 0.1rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .main-menu__link {
+  padding: 0.45rem 0.55rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .main-menu__link
+  span {
+  font-size: 0.92rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .header-contact {
+  margin-left: 1rem !important;
+  gap: 0.25rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .header-contact
+  .contact-item {
+  font-size: 0.82rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .header
+  .header-logo__text {
+  font-size: 1.9rem !important;
+}
+
+/* Mobile sidebar */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-sidebar {
+  background: var(--t-surface) !important;
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-sidebar-header,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-nav-section {
+  border-bottom-color: var(--t-border) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-nav-section
+  h3 {
+  color: var(--t-ink) !important;
+  font-family: var(--t-display) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-nav-list
+  a {
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .mobile-nav-list
+  a:hover {
+  background: var(--t-hover) !important;
+  color: var(--t-accent) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-info
+  .contact-link {
+  background: var(--t-surface-2) !important;
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .close-btn {
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .close-btn:hover {
+  background: var(--t-hover) !important;
+  color: var(--t-ink) !important;
+}
+
+/* Hero */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .portfolio-hero {
+  background: var(--t-hero-bg) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .portfolio-hero::before {
+  background: var(--t-hero-scrim) !important;
+  background-size: var(--t-hero-scrim-size) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .portfolio-hero
+  .portfolio-title {
+  font-family: var(--t-display) !important;
+  color: var(--t-hero-title) !important;
+  font-size: var(--t-hero-size) !important;
+  line-height: 1.02 !important;
+  letter-spacing: var(--t-heading-tracking) !important;
+  text-shadow: var(--t-hero-title-shadow) !important;
+  transform: none !important;
+  padding-bottom: 0.05em !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .portfolio-hero
+  .portfolio-title
+  .text-golden {
+  color: var(--t-accent) !important;
+  text-shadow: inherit !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .hero-pre-title {
+  background: var(--t-badge-bg) !important;
+  color: var(--t-accent) !important;
+  border: 1px solid var(--t-badge-border) !important;
+  border-radius: var(--t-badge-radius) !important;
+  font-family: var(--t-body) !important;
+  letter-spacing: 0.04em;
+  text-shadow: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .handwritten-subtitle {
+  color: var(--t-hero-sub) !important;
+  font-family: var(--t-body) !important;
+  text-shadow: none !important;
+}
+
+/* Buttons */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .button--primary {
+  background: var(--t-btn-primary-bg) !important;
+  color: var(--t-btn-primary-ink) !important;
+  border: var(--t-btn-border) !important;
+  border-radius: var(--t-btn-radius) !important;
+  box-shadow: var(--t-btn-shadow) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .button--secondary {
+  background: var(--t-btn-secondary-bg) !important;
+  color: var(--t-btn-secondary-ink) !important;
+  border: var(--t-btn-border) !important;
+  border-radius: var(--t-btn-radius) !important;
+  box-shadow: var(--t-btn-shadow) !important;
+  font-family: var(--t-body) !important;
+}
+
+/* Counters */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .counter-card {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: var(--t-card-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+  backdrop-filter: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .counter-icon {
+  color: var(--t-accent) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .counter-number {
+  color: var(--t-accent) !important;
+  font-family: var(--t-display) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .counter-label {
+  color: var(--t-muted) !important;
+}
+
+/* Sections */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section {
+  background: var(--t-section-bg) !important;
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section::before {
+  background: transparent !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section__heading {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--t-heading) !important;
+  color: var(--t-heading) !important;
+  font-family: var(--t-display) !important;
+  font-size: var(--t-section-heading-size) !important;
+  line-height: 1.05 !important;
+  letter-spacing: var(--t-heading-tracking) !important;
+  transform: none !important;
+  filter: none !important;
+  text-shadow: var(--t-heading-shadow) !important;
+  margin-top: 0 !important;
+  padding: 0.05em 0 0.12em !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section__title {
+  color: var(--t-ink) !important;
+  font-family: var(--t-display) !important;
+  font-weight: 600 !important;
+  margin-top: 0 !important;
+  margin-bottom: 2.25rem !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  p,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .lead,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .card-text {
+  color: var(--t-ink-2) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-muted {
+  color: var(--t-muted) !important;
+}
+
+/* Cards */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .card,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-section
+  .card {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: var(--t-card-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+  color: var(--t-ink) !important;
+  backdrop-filter: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .card
+  .card-title,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .card
+  h5,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .card
+  h6 {
+  color: var(--t-ink) !important;
+  font-family: var(--t-display) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .card
+  i.display-4,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .card
+  .display-4 {
+  color: var(--t-accent) !important;
+  text-shadow: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .about-photo {
+  border-color: var(--t-surface) !important;
+  border-radius: var(--t-photo-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-success {
+  color: var(--t-accent) !important;
+}
+
+/* Skills */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-icon-wrapper
+  .skill-category-icon {
+  color: var(--t-accent) !important;
+  text-shadow: none !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge.bg-primary,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge.bg-success,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge.bg-info,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge.bg-warning,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge.bg-ai {
+  background: var(--t-badge-bg) !important;
+  color: var(--t-badge-ink) !important;
+  border: 1px solid var(--t-badge-border) !important;
+  border-radius: var(--t-badge-radius) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .text-section
+  .skill-badge
+  .badge-icon {
+  color: var(--t-accent) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-card {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: var(--t-card-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-title,
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-row {
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-value {
+  color: var(--t-muted) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-track {
+  background: var(--t-track) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .proficiency-fill {
+  background: var(--t-bar) !important;
+}
+
+/* Domains */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .domain-card {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: var(--t-card-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .domain-card
+  .card-title {
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .domain-card
+  .card-text {
+  color: var(--t-ink-2) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .domain-icon-wrapper
+  .domain-icon {
+  color: var(--t-accent) !important;
+  text-shadow: none !important;
+}
+
+/* Contact */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-section {
+  background: var(--t-contact-bg) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-content
+  .heading__pre-title {
+  color: var(--t-accent) !important;
+  font-family: var(--t-body) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-content
+  .heading__title {
+  color: var(--t-ink) !important;
+  font-family: var(--t-display) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-content
+  p {
+  color: var(--t-ink-2) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-card {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: var(--t-card-radius) !important;
+  color: var(--t-ink) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-card:hover {
+  border-color: var(--t-accent) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-card__icon {
+  background: var(--t-icon-bg) !important;
+  color: var(--t-icon-ink) !important;
+  border-radius: var(--t-badge-radius) !important;
+  border: 1px solid var(--t-border) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-card__body
+  strong {
+  color: var(--t-ink) !important;
+  font-family: var(--t-display) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .contact-card__value {
+  color: var(--t-muted) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .language-badges
+  h6 {
+  color: var(--t-ink) !important;
+}
+
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .language-badges
+  .lang-badge {
+  background: var(--t-badge-bg) !important;
+  color: var(--t-badge-ink) !important;
+  border: 1px solid var(--t-badge-border) !important;
+}
+
+/* Scroll-to-top */
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+  .scroll-to-top-btn {
+  background: var(--t-scroll-bg) !important;
+  color: var(--t-scroll-ink) !important;
+  border-radius: var(--t-scroll-radius) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Digital theme signature
+   -------------------------------------------------------------------------- */
+html[data-theme='digital'] .text-section__heading {
+  text-transform: uppercase;
+  font-weight: 700 !important;
+}
+
+html[data-theme='digital'] .portfolio-hero .portfolio-title {
+  text-transform: uppercase;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+html[data-theme='digital'] .hero-pre-title {
+  font-family: 'JetBrains Mono', monospace !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-size: 0.82rem !important;
+  border-radius: 4px !important;
+}
+
+html[data-theme='digital'] .hero-pre-title {
+  padding: 0.55rem 1rem !important;
+}
+
+html[data-theme='digital'] .text-section .card,
+html[data-theme='digital'] .counter-card {
+  background-image: linear-gradient(160deg, #0d172a 0%, #0a1120 100%) !important;
+}
+
+html[data-theme='digital'] .text-section .card-title,
+html[data-theme='digital'] .text-section__title {
+  letter-spacing: 0.01em;
+}
+
+html[data-theme='digital'] .contact-card__icon {
+  border-radius: 10px !important;
+}
+
+html[data-theme='digital'] .proficiency-title {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+html[data-theme='digital'] .button--primary:hover,
+html[data-theme='digital'] .button--secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.35) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Designer theme signature
+   -------------------------------------------------------------------------- */
+html[data-theme='designer'] .portfolio-hero .portfolio-title {
+  font-weight: 500 !important;
+}
+
+html[data-theme='designer'] .portfolio-hero .portfolio-title .text-golden {
+  font-style: italic;
+  font-weight: 400 !important;
+}
+
+html[data-theme='designer'] .hero-pre-title {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #9a3d2e !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.22em !important;
+}
+
+html[data-theme='designer'] .text-section__heading {
+  font-style: italic;
+  font-weight: 500 !important;
+}
+
+html[data-theme='designer'] .text-section__title {
+  font-weight: 500 !important;
+  color: #24473b !important;
+}
+
+html[data-theme='designer'] .text-section,
+html[data-theme='designer'] .contact-section {
+  border-top: 1px solid rgba(30, 27, 24, 0.12);
+}
+
+html[data-theme='designer'] .button--primary:hover {
+  background: #9a3d2e !important;
+  border-color: #9a3d2e !important;
+}
+
+html[data-theme='designer'] .button--secondary:hover {
+  background: #1e1b18 !important;
+  color: #fbf8f1 !important;
+}
+
+html[data-theme='designer'] .text-section .card:hover,
+html[data-theme='designer'] .domain-card:hover,
+html[data-theme='designer'] .contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(40, 30, 20, 0.12) !important;
+}
+
+html[data-theme='designer'] .proficiency-fill {
+  border-radius: 0 !important;
+}
+
+html[data-theme='designer'] .proficiency-track {
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sketch theme signature
+   -------------------------------------------------------------------------- */
+html[data-theme='sketch'] {
+  background-color: #fbfaf5;
+}
+
+html[data-theme='sketch'] body {
+  background-image:
+    linear-gradient(rgba(43, 76, 126, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 76, 126, 0.075) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+}
+
+html[data-theme='sketch'] .portfolio-hero,
+html[data-theme='sketch'] .text-section,
+html[data-theme='sketch'] .contact-section {
+  background-size: 26px 26px !important;
+}
+
+html[data-theme='sketch'] .portfolio-hero .portfolio-title {
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+html[data-theme='sketch'] .portfolio-hero .portfolio-title .text-golden {
+  color: #c0392b !important;
+  text-decoration: underline wavy rgba(192, 57, 43, 0.4);
+  text-underline-offset: 12px;
+}
+
+html[data-theme='sketch'] .hero-pre-title {
+  background: #ffffff !important;
+  color: #2b4c7e !important;
+  border: 1.5px dashed #2b4c7e !important;
+  border-radius: 4px !important;
+  font-family: 'Architects Daughter', cursive !important;
+  font-size: 1rem !important;
+  padding: 0.45rem 1rem !important;
+}
+
+html[data-theme='sketch'] .text-section__heading {
+  font-weight: 700 !important;
+  transform: rotate(-1deg) !important;
+}
+
+html[data-theme='sketch'] .text-section__title {
+  font-family: 'Architects Daughter', cursive !important;
+  font-weight: 400 !important;
+}
+
+html[data-theme='sketch'] .text-section .card,
+html[data-theme='sketch'] .domain-card,
+html[data-theme='sketch'] .contact-card {
+  border: 2px solid #2b4c7e !important;
+}
+
+html[data-theme='sketch'] .text-section .card:hover,
+html[data-theme='sketch'] .domain-card:hover,
+html[data-theme='sketch'] .contact-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(43, 76, 126, 0.22) !important;
+}
+
+html[data-theme='sketch'] .text-section .skill-badge {
+  border-style: dashed !important;
+}
+
+html[data-theme='sketch'] .button--primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #2b4c7e !important;
+}
+
+html[data-theme='sketch'] .button--secondary {
+  border-color: #c0392b !important;
+  box-shadow: 3px 3px 0 #c0392b !important;
+}
+
+html[data-theme='sketch'] .button--secondary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #c0392b !important;
+}
+
+html[data-theme='sketch'] .contact-card__icon {
+  border: 2px solid #2b4c7e !important;
+}
+
+html[data-theme='sketch'] .scroll-to-top-btn {
+  border: 2px solid #2b4c7e !important;
+}

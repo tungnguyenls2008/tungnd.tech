@@ -123,5 +123,12 @@
     "languagesTitle": "Ngôn ngữ",
     "vietnamese": "Tiếng Việt (bản ngữ)",
     "english": "Tiếng Anh (TOEIC 804)"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "classic": "Cổ điển",
+    "digital": "Số hoá",
+    "designer": "Thiết kế",
+    "sketch": "Phác thảo"
   }
 }

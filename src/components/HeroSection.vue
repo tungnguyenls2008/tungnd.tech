@@ -4,15 +4,12 @@
       <div class="row align-items-center min-vh-100">
         <div class="col-lg-8 mx-auto text-center mt-5">
           <div class="handwritten-content">
-            <h1
-              class="handwritten-heading portfolio-title mt-5"
-              style="font-size: clamp(50px, 12vw, 250px) !important"
-            >
+            <h1 class="handwritten-heading portfolio-title mt-5">
               Hi, I'm <span class="text-golden">Tung Nguyen</span>
             </h1>
             <span class="hero-pre-title">{{ $t('hero.preTitle') }}</span>
 
-            <p class="handwritten-subtitle" style="font-size: clamp(18px, 3vw, 32px) !important">
+            <p class="handwritten-subtitle">
               {{ $t('hero.subtitle') }}
             </p>
           </div>
@@ -123,6 +120,7 @@ import AnimatedCounter from '@/components/AnimatedCounter.vue'
 
   .portfolio-title {
     color: white !important;
+    font-size: clamp(50px, 12vw, 250px) !important;
     text-shadow:
       0 2px 8px rgba(0, 0, 0, 0.55),
       0 0 3px rgba(0, 0, 0, 0.45);
@@ -143,6 +141,7 @@ import AnimatedCounter from '@/components/AnimatedCounter.vue'
 
   .handwritten-subtitle {
     color: #fff;
+    font-size: clamp(18px, 3vw, 32px) !important;
     text-shadow:
       0 2px 8px rgba(0, 0, 0, 0.55),
       0 0 3px rgba(0, 0, 0, 0.45);

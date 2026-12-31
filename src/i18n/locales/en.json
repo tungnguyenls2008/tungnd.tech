@@ -123,5 +123,12 @@
     "languagesTitle": "Languages",
     "vietnamese": "Vietnamese (native)",
     "english": "English (TOEIC 804)"
+  },
+  "theme": {
+    "label": "Theme",
+    "classic": "Classic",
+    "digital": "Digital",
+    "designer": "Designer",
+    "sketch": "Sketch"
   }
 }

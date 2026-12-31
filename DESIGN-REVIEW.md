@@ -78,3 +78,21 @@ the design doctrine expects.
 Any enhancement should be built (`npm run build`) and deployed to the live site with
 `./deploy.sh` (S3 `tungnd-tech-portfolio` + CloudFront invalidation `E1GCBRGE88KNVB`), then
 verified at https://tungnd.tech.
+
+## Theme system — added 2026-12-31
+
+The site now ships a **theme chooser** in the header (and in the mobile sidebar menu) with four
+themes, persisted in `localStorage` (`preferred-theme`) and applied before first paint via an
+inline script so there is no flash:
+
+- **Classic** (default) — the original handwritten pastel look, unchanged.
+- **Digital** — dark tech/terminal theme: Space Grotesk + JetBrains Mono, cyan/emerald neon
+  accents, grid-paper hero, glow borders and dark cards.
+- **Designer** — editorial warm-paper theme: Fraunces serif display + Manrope, cream/burgundy/
+  forest palette, hairline borders, sharp corners, quiet serif italic headings.
+- **Sketch** — pencil-and-graph-paper sketchbook: Architects Daughter handwriting, navy ink
+  with red-pencil accents, 26px graph paper grid, dashed badges and offset hand-drawn shadows.
+
+Implementation: `src/composables/useTheme.js`, `src/components/ThemeChooser.vue`,
+`src/assets/styles/themes.css` (all theme variables + scoped overrides; Classic remains
+pixel-identical). Theme labels are localized in `en.json`/`vi.json`.

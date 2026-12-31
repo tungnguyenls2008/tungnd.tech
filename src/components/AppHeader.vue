@@ -40,6 +40,7 @@
         </div>
 
         <div class="col-auto d-flex align-items-center">
+          <ThemeChooser />
           <div class="lang-toggle" role="group" aria-label="Language switch">
             <button
               v-for="language in availableLanguages"
@@ -100,6 +101,23 @@
           </ul>
         </div>
 
+        <div class="mobile-nav-section">
+          <h3>{{ $t('theme.label') }}</h3>
+          <ul class="mobile-nav-list theme-mobile-list">
+            <li v-for="item in availableThemes" :key="item.id">
+              <a
+                href="#"
+                :class="{ 'is-active': activeTheme === item.id }"
+                @click.prevent="selectTheme(item.id)"
+              >
+                <span class="theme-mobile-swatch" :style="swatchStyle(item)"></span>
+                <span>{{ $t(item.nameKey) }}</span>
+                <i v-if="activeTheme === item.id" class="fas fa-check ms-auto" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <div class="mobile-nav-section contact-section">
           <h3>{{ $t('mobile.getInTouch') }}</h3>
           <div class="contact-info">
@@ -129,12 +147,20 @@
 <script setup>
 import { ref } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
+import { useTheme } from '@/composables/useTheme'
 import { smoothScrollTo, smoothScrollToElement } from '@/composables/useSmoothScroll'
+import ThemeChooser from '@/components/ThemeChooser.vue'
 
 const headerRef = ref(null)
 const isMobileMenuOpen = ref(false)
 
 const { availableLanguages, currentLanguage, changeLanguage: setLanguage } = useLanguage()
+const { availableThemes, activeTheme, changeTheme, swatchStyle } = useTheme()
+
+const selectTheme = id => {
+  changeTheme(id)
+  closeMobileMenu()
+}
 
 const navItems = [
   { id: 'about', label: 'nav.about', icon: 'fas fa-user' },

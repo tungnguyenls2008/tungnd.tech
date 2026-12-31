@@ -41,7 +41,8 @@ from a WSL path).
 ## Structure
 
 - `index.html` — Vite entry (SEO meta, fonts)
-- `src/` — Vue 3 components, i18n (`en.json`, `vi.json`), styles (`assets/styles/`)
+- `src/` — Vue 3 components (incl. `ThemeChooser.vue`), i18n (`en.json`, `vi.json`), styles (`assets/styles/`, incl. `themes.css`)
+- **Themes:** header/mobile chooser switches between Classic (default), Digital, Designer and Sketch — see `DESIGN-REVIEW.md`
 - `public/` — fonts, CV PDF (`NGUYEN-DUC-TUNG.pdf`), flags, robots.txt, favicon
 - `cv-src/` — CV HTML source + profile photo
 - `deploy.sh` — S3 sync + CloudFront invalidation
