@@ -224,26 +224,26 @@ html[data-theme='sketch'] {
 /* --------------------------------------------------------------------------
    Shared structural overrides for the three new themes
    -------------------------------------------------------------------------- */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch']) body {
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset']) body {
   background-color: var(--t-bg) !important;
   color: var(--t-ink) !important;
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .particles-bg {
   display: none !important;
 }
 
 /* Header */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch']) .header {
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset']) .header {
   background: var(--t-header) !important;
   border-bottom: 1px solid var(--t-border) !important;
   box-shadow: var(--t-header-shadow) !important;
   backdrop-filter: blur(10px);
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header-logo__text {
   background: none !important;
   -webkit-text-fill-color: var(--t-accent) !important;
@@ -255,54 +255,54 @@ html[data-theme='sketch'] {
   transform: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header-contact
   .contact-item,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header-contact
   .contact-link {
   color: var(--t-ink-2) !important;
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header-contact
   .contact-item
   i {
   color: var(--t-accent) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .main-menu__link
   span {
   color: var(--t-ink) !important;
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .main-menu__link:hover {
   background: var(--t-hover) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .lang-toggle {
   background: var(--t-surface) !important;
   border: 1px solid var(--t-border) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .lang-toggle__btn {
   color: var(--t-muted) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .lang-toggle__btn.is-active {
   background: var(--t-accent) !important;
   color: var(--t-on-accent) !important;
   box-shadow: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .button--squared {
   background: var(--t-accent) !important;
   color: var(--t-on-accent) !important;
@@ -311,116 +311,116 @@ html[data-theme='sketch'] {
 }
 
 /* Keep the header on one row in the new themes (their fonts run wider than the classic theme) */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .row.no-gutters {
   flex-wrap: nowrap !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .main-menu {
   gap: 0.1rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .main-menu__link {
   padding: 0.45rem 0.55rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .main-menu__link
   span {
   font-size: 0.92rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .header-contact {
   margin-left: 1rem !important;
   gap: 0.25rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .header-contact
   .contact-item {
   font-size: 0.82rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .header
   .header-logo__text {
   font-size: 1.9rem !important;
 }
 
 /* Mobile sidebar */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-sidebar {
   background: var(--t-surface) !important;
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-sidebar-header,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-nav-section {
   border-bottom-color: var(--t-border) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-nav-section
   h3 {
   color: var(--t-ink) !important;
   font-family: var(--t-display) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-nav-list
   a {
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .mobile-nav-list
   a:hover {
   background: var(--t-hover) !important;
   color: var(--t-accent) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-info
   .contact-link {
   background: var(--t-surface-2) !important;
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .close-btn {
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .close-btn:hover {
   background: var(--t-hover) !important;
   color: var(--t-ink) !important;
 }
 
 /* Hero */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .portfolio-hero {
   background: var(--t-hero-bg) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .portfolio-hero::before {
   background: var(--t-hero-scrim) !important;
   background-size: var(--t-hero-scrim-size) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .portfolio-hero
   .portfolio-title {
   font-family: var(--t-display) !important;
@@ -433,7 +433,7 @@ html[data-theme='sketch'] {
   padding-bottom: 0.05em !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .portfolio-hero
   .portfolio-title
   .text-golden {
@@ -441,7 +441,7 @@ html[data-theme='sketch'] {
   text-shadow: inherit !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .hero-pre-title {
   background: var(--t-badge-bg) !important;
   color: var(--t-accent) !important;
@@ -452,7 +452,7 @@ html[data-theme='sketch'] {
   text-shadow: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .handwritten-subtitle {
   color: var(--t-hero-sub) !important;
   font-family: var(--t-body) !important;
@@ -460,7 +460,7 @@ html[data-theme='sketch'] {
 }
 
 /* Buttons */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .button--primary {
   background: var(--t-btn-primary-bg) !important;
   color: var(--t-btn-primary-ink) !important;
@@ -470,7 +470,7 @@ html[data-theme='sketch'] {
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .button--secondary {
   background: var(--t-btn-secondary-bg) !important;
   color: var(--t-btn-secondary-ink) !important;
@@ -481,7 +481,7 @@ html[data-theme='sketch'] {
 }
 
 /* Counters */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .counter-card {
   background: var(--t-surface) !important;
   border: 1px solid var(--t-border) !important;
@@ -490,35 +490,35 @@ html[data-theme='sketch'] {
   backdrop-filter: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .counter-icon {
   color: var(--t-accent) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .counter-number {
   color: var(--t-accent) !important;
   font-family: var(--t-display) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .counter-label {
   color: var(--t-muted) !important;
 }
 
 /* Sections */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section {
   background: var(--t-section-bg) !important;
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section::before {
   background: transparent !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section__heading {
   background: none !important;
   -webkit-background-clip: border-box !important;
@@ -536,7 +536,7 @@ html[data-theme='sketch'] {
   padding: 0.05em 0 0.12em !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section__title {
   color: var(--t-ink) !important;
   font-family: var(--t-display) !important;
@@ -545,29 +545,29 @@ html[data-theme='sketch'] {
   margin-bottom: 2.25rem !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   p,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .lead,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .card-text {
   color: var(--t-ink-2) !important;
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-muted {
   color: var(--t-muted) !important;
 }
 
 /* Cards */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .card,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-section
   .card {
   background: var(--t-surface) !important;
@@ -578,43 +578,43 @@ html[data-theme='sketch'] {
   backdrop-filter: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .card
   .card-title,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .card
   h5,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .card
   h6 {
   color: var(--t-ink) !important;
   font-family: var(--t-display) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .card
   i.display-4,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .card
   .display-4 {
   color: var(--t-accent) !important;
   text-shadow: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .about-photo {
   border-color: var(--t-surface) !important;
   border-radius: var(--t-photo-radius) !important;
   box-shadow: var(--t-shadow) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-success {
   color: var(--t-accent) !important;
 }
 
 /* Skills */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-icon-wrapper
   .skill-category-icon {
@@ -622,22 +622,22 @@ html[data-theme='sketch'] {
   text-shadow: none !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge.bg-primary,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge.bg-success,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge.bg-info,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge.bg-warning,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge.bg-ai {
   background: var(--t-badge-bg) !important;
@@ -649,14 +649,14 @@ html[data-theme='sketch'] {
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .text-section
   .skill-badge
   .badge-icon {
   color: var(--t-accent) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-card {
   background: var(--t-surface) !important;
   border: 1px solid var(--t-border) !important;
@@ -664,30 +664,30 @@ html[data-theme='sketch'] {
   box-shadow: var(--t-shadow) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-title,
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-row {
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-value {
   color: var(--t-muted) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-track {
   background: var(--t-track) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .proficiency-fill {
   background: var(--t-bar) !important;
 }
 
 /* Domains */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .domain-card {
   background: var(--t-surface) !important;
   border: 1px solid var(--t-border) !important;
@@ -695,19 +695,19 @@ html[data-theme='sketch'] {
   box-shadow: var(--t-shadow) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .domain-card
   .card-title {
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .domain-card
   .card-text {
   color: var(--t-ink-2) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .domain-icon-wrapper
   .domain-icon {
   color: var(--t-accent) !important;
@@ -715,32 +715,32 @@ html[data-theme='sketch'] {
 }
 
 /* Contact */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-section {
   background: var(--t-contact-bg) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-content
   .heading__pre-title {
   color: var(--t-accent) !important;
   font-family: var(--t-body) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-content
   .heading__title {
   color: var(--t-ink) !important;
   font-family: var(--t-display) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-content
   p {
   color: var(--t-ink-2) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-card {
   background: var(--t-surface) !important;
   border: 1px solid var(--t-border) !important;
@@ -749,12 +749,12 @@ html[data-theme='sketch'] {
   box-shadow: var(--t-shadow) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-card:hover {
   border-color: var(--t-accent) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-card__icon {
   background: var(--t-icon-bg) !important;
   color: var(--t-icon-ink) !important;
@@ -762,25 +762,25 @@ html[data-theme='sketch'] {
   border: 1px solid var(--t-border) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-card__body
   strong {
   color: var(--t-ink) !important;
   font-family: var(--t-display) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .contact-card__value {
   color: var(--t-muted) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .language-badges
   h6 {
   color: var(--t-ink) !important;
 }
 
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .language-badges
   .lang-badge {
   background: var(--t-badge-bg) !important;
@@ -789,7 +789,7 @@ html[data-theme='sketch'] {
 }
 
 /* Scroll-to-top */
-:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'])
+:is(html[data-theme='digital'], html[data-theme='designer'], html[data-theme='sketch'], html[data-theme='print'], html[data-theme='sunset'])
   .scroll-to-top-btn {
   background: var(--t-scroll-bg) !important;
   color: var(--t-scroll-ink) !important;
@@ -1002,4 +1002,294 @@ html[data-theme='sketch'] .contact-card__icon {
 
 html[data-theme='sketch'] .scroll-to-top-btn {
   border: 2px solid #2b4c7e !important;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 5 — Swiss Print (International Typographic Style, monochrome + red)
+   -------------------------------------------------------------------------- */
+html[data-theme='print'] {
+  --t-bg: #f4f1ea;
+  --t-surface: #ffffff;
+  --t-surface-2: #eae6dc;
+  --t-header: rgba(244, 241, 234, 0.96);
+  --t-header-shadow: none;
+  --t-ink: #111111;
+  --t-ink-2: #3a3a3a;
+  --t-muted: #6b6b6b;
+  --t-accent: #e63924;
+  --t-on-accent: #ffffff;
+  --t-border: #111111;
+  --t-hover: rgba(230, 57, 36, 0.08);
+  --t-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --t-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --t-card-radius: 0px;
+  --t-shadow: none;
+  --t-hero-bg:
+    linear-gradient(90deg, rgba(17, 17, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #f4f1ea 0%, #ece8de 100%);
+  --t-hero-scrim: linear-gradient(120deg, transparent 0 58%, rgba(230, 57, 36, 0.14) 58% 100%);
+  --t-hero-scrim-size: auto;
+  --t-hero-title: #111111;
+  --t-hero-title-shadow: none;
+  --t-hero-size: clamp(42px, 7.6vw, 116px);
+  --t-heading: #111111;
+  --t-heading-tracking: -0.04em;
+  --t-heading-shadow: none;
+  --t-section-heading-size: clamp(42px, 6.4vw, 104px);
+  --t-hero-sub: #2a2a2a;
+  --t-btn-primary-bg: #111111;
+  --t-btn-primary-ink: #ffffff;
+  --t-btn-secondary-bg: #ffffff;
+  --t-btn-secondary-ink: #111111;
+  --t-btn-radius: 0px;
+  --t-btn-shadow: none;
+  --t-btn-border: 2px solid #111111;
+  --t-section-bg: #f4f1ea;
+  --t-contact-bg: #eae6dc;
+  --t-badge-bg: #ffffff;
+  --t-badge-ink: #111111;
+  --t-badge-border: #111111;
+  --t-badge-radius: 0px;
+  --t-track: #dcd7cb;
+  --t-bar: linear-gradient(90deg, #111111, #e63924);
+  --t-icon-bg: #111111;
+  --t-icon-ink: #ffffff;
+  --t-scroll-bg: #111111;
+  --t-scroll-ink: #ffffff;
+  --t-scroll-radius: 0px;
+  --t-photo-radius: 0px;
+  --tc-bg: #ffffff;
+  --tc-ink: #111111;
+  --tc-hover: rgba(230, 57, 36, 0.08);
+  --tc-border: #111111;
+  --tc-active-bg: #111111;
+  --tc-active-ink: #ffffff;
+  --tc-shadow: 4px 4px 0 #111111;
+}
+
+html[data-theme='print'] .header {
+  border-bottom: 2px solid #111111 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme='print'] .header-logo__text {
+  font-family: 'Archivo', Arial, sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 1.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: -0.03em !important;
+}
+
+html[data-theme='print'] .portfolio-hero {
+  background-size: 60px 60px, auto !important;
+}
+
+html[data-theme='print'] .portfolio-hero .portfolio-title {
+  font-family: 'Archivo', Arial, sans-serif !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: -0.045em !important;
+}
+
+html[data-theme='print'] .text-section,
+html[data-theme='print'] .contact-section {
+  border-top: 1px solid #111111;
+}
+
+html[data-theme='print'] .text-section__heading {
+  text-transform: uppercase;
+  font-weight: 900 !important;
+}
+
+html[data-theme='print'] .text-section__title {
+  text-transform: uppercase;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem) !important;
+  color: #111111 !important;
+}
+
+html[data-theme='print'] .hero-pre-title {
+  background: #e63924 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em !important;
+  font-size: 0.78rem !important;
+  padding: 0.5rem 0.85rem !important;
+}
+
+html[data-theme='print'] .text-section .card:hover,
+html[data-theme='print'] .domain-card:hover,
+html[data-theme='print'] .contact-card:hover,
+html[data-theme='print'] .counter-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #111111 !important;
+}
+
+html[data-theme='print'] .contact-card__icon {
+  border-radius: 0 !important;
+  border: 1px solid #111111 !important;
+}
+
+html[data-theme='print'] .proficiency-track,
+html[data-theme='print'] .proficiency-fill {
+  border-radius: 0 !important;
+}
+
+html[data-theme='print'] .button--primary:hover {
+  background: #e63924 !important;
+  border-color: #e63924 !important;
+}
+
+html[data-theme='print'] .button--secondary:hover {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 6 — Glass Sunset (warm dusk gradient + frosted glass surfaces)
+   -------------------------------------------------------------------------- */
+html[data-theme='sunset'] {
+  --t-bg: #1b1035;
+  --t-surface: rgba(255, 255, 255, 0.09);
+  --t-surface-2: rgba(255, 255, 255, 0.13);
+  --t-header: rgba(22, 12, 42, 0.6);
+  --t-header-shadow: 0 10px 30px rgba(10, 4, 26, 0.35);
+  --t-ink: #fff7f2;
+  --t-ink-2: #ead9e8;
+  --t-muted: #c9b3cf;
+  --t-accent: #ffb86b;
+  --t-on-accent: #2a1230;
+  --t-border: rgba(255, 255, 255, 0.18);
+  --t-hover: rgba(255, 255, 255, 0.1);
+  --t-display: 'Sora', 'Segoe UI', sans-serif;
+  --t-body: 'Sora', 'Segoe UI', sans-serif;
+  --t-card-radius: 22px;
+  --t-shadow: 0 18px 50px rgba(15, 6, 36, 0.35);
+  --t-hero-bg: transparent;
+  --t-hero-scrim: none;
+  --t-hero-scrim-size: auto;
+  --t-hero-title: #fff7f2;
+  --t-hero-title-shadow: 0 8px 40px rgba(255, 126, 182, 0.28);
+  --t-hero-size: clamp(44px, 7.8vw, 112px);
+  --t-heading: #ffd9a8;
+  --t-heading-tracking: -0.02em;
+  --t-heading-shadow: 0 6px 30px rgba(255, 126, 182, 0.25);
+  --t-section-heading-size: clamp(40px, 5.4vw, 86px);
+  --t-hero-sub: #f1e0ef;
+  --t-btn-primary-bg: linear-gradient(135deg, #ffb86b, #ff7eb6);
+  --t-btn-primary-ink: #2a1230;
+  --t-btn-secondary-bg: rgba(255, 255, 255, 0.12);
+  --t-btn-secondary-ink: #fff7f2;
+  --t-btn-radius: 999px;
+  --t-btn-shadow: 0 10px 30px rgba(255, 126, 182, 0.25);
+  --t-btn-border: 1px solid rgba(255, 255, 255, 0.22);
+  --t-section-bg: transparent;
+  --t-contact-bg: transparent;
+  --t-badge-bg: rgba(255, 255, 255, 0.1);
+  --t-badge-ink: #ffe8d6;
+  --t-badge-border: rgba(255, 255, 255, 0.22);
+  --t-badge-radius: 999px;
+  --t-track: rgba(255, 255, 255, 0.14);
+  --t-bar: linear-gradient(90deg, #ffb86b, #ff7eb6, #c084fc);
+  --t-icon-bg: linear-gradient(135deg, #ffb86b, #ff7eb6);
+  --t-icon-ink: #2a1230;
+  --t-scroll-bg: linear-gradient(135deg, #ffb86b, #ff7eb6);
+  --t-scroll-ink: #2a1230;
+  --t-scroll-radius: 50%;
+  --t-photo-radius: 50%;
+  --tc-bg: rgba(30, 16, 56, 0.92);
+  --tc-ink: #fff7f2;
+  --tc-hover: rgba(255, 255, 255, 0.1);
+  --tc-border: rgba(255, 255, 255, 0.22);
+  --tc-active-bg: linear-gradient(135deg, #ffb86b, #ff7eb6);
+  --tc-active-ink: #2a1230;
+  --tc-shadow: 0 18px 44px rgba(10, 4, 26, 0.5);
+}
+
+html[data-theme='sunset'] body {
+  background-color: #1b1035 !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 184, 107, 0.45), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(255, 126, 182, 0.4), transparent 46%),
+    radial-gradient(circle at 70% 85%, rgba(192, 132, 252, 0.32), transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(96, 165, 250, 0.22), transparent 46%),
+    linear-gradient(160deg, #1b1035 0%, #35164f 45%, #4a1c46 100%) !important;
+  background-attachment: fixed !important;
+}
+
+html[data-theme='sunset'] .header {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+html[data-theme='sunset'] .header-logo__text {
+  background: linear-gradient(135deg, #ffd6a5, #ff7eb6) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #ffb86b !important;
+}
+
+html[data-theme='sunset'] .portfolio-hero::before {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 236, 210, 0.18), transparent 55%) !important;
+}
+
+html[data-theme='sunset'] .portfolio-hero .portfolio-title .text-golden {
+  background: linear-gradient(90deg, #ffd6a5 0%, #ff9a8b 45%, #d7a1f9 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #ffb86b !important;
+  text-shadow: none !important;
+}
+
+html[data-theme='sunset'] .text-section__heading {
+  background: linear-gradient(100deg, #ffd6a5 0%, #ff9a8b 48%, #d7a1f9 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  filter: drop-shadow(0 6px 24px rgba(255, 126, 182, 0.25)) !important;
+}
+
+html[data-theme='sunset'] .text-section .card,
+html[data-theme='sunset'] .contact-section .card,
+html[data-theme='sunset'] .domain-card,
+html[data-theme='sunset'] .counter-card,
+html[data-theme='sunset'] .proficiency-card,
+html[data-theme='sunset'] .contact-card {
+  background: rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 50px rgba(15, 6, 36, 0.35) !important;
+}
+
+html[data-theme='sunset'] .text-section .card:hover,
+html[data-theme='sunset'] .domain-card:hover,
+html[data-theme='sunset'] .contact-card:hover {
+  border-color: rgba(255, 184, 107, 0.55) !important;
+}
+
+html[data-theme='sunset'] .hero-pre-title {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffe4c4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme='sunset'] .button--primary:hover,
+html[data-theme='sunset'] .button--secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(255, 126, 182, 0.4) !important;
+}
+
+html[data-theme='sunset'] .text-section .skill-badge {
+  backdrop-filter: blur(8px);
 }

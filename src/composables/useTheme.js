@@ -21,6 +21,16 @@ export const THEMES = [
     nameKey: 'theme.sketch',
     swatches: ['#fbfaf5', '#2b4c7e', '#c0392b', '#1f2a44'],
   },
+  {
+    id: 'print',
+    nameKey: 'theme.print',
+    swatches: ['#f4f1ea', '#111111', '#e63924', '#7a7a7a'],
+  },
+  {
+    id: 'sunset',
+    nameKey: 'theme.sunset',
+    swatches: ['#1b1035', '#ffb86b', '#ff7eb6', '#c084fc'],
+  },
 ]
 
 const VALID_IDS = new Set(THEMES.map(t => t.id))
@@ -48,6 +58,8 @@ export const applyTheme = id => {
       digital: '#05080f',
       designer: '#f5f0e6',
       sketch: '#fbfaf5',
+      print: '#f4f1ea',
+      sunset: '#1b1035',
     }[next]
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta && metaTheme) meta.setAttribute('content', metaTheme)

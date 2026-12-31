@@ -81,7 +81,7 @@ verified at https://tungnd.tech.
 
 ## Theme system — added 2026-12-31
 
-The site now ships a **theme chooser** in the header (and in the mobile sidebar menu) with four
+The site now ships a **theme chooser** in the header (and in the mobile sidebar menu) with six
 themes, persisted in `localStorage` (`preferred-theme`) and applied before first paint via an
 inline script so there is no flash:
 
@@ -92,6 +92,10 @@ inline script so there is no flash:
   forest palette, hairline borders, sharp corners, quiet serif italic headings.
 - **Sketch** — pencil-and-graph-paper sketchbook: Architects Daughter handwriting, navy ink
   with red-pencil accents, 26px graph paper grid, dashed badges and offset hand-drawn shadows.
+- **Swiss Print** — International Typographic Style: Archivo black/white/red palette, uppercase
+  headlines, grid-paper hero with a red diagonal block, flat square cards, no shadows.
+- **Glass Sunset** — warm dusk gradient (indigo/plum/amber/pink), frosted translucent cards with
+  backdrop blur, Sora type, gradient display headings, pill buttons and glowing accents.
 
 Implementation: `src/composables/useTheme.js`, `src/components/ThemeChooser.vue`,
 `src/assets/styles/themes.css` (all theme variables + scoped overrides; Classic remains
