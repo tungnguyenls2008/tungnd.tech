@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1500px) {
   .theme-chooser__current {
     display: none;
   }

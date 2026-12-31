@@ -1293,3 +1293,132 @@ html[data-theme='sunset'] .button--secondary:hover {
 html[data-theme='sunset'] .text-section .skill-badge {
   backdrop-filter: blur(8px);
 }
+
+/* --------------------------------------------------------------------------
+   Craft & Interfaces section helpers (scroll progress, scrollspy, per-theme)
+   -------------------------------------------------------------------------- */
+html[data-theme] .scroll-progress__bar {
+  background: linear-gradient(90deg, var(--t-accent, #6b46c1), var(--t-accent, #49c2df)) !important;
+}
+
+/* Compact header navigation so 7 nav items + controls fit one row at 1440px across themes */
+.header .main-menu {
+  gap: 0.15rem !important;
+}
+
+.header .main-menu__link {
+  position: relative;
+  padding: 0.45rem 0.55rem !important;
+}
+
+.header .main-menu__link span {
+  font-size: 0.93rem !important;
+}
+
+.header .header-contact {
+  margin-left: 1rem !important;
+}
+
+@media (max-width: 991px) {
+  .header .main-menu__link {
+    padding: 0.45rem 0.55rem !important;
+  }
+}
+
+.header .main-menu__link.is-current {
+  background: var(--t-hover, rgba(73, 194, 223, 0.12)) !important;
+}
+
+.header .main-menu__link.is-current span {
+  color: var(--t-accent, #2d2e5f) !important;
+}
+
+.header .main-menu__link.is-current::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--t-accent, #49c2df);
+}
+
+.mobile-nav-list a.is-current {
+  color: var(--t-accent, #2d2e5f) !important;
+  font-weight: 700;
+}
+
+/* Sunset: frosted glass for the new interface panels */
+html[data-theme='sunset'] .craft-panel,
+html[data-theme='sunset'] .study-card,
+html[data-theme='sunset'] .accordion-item,
+html[data-theme='sunset'] .study-modal {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 50px rgba(15, 6, 36, 0.35) !important;
+}
+
+html[data-theme='sunset'] .cap-table th {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-theme='sunset'] .study-modal-close {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff7f2 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+html[data-theme='sunset'] .search-box {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-theme='sunset'] .filter-chip {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff7f2 !important;
+}
+
+html[data-theme='sunset'] .filter-chip.is-active {
+  background: linear-gradient(135deg, #ffb86b, #ff7eb6) !important;
+  border-color: transparent !important;
+  color: #2a1230 !important;
+}
+
+html[data-theme='sunset'] .tab-btn.is-active {
+  background: linear-gradient(135deg, #ffb86b, #ff7eb6) !important;
+  border-color: transparent !important;
+  color: #2a1230 !important;
+}
+
+html[data-theme='sunset'] .tag {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffe8d6 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Sketch: hand-drawn outlines around the new panels */
+html[data-theme='sketch'] .craft-panel,
+html[data-theme='sketch'] .study-card,
+html[data-theme='sketch'] .accordion-item,
+html[data-theme='sketch'] .study-modal {
+  border: 2px solid #2b4c7e !important;
+}
+
+html[data-theme='sketch'] .tag,
+html[data-theme='sketch'] .filter-chip {
+  border-style: dashed !important;
+}
+
+/* Print: Swiss grid rules on the new panels */
+html[data-theme='print'] .craft-panel,
+html[data-theme='print'] .study-card,
+html[data-theme='print'] .accordion-item {
+  border: 1px solid #111111 !important;
+}
+
+html[data-theme='print'] .cap-table th {
+  border-bottom: 2px solid #111111;
+}

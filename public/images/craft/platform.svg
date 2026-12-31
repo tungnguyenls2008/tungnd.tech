@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Microservice platform illustration">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1b55"/>
+      <stop offset="0.5" stop-color="#1e3a6e"/>
+      <stop offset="1" stop-color="#124a4f"/>
+    </linearGradient>
+    <linearGradient id="n1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#49c2df"/>
+      <stop offset="1" stop-color="#6b46c1"/>
+    </linearGradient>
+    <linearGradient id="n2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ec774"/>
+      <stop offset="1" stop-color="#49c2df"/>
+    </linearGradient>
+    <linearGradient id="n3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8ac3a"/>
+      <stop offset="1" stop-color="#f36f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg2)"/>
+  <g opacity="0.2" stroke="#c4b5fd" stroke-width="2">
+    <path d="M0 90 H1200 M0 210 H1200 M0 330 H1200 M0 450 H1200 M0 570 H1200 M0 690 H1200"/>
+    <path d="M100 0 V750 M230 0 V750 M360 0 V750 M490 0 V750 M620 0 V750 M750 0 V750 M880 0 V750 M1010 0 V750 M1140 0 V750"/>
+  </g>
+  <g stroke="#49c2df" stroke-width="4" stroke-opacity="0.55" fill="none">
+    <path d="M320 230 L600 170 L880 300"/>
+    <path d="M320 230 L470 470 L760 520 L880 300"/>
+    <path d="M600 170 L760 520"/>
+    <path d="M470 470 L600 170"/>
+  </g>
+  <g>
+    <rect x="240" y="170" width="160" height="120" rx="22" fill="url(#n1)"/>
+    <rect x="520" y="110" width="160" height="120" rx="22" fill="url(#n2)"/>
+    <rect x="800" y="240" width="160" height="120" rx="22" fill="url(#n3)"/>
+    <rect x="390" y="410" width="160" height="120" rx="22" fill="url(#n2)"/>
+    <rect x="680" y="460" width="160" height="120" rx="22" fill="url(#n1)"/>
+  </g>
+  <g fill="#0a1124" opacity="0.35">
+    <rect x="270" y="202" width="70" height="12" rx="6"/><rect x="270" y="228" width="100" height="10" rx="5"/>
+    <rect x="550" y="142" width="70" height="12" rx="6"/><rect x="550" y="168" width="100" height="10" rx="5"/>
+    <rect x="830" y="272" width="70" height="12" rx="6"/><rect x="830" y="298" width="100" height="10" rx="5"/>
+    <rect x="420" y="442" width="70" height="12" rx="6"/><rect x="420" y="468" width="100" height="10" rx="5"/>
+    <rect x="710" y="492" width="70" height="12" rx="6"/><rect x="710" y="518" width="100" height="10" rx="5"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="600" cy="170" r="9"/><circle cx="880" cy="300" r="9"/><circle cx="470" cy="470" r="9"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AI tooling illustration">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1035"/>
+      <stop offset="0.5" stop-color="#3a1454"/>
+      <stop offset="1" stop-color="#5a1d4c"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb86b"/>
+      <stop offset="1" stop-color="#ff7eb6"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg3)"/>
+  <circle cx="190" cy="150" r="170" fill="#ffb86b" opacity="0.16"/>
+  <circle cx="1010" cy="610" r="220" fill="#c084fc" opacity="0.18"/>
+  <g stroke="#ffd6a5" stroke-width="3" stroke-opacity="0.5" fill="none">
+    <path d="M300 240 L520 170 L760 250 L930 190"/>
+    <path d="M300 240 L390 440 L560 540 L760 250"/>
+    <path d="M520 170 L560 540 L760 250"/>
+    <path d="M390 440 L760 250"/>
+    <path d="M930 190 L760 250 L860 470 L560 540"/>
+  </g>
+  <g>
+    <circle cx="300" cy="240" r="52" fill="url(#g1)"/>
+    <circle cx="520" cy="170" r="62" fill="url(#g2)"/>
+    <circle cx="760" cy="250" r="72" fill="url(#g1)"/>
+    <circle cx="930" cy="190" r="40" fill="url(#g2)"/>
+    <circle cx="390" cy="440" r="44" fill="url(#g2)"/>
+    <circle cx="560" cy="540" r="56" fill="url(#g1)"/>
+    <circle cx="860" cy="470" r="46" fill="url(#g2)"/>
+  </g>
+  <g fill="#1b1035" opacity="0.55">
+    <circle cx="300" cy="240" r="14"/><circle cx="520" cy="170" r="17"/><circle cx="760" cy="250" r="20"/>
+    <circle cx="930" cy="190" r="10"/><circle cx="390" cy="440" r="11"/><circle cx="560" cy="540" r="15"/><circle cx="860" cy="470" r="12"/>
+  </g>
+  <g fill="#fff7f2">
+    <path d="M150 520 l8 24 l24 8 l-24 8 l-8 24 l-8 -24 l-24 -8 l24 -8z" opacity="0.75"/>
+    <path d="M1040 300 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 l18 -6z" opacity="0.65"/>
+    <path d="M700 620 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 l15 -5z" opacity="0.55"/>
+  </g>
+</svg>

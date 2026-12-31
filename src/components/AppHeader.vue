@@ -31,7 +31,13 @@
           <nav class="desktop-nav d-none d-md-block">
             <ul class="main-menu">
               <li v-for="item in navItems" :key="item.id" class="main-menu__item">
-                <a class="main-menu__link" :href="`#${item.id}`" @click="smoothScroll">
+                <a
+                  class="main-menu__link"
+                  :class="{ 'is-current': activeSection === item.id }"
+                  :href="`#${item.id}`"
+                  :aria-current="activeSection === item.id ? 'location' : null"
+                  @click="smoothScroll"
+                >
                   <span>{{ $t(item.label) }}</span>
                 </a>
               </li>
@@ -79,7 +85,12 @@
           <h3>{{ $t('mobile.navigation') }}</h3>
           <ul class="mobile-nav-list">
             <li v-for="item in navItems" :key="item.id">
-              <a :href="`#${item.id}`" @click="smoothScroll"><i :class="item.icon" class="me-2" aria-hidden="true"></i>{{ $t(item.label) }}</a>
+              <a
+                :href="`#${item.id}`"
+                :class="{ 'is-current': activeSection === item.id }"
+                @click="smoothScroll"
+                ><i :class="item.icon" class="me-2" aria-hidden="true"></i>{{ $t(item.label) }}</a
+              >
             </li>
           </ul>
         </div>
@@ -145,7 +156,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 import { useTheme } from '@/composables/useTheme'
 import { smoothScrollTo, smoothScrollToElement } from '@/composables/useSmoothScroll'
@@ -153,6 +164,28 @@ import ThemeChooser from '@/components/ThemeChooser.vue'
 
 const headerRef = ref(null)
 const isMobileMenuOpen = ref(false)
+const activeSection = ref('')
+let spyTicking = false
+
+const updateActiveSection = () => {
+  spyTicking = false
+  if (typeof document === 'undefined') return
+  const headerHeight = headerRef.value ? headerRef.value.offsetHeight : 80
+  const probe = window.scrollY + headerHeight + 140
+  let current = ''
+  navItems.forEach(item => {
+    const el = document.getElementById(item.id)
+    if (el && el.offsetTop <= probe) current = item.id
+  })
+  activeSection.value = current
+}
+
+const onScrollSpy = () => {
+  if (!spyTicking) {
+    spyTicking = true
+    requestAnimationFrame(updateActiveSection)
+  }
+}
 
 const { availableLanguages, currentLanguage, changeLanguage: setLanguage } = useLanguage()
 const { availableThemes, activeTheme, changeTheme, swatchStyle } = useTheme()
@@ -166,6 +199,7 @@ const navItems = [
   { id: 'about', label: 'nav.about', icon: 'fas fa-user' },
   { id: 'experience', label: 'nav.experience', icon: 'fas fa-briefcase' },
   { id: 'skills', label: 'nav.skills', icon: 'fas fa-tools' },
+  { id: 'craft', label: 'nav.craft', icon: 'fas fa-layer-group' },
   { id: 'domains', label: 'nav.domains', icon: 'fas fa-globe' },
   { id: 'certified', label: 'nav.certified', icon: 'fas fa-trophy' },
   { id: 'contact', label: 'nav.contact', icon: 'fas fa-envelope' },
@@ -207,6 +241,17 @@ const toggleMobileMenu = () => {
 const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
+
+onMounted(() => {
+  updateActiveSection()
+  window.addEventListener('scroll', onScrollSpy, { passive: true })
+  window.addEventListener('resize', onScrollSpy, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScrollSpy)
+  window.removeEventListener('resize', onScrollSpy)
+})
 </script>
 
 <style scoped>

@@ -1,4 +1,5 @@
 <template>
+  <ScrollProgress />
   <ParticlesBackground />
   <AppHeader />
   <main>
@@ -6,6 +7,7 @@
     <AboutSection />
     <ExperienceSection />
     <SkillsSection />
+    <CraftSection />
     <DomainsSection />
     <CertificationsSection />
     <ContactSection />
@@ -14,12 +16,14 @@
 </template>
 
 <script setup>
+import ScrollProgress from '@/components/ScrollProgress.vue'
 import ParticlesBackground from '@/components/ParticlesBackground.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
 import ExperienceSection from '@/components/ExperienceSection.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
+import CraftSection from '@/components/CraftSection.vue'
 import DomainsSection from '@/components/DomainsSection.vue'
 import CertificationsSection from '@/components/CertificationsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'

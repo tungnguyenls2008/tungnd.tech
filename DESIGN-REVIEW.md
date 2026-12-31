@@ -100,3 +100,27 @@ inline script so there is no flash:
 Implementation: `src/composables/useTheme.js`, `src/components/ThemeChooser.vue`,
 `src/assets/styles/themes.css` (all theme variables + scoped overrides; Classic remains
 pixel-identical). Theme labels are localized in `en.json`/`vi.json`.
+
+## Craft & Interfaces section — added 2026-12-31
+
+A new `#craft` section (nav label **Craft**, between Skills and Domains) demonstrates interface
+capability with live, working elements instead of more content cards:
+
+- **Delivery signals dashboard** — availability status pill with pulse dot, KPI chips
+  (7+ years, 50k+ daily transactions, 99.8% payment success, <200ms API), three SVG radial
+  gauges (uptime / success / satisfaction) and an animated SVG bar chart of measured impact
+  with hover tooltips.
+- **Capabilities matrix** — real `<table>` with accessible sortable column headers
+  (`aria-sort`), live text search, category filter chips, result count, empty state,
+  pagination and a horizontal-scroll wrapper on small screens.
+- **How I deliver tabs** — accessible `role="tablist"` tabs (Architecture / AI-augmented
+  workflow / Delivery & quality) with Arrow/Home/End keyboard navigation.
+- **Lazy-loaded case studies** — native `loading="lazy"` + `decoding="async"` SVG cover art
+  with shimmer skeleton placeholders, IntersectionObserver `.craft-reveal` fade-ins and a
+  click/keyboard modal detail view (Escape/backdrop close).
+- **Accordion** — field notes with `aria-expanded` / `role="region"` wiring.
+- **Copy email CTA** with clipboard fallback and a `role="status"` toast.
+- **Global indicators** — top scroll-progress bar (`ScrollProgress.vue`) and nav scrollspy
+  current-section highlight on desktop and mobile.
+- All elements read the theme CSS variables with Classic fallbacks, so they automatically
+  adapt to all six themes; all copy is localized in `en.json` and `vi.json`.
