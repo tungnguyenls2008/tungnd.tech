@@ -679,6 +679,18 @@ const onGlobalKeydown = event => {
   }
 }
 
+// New rows/cards created by pagination, filtering or sorting must be observed too,
+// otherwise they stay at opacity 0 (the .craft-reveal base style).
+const observePendingReveals = () => {
+  if (!rootEl.value) return
+  const els = rootEl.value.querySelectorAll('.craft-reveal:not(.is-visible)')
+  if (revealObserver) {
+    els.forEach(el => revealObserver.observe(el))
+  } else {
+    els.forEach(el => el.classList.add('is-visible'))
+  }
+}
+
 onMounted(() => {
   // If an image was cached and already complete before the load handler ran, mark it loaded.
   document.querySelectorAll('img.craft-lazy').forEach(img => {
@@ -686,7 +698,6 @@ onMounted(() => {
     if (key && img.complete) loadedMedia[key] = true
   })
 
-  const revealEls = rootEl.value ? rootEl.value.querySelectorAll('.craft-reveal') : []
   if (typeof IntersectionObserver !== 'undefined') {
     revealObserver = new IntersectionObserver(
       entries => {
@@ -699,12 +710,24 @@ onMounted(() => {
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     )
-    revealEls.forEach(el => revealObserver.observe(el))
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'))
   }
+  observePendingReveals()
 
   window.addEventListener('keydown', onGlobalKeydown)
+})
+
+// Re-observe dynamic rows whenever the table page / filtered set / active tab changes.
+watch(
+  () => pagedRows.value.map(row => row.key).join('|'),
+  async () => {
+    await nextTick()
+    observePendingReveals()
+  }
+)
+
+watch(activeTab, async () => {
+  await nextTick()
+  observePendingReveals()
 })
 
 onBeforeUnmount(() => {
