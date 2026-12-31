@@ -326,13 +326,26 @@
         "title": "AI providers",
         "sub": "Gemini · OpenAI · Groq",
         "desc": "External LLM providers with health tracking and automatic fallback: Google Gemini primary, OpenAI and Groq as backups, keys mounted via Docker secrets."
+      },
+      "client": {
+        "title": "Client browsers",
+        "sub": "HTTPS · desktop & mobile",
+        "desc": "Visitors open tungnd.tech over HTTPS. Nginx terminates TLS and routes each request to the right service inside isolated Docker networks."
+      },
+      "certbot": {
+        "title": "Certbot / Let’s Encrypt",
+        "sub": "Automatic TLS certificates",
+        "desc": "A Certbot container renews Let’s Encrypt certificates every 12 hours via the webroot challenge and shares them with the Nginx proxy."
       }
-    }
+    },
+    "tapHint": "Tap any node to see what it does",
+    "legendFlow": "request / data flow",
+    "legendSupport": "support & tooling"
   },
   "contactForm": {
     "eyebrow": "Have a project in mind?",
     "title": "Send a message",
-    "subtitle": "Validated client-side, stored in DynamoDB and delivered by AWS Lambda + SES — no backend servers, no credentials in the browser.",
+    "subtitle": "Tell me a little about your project, team or role — I usually reply within a day.",
     "name": "Your name",
     "namePlaceholder": "Jane Doe",
     "email": "Email",
@@ -350,7 +363,7 @@
     "errEmailInvalid": "Please enter a valid email address.",
     "errMessageRequired": "Please write a short message.",
     "errMessageLong": "Message is too long (5000 characters max).",
-    "privacyNote": "Your details are sent over HTTPS to a Lambda function and stored privately in DynamoDB.",
+    "privacyNote": "Your details are only used to reply to you. No spam, ever.",
     "errorTitle": "Could not send right now.",
     "errorBody": "The message was not submitted — please try again, or use the email fallback below.",
     "mailtoFallback": "Open in email app",

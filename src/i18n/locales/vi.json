@@ -326,13 +326,26 @@
         "title": "Nhà cung cấp AI",
         "sub": "Gemini · OpenAI · Groq",
         "desc": "Các LLM bên ngoài có theo dõi sức khoẻ và tự động fallback: Google Gemini chính, OpenAI và Groq dự phòng, key gắn qua Docker secrets."
+      },
+      "client": {
+        "title": "Trình duyệt người dùng",
+        "sub": "HTTPS · desktop & mobile",
+        "desc": "Khách truy cập tungnd.tech qua HTTPS. Nginx kết thúc TLS và định tuyến từng request tới đúng dịch vụ bên trong các mạng Docker cô lập."
+      },
+      "certbot": {
+        "title": "Certbot / Let’s Encrypt",
+        "sub": "Chứng chỉ TLS tự động",
+        "desc": "Container Certbot tự gia hạn chứng chỉ Let’s Encrypt mỗi 12 giờ qua webroot challenge và chia sẻ với Nginx proxy."
       }
-    }
+    },
+    "tapHint": "Bấm vào node để xem chi tiết",
+    "legendFlow": "luồng request / dữ liệu",
+    "legendSupport": "hỗ trợ & công cụ"
   },
   "contactForm": {
     "eyebrow": "Có dự án muốn trao đổi?",
     "title": "Gửi tin nhắn",
-    "subtitle": "Được kiểm tra phía client, lưu vào DynamoDB và gửi qua AWS Lambda + SES — không cần server riêng, không lộ credential trên trình duyệt.",
+    "subtitle": "Kể cho tôi nghe đôi chút về dự án, đội ngũ hoặc vị trí bạn đang quan tâm — tôi thường phản hồi trong vòng một ngày.",
     "name": "Họ tên",
     "namePlaceholder": "Nguyễn Văn A",
     "email": "Email",
@@ -350,7 +363,7 @@
     "errEmailInvalid": "Email chưa đúng định dạng.",
     "errMessageRequired": "Vui lòng nhập lời nhắn.",
     "errMessageLong": "Lời nhắn quá dài (tối đa 5000 ký tự).",
-    "privacyNote": "Thông tin được gửi qua HTTPS tới Lambda và lưu riêng tư trong DynamoDB.",
+    "privacyNote": "Thông tin của bạn chỉ được dùng để phản hồi. Không spam.",
     "errorTitle": "Chưa gửi được lúc này.",
     "errorBody": "Tin nhắn chưa được gửi đi — vui lòng thử lại hoặc dùng phương án email bên dưới.",
     "mailtoFallback": "Mở ứng dụng email",

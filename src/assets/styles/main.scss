@@ -163,3 +163,54 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+
+// Shared big handwritten section heading size (used by Skills/About/Experience/Domains/
+// Certifications and the new Craft/Stack sections). Previously this lived only in each
+// component's scoped styles, which left the newer sections with tiny headings.
+.text-section__heading.section-size--small {
+  font-size: clamp(50px, 8vw, 150px) !important;
+  margin-top: clamp(-25px, -2vw, -40px) !important;
+  position: relative;
+  z-index: 999 !important;
+  overflow: visible !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    right: -100px;
+    bottom: -50px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    font-size: clamp(40px, 10vw, 100px) !important;
+    margin-top: clamp(-10px, -1vw, -20px) !important;
+    line-height: 1.1 !important;
+  }
+
+  @media (max-width: 576px) {
+    font-size: clamp(35px, 12vw, 80px) !important;
+    margin-top: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  @media (min-width: 576px) {
+    font-size: clamp(80px, 10vw, 170px) !important;
+  }
+
+  @media (min-width: 768px) {
+    font-size: clamp(120px, 12vw, 200px) !important;
+  }
+
+  @media (min-width: 992px) {
+    font-size: clamp(150px, 14vw, 220px) !important;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: clamp(180px, 16vw, 250px) !important;
+  }
+}

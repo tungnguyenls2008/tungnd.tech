@@ -27,79 +27,70 @@
       <div class="row justify-content-center mb-4">
         <div class="col-lg-11">
           <div class="arch-panel">
-            <div class="arch-board">
-              <!-- Edge column -->
-              <div class="arch-column">
-                <div class="arch-col-label">{{ $t('architecture.colEdge') }}</div>
-                <button
-                  v-for="key in columns.edge"
-                  :key="key"
-                  type="button"
-                  class="arch-node"
-                  :class="{ 'is-active': selected === key }"
-                  :aria-pressed="selected === key"
-                  @click="selected = key"
+            <div class="flow-toolbar">
+              <span class="flow-hint">
+                <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+                {{ $t('architecture.tapHint') }}
+              </span>
+              <div class="flow-legend">
+                <span class="flow-legend__item">
+                  <span class="flow-legend__line flow-legend__line--flow"></span>
+                  {{ $t('architecture.legendFlow') }}
+                </span>
+                <span class="flow-legend__item">
+                  <span class="flow-legend__line flow-legend__line--support"></span>
+                  {{ $t('architecture.legendSupport') }}
+                </span>
+              </div>
+            </div>
+
+            <div class="flow-scroll">
+              <div class="flow-canvas">
+                <svg
+                  class="flow-svg"
+                  viewBox="0 0 1120 570"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  <span class="arch-node__icon">
-                    <i :class="nodes[key].icon" aria-hidden="true"></i>
-                  </span>
-                  <span class="arch-node__text">
-                    <strong>{{ $t(nodes[key].titleKey) }}</strong>
-                    <small>{{ $t(nodes[key].subKey) }}</small>
-                  </span>
-                </button>
-              </div>
+                  <defs>
+                    <marker
+                      id="arch-arrow"
+                      viewBox="0 0 10 10"
+                      refX="9"
+                      refY="5"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0,0 L10,5 L0,10 z" fill="var(--t-accent, #6b46c1)" />
+                    </marker>
+                  </defs>
+                  <path
+                    v-for="(edge, index) in edges"
+                    :key="index"
+                    :d="edge.d"
+                    class="flow-edge"
+                    :class="{ 'is-dashed': edge.dashed, 'is-flow': edge.flow }"
+                    marker-end="url(#arch-arrow)"
+                  />
+                </svg>
 
-              <div class="arch-flow" aria-hidden="true">
-                <span class="arch-flow__line"></span>
-                <span class="arch-flow__label">{{ $t('architecture.flowRequest') }}</span>
-              </div>
-
-              <!-- Services column -->
-              <div class="arch-column">
-                <div class="arch-col-label">{{ $t('architecture.colServices') }}</div>
                 <button
-                  v-for="key in columns.services"
-                  :key="key"
+                  v-for="node in layout"
+                  :key="node.key"
                   type="button"
-                  class="arch-node"
-                  :class="{ 'is-active': selected === key }"
-                  :aria-pressed="selected === key"
-                  @click="selected = key"
+                  class="flow-node"
+                  :class="{ 'is-active': selected === node.key }"
+                  :style="nodeStyle(node)"
+                  :aria-pressed="selected === node.key"
+                  @click="selected = node.key"
                 >
-                  <span class="arch-node__icon">
-                    <i :class="nodes[key].icon" aria-hidden="true"></i>
+                  <span class="flow-node__icon">
+                    <i :class="nodes[node.key].icon" aria-hidden="true"></i>
                   </span>
-                  <span class="arch-node__text">
-                    <strong>{{ $t(nodes[key].titleKey) }}</strong>
-                    <small>{{ $t(nodes[key].subKey) }}</small>
-                  </span>
-                </button>
-              </div>
-
-              <div class="arch-flow" aria-hidden="true">
-                <span class="arch-flow__line"></span>
-                <span class="arch-flow__label">{{ $t('architecture.flowData') }}</span>
-              </div>
-
-              <!-- Data column -->
-              <div class="arch-column">
-                <div class="arch-col-label">{{ $t('architecture.colData') }}</div>
-                <button
-                  v-for="key in columns.data"
-                  :key="key"
-                  type="button"
-                  class="arch-node"
-                  :class="{ 'is-active': selected === key }"
-                  :aria-pressed="selected === key"
-                  @click="selected = key"
-                >
-                  <span class="arch-node__icon">
-                    <i :class="nodes[key].icon" aria-hidden="true"></i>
-                  </span>
-                  <span class="arch-node__text">
-                    <strong>{{ $t(nodes[key].titleKey) }}</strong>
-                    <small>{{ $t(nodes[key].subKey) }}</small>
+                  <span class="flow-node__text">
+                    <strong>{{ $t(nodes[node.key].titleKey) }}</strong>
+                    <small>{{ $t(nodes[node.key].subKey) }}</small>
                   </span>
                 </button>
               </div>
@@ -168,19 +159,75 @@ const facts = [
   { value: '3', labelKey: 'architecture.factAiProviders' },
 ]
 
-const columns = {
-  edge: ['nginx'],
-  services: ['frontend', 'backend', 'ai', 'worker', 'perf'],
-  data: ['mysql', 'redis', 'minio', 'providers'],
-}
+const VIEW_W = 1120
+const VIEW_H = 570
+
+const layout = [
+  { key: 'client', x: 452, y: 20, w: 216, h: 58 },
+  { key: 'nginx', x: 322, y: 122, w: 216, h: 58 },
+  { key: 'certbot', x: 640, y: 122, w: 190, h: 58 },
+  { key: 'frontend', x: 30, y: 240, w: 220, h: 64 },
+  { key: 'backend', x: 300, y: 240, w: 220, h: 64 },
+  { key: 'ai', x: 570, y: 240, w: 220, h: 64 },
+  { key: 'perf', x: 840, y: 240, w: 240, h: 64 },
+  { key: 'worker', x: 300, y: 350, w: 220, h: 58 },
+  { key: 'mysql', x: 30, y: 460, w: 220, h: 64 },
+  { key: 'redis', x: 300, y: 460, w: 220, h: 64 },
+  { key: 'minio', x: 570, y: 460, w: 220, h: 64 },
+  { key: 'providers', x: 840, y: 460, w: 240, h: 64 },
+]
+
+const edges = [
+  // Client -> Nginx
+  { d: 'M560 78 C560 102 470 98 430 122', flow: true },
+  // Certbot -> Nginx (support)
+  { d: 'M640 151 H544', dashed: true },
+  // Nginx -> app services
+  { d: 'M430 180 C430 214 140 204 140 240', flow: true },
+  { d: 'M430 180 C430 208 410 214 410 240', flow: true },
+  { d: 'M430 180 C430 214 680 204 680 240', flow: true },
+  { d: 'M430 180 C470 218 960 198 960 240', flow: true },
+  // Laravel -> data & queue
+  { d: 'M330 304 C220 345 140 370 140 460', flow: true },
+  { d: 'M410 304 V350', flow: true },
+  { d: 'M490 304 C620 365 680 370 680 460', flow: true },
+  // Queue -> Redis
+  { d: 'M410 408 V460', flow: true },
+  // AI -> Redis & AI providers
+  { d: 'M620 304 C520 360 460 390 410 460', flow: true },
+  { d: 'M750 304 C860 350 960 370 960 460', flow: true },
+  // Perf lab support link from Nginx already; dashed relation Perf -> backend? keep separate
+  { d: 'M840 272 C760 284 560 284 520 272', dashed: true },
+]
+
+const nodeStyle = node => ({
+  left: `${(node.x / VIEW_W) * 100}%`,
+  top: `${(node.y / VIEW_H) * 100}%`,
+  width: `${(node.w / VIEW_W) * 100}%`,
+  height: `${(node.h / VIEW_H) * 100}%`,
+})
 
 const nodes = {
+  client: {
+    icon: 'fas fa-user',
+    titleKey: 'architecture.nodes.client.title',
+    subKey: 'architecture.nodes.client.sub',
+    descKey: 'architecture.nodes.client.desc',
+    stack: ['HTTPS 443', 'SPA / API / AI chat', 'Mobile & desktop'],
+  },
   nginx: {
     icon: 'fas fa-shield-halved',
     titleKey: 'architecture.nodes.nginx.title',
     subKey: 'architecture.nodes.nginx.sub',
     descKey: 'architecture.nodes.nginx.desc',
-    stack: ['Nginx 1.25', 'Certbot / Let’s Encrypt', 'Reverse proxy', 'Gzip + security headers'],
+    stack: ['Nginx 1.25', 'Reverse proxy', 'Gzip + security headers', 'Docker networks'],
+  },
+  certbot: {
+    icon: 'fas fa-certificate',
+    titleKey: 'architecture.nodes.certbot.title',
+    subKey: 'architecture.nodes.certbot.sub',
+    descKey: 'architecture.nodes.certbot.desc',
+    stack: ['Certbot', 'Let’s Encrypt', 'Auto-renew every 12h', 'Webroot challenge'],
   },
   frontend: {
     icon: 'fab fa-vuejs',
@@ -299,7 +346,7 @@ const nodes = {
 }
 
 .arch-panel {
-  padding: 1.4rem;
+  padding: 1.2rem 1.3rem 1.4rem;
   border-radius: var(--t-card-radius, 18px);
   border: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
   background: var(--t-surface, rgba(255, 255, 255, 0.94));
@@ -308,162 +355,199 @@ const nodes = {
   backdrop-filter: var(--craft-blur, none);
 }
 
-.arch-board {
-  display: grid;
-  grid-template-columns: 1fr 42px 1.25fr 42px 1fr;
-  gap: 0.6rem;
-  align-items: stretch;
-}
-
-.arch-column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.arch-col-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--t-muted, #6c757d);
-  padding: 0 0.15rem 0.1rem;
-}
-
-.arch-node {
+.flow-toolbar {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.flow-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--t-muted, #6c757d);
+}
+
+.flow-hint i {
+  color: var(--t-accent, #6b46c1);
+}
+
+.flow-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.7rem;
+  color: var(--t-muted, #6c757d);
+}
+
+.flow-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.flow-legend__line {
+  width: 26px;
+  height: 0;
+  border-top: 2px solid var(--t-accent, #6b46c1);
+}
+
+.flow-legend__line--flow {
+  border-top-style: dashed;
+}
+
+.flow-legend__line--support {
+  border-top-style: dotted;
+  opacity: 0.65;
+}
+
+.flow-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.flow-canvas {
+  position: relative;
   width: 100%;
-  padding: 0.65rem 0.7rem;
+  min-width: 900px;
+  aspect-ratio: 1120 / 570;
+}
+
+.flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flow-edge {
+  fill: none;
+  stroke: var(--t-accent, #6b46c1);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.flow-edge.is-dashed {
+  stroke-dasharray: 4 6;
+  opacity: 0.55;
+  stroke-width: 1.5;
+}
+
+.flow-edge.is-flow {
+  stroke-dasharray: 9 7;
+  animation: flowDash 1.3s linear infinite;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.flow-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.55rem;
   text-align: left;
   border-radius: calc(var(--t-card-radius, 16px) - 6px);
-  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.14));
-  background: var(--t-surface-2, rgba(45, 46, 95, 0.04));
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.16));
+  background: var(--t-surface-2, rgba(255, 255, 255, 0.9));
   color: var(--t-ink, #2d2e5f);
   font-family: var(--t-body, 'Quicksand', sans-serif);
   cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(45, 46, 95, 0.06);
   transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease,
-    box-shadow 0.24s ease,
-    background 0.24s ease;
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
 }
 
-.arch-node:hover {
+.flow-node:hover {
   transform: translateY(-2px);
   border-color: var(--t-accent, #6b46c1);
-  box-shadow: 0 8px 20px rgba(45, 46, 95, 0.12);
+  box-shadow: 0 8px 18px rgba(45, 46, 95, 0.14);
+  z-index: 2;
 }
 
-.arch-node:active {
-  transform: scale(0.985);
+.flow-node:active {
+  transform: scale(0.98);
 }
 
-.arch-node.is-active {
+.flow-node.is-active {
   border-color: var(--t-accent, #6b46c1);
   background: var(--t-badge-bg, rgba(107, 70, 193, 0.1));
-  box-shadow: 0 0 0 1px var(--t-accent, #6b46c1);
+  box-shadow: 0 0 0 1.5px var(--t-accent, #6b46c1);
+  z-index: 2;
 }
 
-.arch-node:focus-visible {
+.flow-node:focus-visible {
   outline: 2px solid var(--t-accent, #6b46c1);
   outline-offset: 2px;
+  z-index: 3;
 }
 
-.arch-node__icon {
-  width: 34px;
-  height: 34px;
+.flow-node__icon {
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: 7px;
   background: var(--t-badge-bg, rgba(107, 70, 193, 0.08));
   color: var(--t-accent, #6b46c1);
-  font-size: 0.95rem;
+  font-size: 0.74rem;
   transition:
-    background 0.24s ease,
-    color 0.24s ease,
-    transform 0.24s ease;
+    background 0.22s ease,
+    color 0.22s ease;
 }
 
-.arch-node.is-active .arch-node__icon,
-.arch-node:hover .arch-node__icon {
+.flow-node.is-active .flow-node__icon,
+.flow-node:hover .flow-node__icon {
   background: var(--t-accent, #6b46c1);
   color: var(--t-on-accent, #ffffff);
-  transform: scale(1.04);
 }
 
-.arch-node__text {
+.flow-node__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
-.arch-node__text strong {
-  font-size: 0.88rem;
+.flow-node__text strong {
+  font-size: 0.76rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.arch-node__text small {
-  font-size: 0.7rem;
+.flow-node__text small {
+  font-size: 0.62rem;
   color: var(--t-muted, #6c757d);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.arch-flow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  position: relative;
-}
-
-.arch-flow__line {
-  width: 2px;
-  flex: 1;
-  max-height: 160px;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--t-accent, #6b46c1) 0 8px,
-    transparent 8px 16px
-  );
-  background-size: 2px 32px;
-  animation: archFlow 1.1s linear infinite;
-  opacity: 0.8;
-}
-
-@keyframes archFlow {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 32px;
-  }
-}
-
-.arch-flow__label {
-  font-size: 0.6rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--t-muted, #6c757d);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
 }
 
 .arch-detail {
-  margin-top: 1.1rem;
+  margin-top: 1rem;
   padding: 1.05rem 1.1rem;
   border-radius: calc(var(--t-card-radius, 18px) - 6px);
   border: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
@@ -567,47 +651,8 @@ const nodes = {
 }
 
 @media (max-width: 991px) {
-  .arch-board {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
-
-  .arch-flow {
-    flex-direction: row;
-    gap: 0.6rem;
-    padding: 0.1rem 0;
-  }
-
-  .arch-flow__line {
-    width: 100%;
-    height: 2px;
-    max-height: none;
-    flex: 1;
-    background: repeating-linear-gradient(
-      to right,
-      var(--t-accent, #6b46c1) 0 8px,
-      transparent 8px 16px
-    );
-    background-size: 32px 2px;
-    animation-name: archFlowHorizontal;
-  }
-
-  .arch-flow__label {
-    writing-mode: horizontal-tb;
-    transform: none;
-  }
-
   .arch-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@keyframes archFlowHorizontal {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 32px 0;
   }
 }
 
@@ -616,8 +661,9 @@ const nodes = {
     padding: 1rem;
   }
 
-  .arch-node {
-    padding: 0.6rem;
+  .flow-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .arch-footnote {
@@ -626,13 +672,13 @@ const nodes = {
   }
 }
 
-html[data-motion='reduced'] .arch-flow__line {
+html[data-motion='reduced'] .flow-edge.is-flow {
   animation: none;
 }
 
-html[data-motion='reduced'] .arch-node,
+html[data-motion='reduced'] .flow-node,
 html[data-motion='reduced'] .arch-detail-enter-active,
 html[data-motion='reduced'] .arch-detail-leave-active {
-  transition-duration: 0.18s;
+  transition-duration: 0.16s;
 }
 </style>
