@@ -4,6 +4,8 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://tungnd.tech/sitemap.xml
+
 # Specific instructions for major search engines
 User-agent: Googlebot
 Allow: /

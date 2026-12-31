@@ -23,6 +23,10 @@
               <i class="fas fa-envelope me-2" aria-hidden="true"></i>
               {{ $t('hero.contactButton') }}
             </a>
+            <a href="#contact" class="button button--secondary" @click.prevent="bookCall">
+              <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>
+              {{ $t('growth.bookCall') }}
+            </a>
           </div>
 
           <!-- Hero Stats with Template Counters -->
@@ -63,6 +67,9 @@
 
 <script setup>
 import AnimatedCounter from '@/components/AnimatedCounter.vue'
+import { goToContact } from '@/composables/useContactNav'
+
+const bookCall = () => goToContact('call')
 </script>
 
 <style lang="scss" scoped>

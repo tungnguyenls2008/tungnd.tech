@@ -1,16 +1,14 @@
 import { createI18n } from 'vue-i18n'
+import { initialLocale } from '@/composables/useRouting'
 
 import en from './locales/en.json'
 import vi from './locales/vi.json'
 
 const messages = { en, vi }
 
-const savedLanguage =
-  (typeof localStorage !== 'undefined' ? localStorage.getItem('preferred-language') : null) || 'en'
-
 const i18n = createI18n({
   legacy: false,
-  locale: ['en', 'vi'].includes(savedLanguage) ? savedLanguage : 'en',
+  locale: initialLocale(),
   fallbackLocale: 'en',
   messages,
   globalInjection: true,

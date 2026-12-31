@@ -8,7 +8,7 @@
       <div class="row no-gutters justify-content-between align-items-center">
         <div class="col-auto d-flex align-items-center">
           <div class="header-logo">
-            <a class="header-logo__link" href="#top" @click="scrollToTop">
+            <a class="header-logo__link" :href="isHome ? '#top' : localePath('/')" @click="scrollToTop">
               <span class="header-logo__text">{{ $t('brand.name') }}</span>
             </a>
           </div>
@@ -34,7 +34,7 @@
                 <a
                   class="main-menu__link"
                   :class="{ 'is-current': activeSection === item.id }"
-                  :href="`#${item.id}`"
+                  :href="isHome ? `#${item.id}` : localePath(`/#${item.id}`)"
                   :aria-current="activeSection === item.id ? 'location' : null"
                   @click="smoothScroll"
                 >
@@ -65,8 +65,12 @@
           <div class="dropdown-trigger d-md-none" @click="toggleMobileMenu">
             <div class="dropdown-trigger__item"></div>
           </div>
-          <a class="button button--squared d-none d-lg-inline-block" href="/pdf/NGUYEN-DUC-TUNG.pdf" target="_blank">
-            <span>{{ $t('hero.cvButton') }}</span>
+          <a
+            class="button button--squared d-none d-lg-inline-block header-cta"
+            :href="localePath('/?topic=call#contact')"
+            @click="onBookCall"
+          >
+            <span>{{ $t('growth.bookCall') }}</span>
           </a>
         </div>
       </div>
@@ -86,12 +90,22 @@
           <ul class="mobile-nav-list">
             <li v-for="item in navItems" :key="item.id">
               <a
-                :href="`#${item.id}`"
+                :href="isHome ? `#${item.id}` : localePath(`/#${item.id}`)"
                 :class="{ 'is-current': activeSection === item.id }"
                 @click="smoothScroll"
                 ><i :class="item.icon" class="me-2" aria-hidden="true"></i>{{ $t(item.label) }}</a
               >
             </li>
+          </ul>
+        </div>
+
+        <div class="mobile-nav-section">
+          <h3>{{ $t('footer.pagesTitle') }}</h3>
+          <ul class="mobile-nav-list">
+            <li><a :href="localePath('/services')"><i class="fas fa-briefcase me-2" aria-hidden="true"></i>{{ $t('nav.services') }}</a></li>
+            <li><a :href="localePath('/notes')"><i class="fas fa-pen-nib me-2" aria-hidden="true"></i>{{ $t('nav.notes') }}</a></li>
+            <li><a :href="localePath('/resume')"><i class="fas fa-id-card me-2" aria-hidden="true"></i>{{ $t('nav.resume') }}</a></li>
+            <li><a :href="localePath('/hire/laravel-developer-vietnam')"><i class="fas fa-user-tie me-2" aria-hidden="true"></i>{{ $t('nav.hire') }}</a></li>
           </ul>
         </div>
 
@@ -148,6 +162,10 @@
               <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span>
               <span>{{ $t('hero.cvButton') }}</span>
             </a>
+            <a :href="localePath('/?topic=call#contact')" class="contact-link" @click="onBookCall">
+              <span class="icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+              <span>{{ $t('growth.bookCall') }}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -156,20 +174,27 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 import { useTheme } from '@/composables/useTheme'
 import { smoothScrollTo, smoothScrollToElement } from '@/composables/useSmoothScroll'
+import { currentRoute, localePath } from '@/composables/useRouting'
+import { goToContact } from '@/composables/useContactNav'
 import ThemeChooser from '@/components/ThemeChooser.vue'
 
 const headerRef = ref(null)
 const isMobileMenuOpen = ref(false)
 const activeSection = ref('')
+const isHome = computed(() => currentRoute.value === '/')
 let spyTicking = false
 
 const updateActiveSection = () => {
   spyTicking = false
   if (typeof document === 'undefined') return
+  if (!isHome.value) {
+    activeSection.value = ''
+    return
+  }
   const headerHeight = headerRef.value ? headerRef.value.offsetHeight : 80
   const probe = window.scrollY + headerHeight + 140
   let current = ''
@@ -217,6 +242,10 @@ const scrollToSection = sectionId => {
 }
 
 const smoothScroll = event => {
+  if (!isHome.value) {
+    closeMobileMenu()
+    return
+  }
   event.preventDefault()
   closeMobileMenu()
   const href = event.currentTarget.getAttribute('href')
@@ -225,9 +254,19 @@ const smoothScroll = event => {
 }
 
 const scrollToTop = event => {
+  if (!isHome.value) {
+    closeMobileMenu()
+    return
+  }
   event.preventDefault()
   closeMobileMenu()
   smoothScrollTo(0)
+}
+
+const onBookCall = event => {
+  event.preventDefault()
+  closeMobileMenu()
+  goToContact('call')
 }
 
 const changeLanguage = code => {

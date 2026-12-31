@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Nguyen Duc Tung",
+    "label": "Senior Web Developer & Solution Architect",
+    "email": "tungnguyenls2008@gmail.com",
+    "phone": "+84914831089",
+    "url": "https://tungnd.tech",
+    "summary": "Senior Web Developer & Solution Architect with 7+ years building scalable platforms, fintech and enterprise systems, now AI-augmented with GitHub Copilot, Cursor and Claude Code.",
+    "location": { "city": "Ho Chi Minh City", "countryCode": "VN" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "tungnguyen0a280", "url": "https://www.linkedin.com/in/tungnguyen0a280/" },
+      { "network": "GitHub", "username": "tungnguyenls2008", "url": "https://github.com/tungnguyenls2008" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Mitsui & Co., Ltd",
+      "position": "Solution Architect / Technical Leader",
+      "summary": "Led a microservice platform; coordinated 10+ external vendors; built social network, marketplace and OMS; reduced repetitive task time and cost by 70%."
+    },
+    {
+      "name": "FPT Software",
+      "position": "Technical Leader / Senior Developer",
+      "summary": "Delivered 5+ major systems within two years; improved team productivity by 20%; 100% customer satisfaction."
+    },
+    {
+      "name": "NEXTTECH - Ngan Luong JSC",
+      "position": "Senior Developer (Fintech - Payment Gateway)",
+      "summary": "Built a secure payment gateway processing 50,000+ daily transactions, multi-bank integration with 99.8% success rate, fraud detection reducing chargebacks by 40%, API responses under 200ms."
+    }
+  ],
+  "skills": [
+    { "name": "Backend", "keywords": ["PHP", "Laravel", "MySQL", "Redis", "Microservices"] },
+    { "name": "Frontend", "keywords": ["Vue.js", "JavaScript", "TypeScript", "HTML5", "CSS"] },
+    { "name": "Cloud & DevOps", "keywords": ["AWS", "S3", "CloudFront", "Lambda", "DynamoDB", "SES", "Docker", "CI/CD"] },
+    { "name": "AI & Automation", "keywords": ["GitHub Copilot", "Cursor", "Claude Code", "Prompt Engineering", "AI Tool Building"] }
+  ],
+  "certificates": [
+    { "name": "AWS Cloud Architect", "issuer": "UDACITY", "date": "2023" },
+    { "name": "Certified PHP Developer", "issuer": "CODEGYM JSC", "date": "2020" },
+    { "name": "Security Network Professional", "issuer": "BACHKHOA-APTECH", "date": "2018" }
+  ],
+  "languages": [
+    { "language": "Vietnamese", "fluency": "Native" },
+    { "language": "English", "fluency": "TOEIC 804" }
+  ]
+}

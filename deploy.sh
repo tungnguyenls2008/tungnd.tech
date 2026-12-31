@@ -3,24 +3,25 @@
 # Deploy the static portfolio to AWS (S3 + CloudFront).
 #
 # Usage:
-#   ./deploy.sh                # build + upload + invalidate
-#   SKIP_BUILD=1 ./deploy.sh   # upload existing dist/ without rebuilding
+#   ./deploy.sh                # build + prerender + upload + invalidate
+#   SKIP_BUILD=1 ./deploy.sh   # prerender + upload existing dist/ without rebuilding
 #
-# Requires: aws CLI configured with a profile that can write to the bucket
-# and create CloudFront invalidations. Override defaults via env vars below.
+# Requires: aws CLI (profile portfolio), npm/node, python3 with Playwright for prerender.
 
 set -euo pipefail
 
-# --- Config (override via environment) -------------------------------------
 AWS_PROFILE="${AWS_PROFILE:-portfolio}"
 BUCKET="${BUCKET:-tungnd-tech-portfolio}"
 DISTRIBUTION_ID="${DISTRIBUTION_ID:-E1GCBRGE88KNVB}"
 DIST_DIR="${DIST_DIR:-dist}"
-# ---------------------------------------------------------------------------
 
 export AWS_PROFILE
-
 cd "$(dirname "$0")"
+
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+if [ -x "../.venv/bin/python3" ]; then
+  PYTHON_BIN="../.venv/bin/python3"
+fi
 
 if [ "${SKIP_BUILD:-0}" != "1" ]; then
   echo "==> Building site..."
@@ -32,17 +33,23 @@ if [ ! -d "$DIST_DIR" ]; then
   exit 1
 fi
 
+if [ "${SKIP_PRERENDER:-0}" != "1" ]; then
+  echo "==> Prerendering routes + sitemap..."
+  "$PYTHON_BIN" scripts/prerender.py
+fi
+
 echo "==> Syncing hashed assets (long cache)..."
 aws s3 sync "$DIST_DIR/" "s3://$BUCKET/" \
   --delete \
   --exclude "index.html" \
+  --exclude "*.html" \
   --exclude "robots.txt" \
+  --exclude "sitemap.xml" \
   --exclude "*.pdf" \
   --cache-control "public,max-age=31536000,immutable"
 
 if compgen -G "$DIST_DIR/**/*.pdf" > /dev/null 2>&1 || compgen -G "$DIST_DIR/*.pdf" > /dev/null 2>&1; then
-  echo "==> Uploading PDFs (short cache, mutable filenames)..."
-  # cp (not sync) so headers are always (re)applied even when bytes are unchanged.
+  echo "==> Uploading PDFs (short cache)..."
   aws s3 cp "$DIST_DIR/" "s3://$BUCKET/" \
     --recursive \
     --exclude "*" \
@@ -51,8 +58,11 @@ if compgen -G "$DIST_DIR/**/*.pdf" > /dev/null 2>&1 || compgen -G "$DIST_DIR/*.p
     --cache-control "public,max-age=3600,must-revalidate"
 fi
 
-echo "==> Uploading index.html (no-cache)..."
-aws s3 cp "$DIST_DIR/index.html" "s3://$BUCKET/index.html" \
+echo "==> Uploading prerendered HTML (no-cache)..."
+aws s3 cp "$DIST_DIR/" "s3://$BUCKET/" \
+  --recursive \
+  --exclude "*" \
+  --include "*.html" \
   --cache-control "no-cache,no-store,must-revalidate" \
   --content-type "text/html; charset=utf-8"
 
@@ -61,6 +71,13 @@ if [ -f "$DIST_DIR/robots.txt" ]; then
   aws s3 cp "$DIST_DIR/robots.txt" "s3://$BUCKET/robots.txt" \
     --cache-control "public,max-age=3600" \
     --content-type "text/plain; charset=utf-8"
+fi
+
+if [ -f "$DIST_DIR/sitemap.xml" ]; then
+  echo "==> Uploading sitemap.xml..."
+  aws s3 cp "$DIST_DIR/sitemap.xml" "s3://$BUCKET/sitemap.xml" \
+    --cache-control "public,max-age=3600" \
+    --content-type "application/xml"
 fi
 
 echo "==> Invalidating CloudFront cache..."

@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Nguyen;Duc Tung;;;
+FN:Tung Nguyen
+ORG:Independent
+TITLE:Senior Web Developer & Solution Architect
+TEL;TYPE=CELL:+84914831089
+EMAIL;TYPE=INTERNET:tungnguyenls2008@gmail.com
+URL:https://tungnd.tech
+ADR;TYPE=WORK:;;Ho Chi Minh City;;;Vietnam
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/tungnguyen0a280/
+X-SOCIALPROFILE;TYPE=github:https://github.com/tungnguyenls2008
+NOTE:Senior Web Developer & Solution Architect - PHP/Laravel, Vue, AWS, AI-augmented delivery
+END:VCARD

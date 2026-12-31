@@ -63,3 +63,11 @@ from a WSL path).
 - **Contact form copy** is plain-language for visitors; technical details live here and in the Stack architecture panel.
 - **Notification email:** SES sends a branded HTML email (plain-text fallback included) built by `infra/lambda/email_template.py` (tracked alongside `infra/lambda/index.py`); design uses inline CSS/table layout for Gmail/Outlook compatibility.
 - Inspect submissions: `aws dynamodb scan --table-name tungnd-contact --profile portfolio --region ap-southeast-1`.
+
+
+## Growth / SEO / conversion (2026-12-31)
+
+- Routes: `/`, `/services`, `/resume`, `/hire/laravel-developer-vietnam`, `/hire/php-solution-architect`, `/hire/ai-augmented-developer`, `/notes`, `/notes/aws-full-stack-on-pennies`, `/notes/ai-augmented-delivery` + `/vi/...` counterparts.
+- `./deploy.sh` now builds → runs `scripts/prerender.py` (18 static HTML pages + `sitemap.xml`) → uploads HTML with no-cache. CloudFront Function `tungnd-rewrite-index` (setup once via `scripts/setup-cloudfront-function.sh`) rewrites extensionless/directory paths to `index.html`.
+- Static assets: `public/resume.txt`, `public/resume.json`, `public/tung-nguyen.vcf`, `public/og-image.png` (`scripts/generate-og.py`).
+- Contact Lambda (`infra/lambda/index.py`) handles `kind: contact | cv_request | event`; stores extras (`topic`, `preferredDate`, `preferredTime`, `service`, `ref`, `utm_*`) and analytics events in DynamoDB `tungnd-analytics` (TTL 90 days). SES production access is enabled and visitor auto-replies are attempted (recorded as `autoReplySent`). Check stats: `aws dynamodb scan --table-name tungnd-analytics --profile portfolio --region ap-southeast-1`.

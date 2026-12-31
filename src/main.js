@@ -8,15 +8,16 @@ import '@fortawesome/fontawesome-free/css/all.min.css'
 import './assets/styles/unicode-fonts.css'
 import './assets/styles/main.scss'
 import './assets/styles/themes.css'
+import './assets/styles/pages.css'
 import { initTheme } from './composables/useTheme'
+import { initialLocale } from './composables/useRouting'
 
-// Apply saved language direction and theme on first load
-const saved =
-  (typeof localStorage !== 'undefined' ? localStorage.getItem('preferred-language') : null) || 'en'
+// Apply initial language (from /vi URL prefix or saved preference) and theme
+const saved = initialLocale()
 initTheme()
 if (typeof document !== 'undefined') {
   document.documentElement.lang = saved
-  document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr'
+  document.documentElement.dir = 'ltr'
 }
 
 createApp(App).use(i18n).mount('#app')

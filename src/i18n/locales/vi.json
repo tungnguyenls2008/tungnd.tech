@@ -10,7 +10,12 @@
     "certified": "Chứng Chỉ",
     "contact": "Kết Nối",
     "craft": "Tay nghề",
-    "architecture": "Hệ thống"
+    "architecture": "Hệ thống",
+    "services": "Dịch vụ",
+    "notes": "Bài viết",
+    "resume": "CV",
+    "hire": "Tuyển dụng",
+    "bookCall": "Đặt lịch gọi"
   },
   "mobile": {
     "navigation": "Điều hướng",
@@ -386,6 +391,103 @@
     "copied": "Đã copy!",
     "successTitle": "Cảm ơn — tin nhắn đã được gửi!",
     "successBody": "Tin nhắn đã được lưu lại, tôi sẽ phản hồi bạn sớm nhất có thể.",
-    "sendAnother": "Gửi tin khác"
+    "sendAnother": "Gửi tin khác",
+    "topic": "Tôi liên hệ về",
+    "topicPlaceholder": "Chọn chủ đề (tuỳ chọn)",
+    "topicCall": "Đặt lịch trao đổi 15 phút",
+    "topicJob": "Cơ hội việc làm",
+    "topicProject": "Dự án / freelance",
+    "topicAudit": "Đánh giá AWS / kiến trúc",
+    "topicOther": "Nội dung khác",
+    "preferredDate": "Ngày mong muốn",
+    "preferredTime": "Giờ mong muốn",
+    "timeNote": "Tôi sẽ xác nhận lịch qua email — thời gian hiển thị theo UTC+7 (TP. Hồ Chí Minh) nếu bạn không ghi chú khác."
+  },
+  "seo": {
+    "homeTitle": "Tung Nguyen — Senior Web Developer & Solution Architect",
+    "homeDescription": "Senior Web Developer & Solution Architect hơn 7 năm kinh nghiệm xây dựng nền tảng mở rộng, fintech và hệ thống doanh nghiệp — tăng tốc cùng GitHub Copilot, Cursor và Claude Code."
+  },
+  "growth": {
+    "hireBarLabel": "Trạng thái sẵn sàng hợp tác",
+    "hireBarText": "Sẵn sàng cho vị trí cấp cao & dự án freelance",
+    "bookCall": "Đặt lịch gọi",
+    "downloadCv": "Tải CV",
+    "copyEmail": "Copy email",
+    "copied": "Đã copy!",
+    "dismiss": "Đóng"
+  },
+  "lead": {
+    "eyebrow": "Tài liệu miễn phí",
+    "title": "Nhận CV 1 trang + 3 case study",
+    "text": "Để lại email, tôi sẽ gửi CV và bộ case study ngắn. Phù hợp cho nhà tuyển dụng và đội ngũ đang cân nhắc dự án.",
+    "emailLabel": "Email của bạn",
+    "emailPlaceholder": "recruiter{'@'}congty.com",
+    "submit": "Gửi bộ CV cho tôi",
+    "sending": "Đang gửi…",
+    "privacy": "Chỉ dùng để gửi bộ CV. Có thể ngừng nhận bất cứ lúc nào bằng cách trả lời email.",
+    "successTitle": "Đã gửi đi!",
+    "successText": "Cảm ơn bạn — hãy kiểm tra hộp thư nhé. Bạn cũng có thể tải CV hoặc xem CV ATS ngay bây giờ.",
+    "downloadCv": "Tải CV (PDF)",
+    "viewResume": "Xem CV ATS",
+    "close": "Đóng"
+  },
+  "share": {
+    "label": "Chia sẻ",
+    "linkedin": "Chia sẻ lên LinkedIn",
+    "x": "Chia sẻ lên X",
+    "facebook": "Chia sẻ lên Facebook",
+    "email": "Chia sẻ qua email",
+    "copy": "Copy liên kết",
+    "more": "Thêm tuỳ chọn chia sẻ"
+  },
+  "footer": {
+    "tagline": "Senior Web Developer & Solution Architect — xây nền tảng mở rộng, quy trình tăng tốc cùng AI và hạ tầng AWS tinh gọn.",
+    "pagesTitle": "Trang",
+    "sectionsTitle": "Khám phá",
+    "connectTitle": "Kết nối"
+  },
+  "services": {
+    "bestFor": "Phù hợp với",
+    "engagement": "Hình thức hợp tác"
+  },
+  "notes": {
+    "eyebrow": "Ghi chú & chia sẻ",
+    "title": "Ghi chú về xây dựng & triển khai",
+    "lead": "Các bài viết thực tế về kiến trúc, chi phí AWS và triển khai cùng AI — bài học từ công việc production.",
+    "readMore": "Đọc bài viết",
+    "backToList": "Tất cả bài viết",
+    "metaTitle": "Bài viết — AWS, Laravel & triển khai cùng AI | Tung Nguyen",
+    "metaDescription": "Ghi chú kỹ thuật của Tung Nguyen về kiến trúc AWS, nền tảng tĩnh tiết kiệm chi phí, Laravel và quy trình phát triển cùng AI.",
+    "ctaTitle": "Muốn mang cách làm này vào đội ngũ của bạn?",
+    "ctaText": "Đặt lịch trao đổi ngắn hoặc gửi yêu cầu về dự án / vị trí của bạn."
+  },
+  "resume": {
+    "eyebrow": "CV",
+    "name": "Tung Nguyen",
+    "subtitle": "Senior Web Developer & Solution Architect",
+    "location": "TP. Hồ Chí Minh, Việt Nam (UTC+7) — remote / hybrid",
+    "metaTitle": "CV — Tung Nguyen | Senior Web Developer & Solution Architect",
+    "metaDescription": "CV thân thiện ATS của Tung Nguyen — Senior Web Developer & Solution Architect hơn 7 năm với PHP/Laravel, Vue, AWS và triển khai cùng AI.",
+    "summaryTitle": "Tóm tắt chuyên môn",
+    "summary": "Senior Web Developer & Solution Architect với hơn 7 năm kinh nghiệm xây dựng nền tảng mở rộng, fintech và hệ thống doanh nghiệp. Tôi kết hợp kiến trúc backend vững chắc (PHP/Laravel, MySQL, Redis, AWS) với giao diện Vue chỉn chu và quy trình AI-first dùng GitHub Copilot, Cursor và Claude Code.",
+    "skillsTitle": "Kỹ năng chính",
+    "experienceTitle": "Kinh nghiệm",
+    "certsTitle": "Chứng chỉ & đào tạo",
+    "languagesTitle": "Ngôn ngữ",
+    "availabilityTitle": "Trạng thái",
+    "availabilityText": "Sẵn sàng cho vị trí senior / architect và dự án freelance — remote hoặc hybrid, tiếng Anh & tiếng Việt.",
+    "print": "In / Lưu PDF",
+    "downloadPdf": "Tải CV (PDF)",
+    "downloadTxt": "Tải CV ATS dạng text",
+    "downloadJson": "Tải JSON Resume",
+    "saveContact": "Lưu danh bạ (vCard)"
+  },
+  "twin": {
+    "label": "Hỏi AI twin của tôi",
+    "title": "AI twin của Tung",
+    "status": "Trợ lý kịch bản · trả lời tức thì",
+    "close": "Đóng chat",
+    "placeholder": "Hỏi về kinh nghiệm, kỹ năng, lịch rảnh…",
+    "send": "Gửi câu hỏi"
   }
 }

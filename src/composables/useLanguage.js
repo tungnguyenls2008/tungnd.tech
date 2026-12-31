@@ -1,5 +1,6 @@
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
+import { parsePath, switchLocalePath } from './useRouting'
 
 export const useLanguage = () => {
   const { locale, t } = useI18n()
@@ -22,6 +23,12 @@ export const useLanguage = () => {
     if (typeof document !== 'undefined') {
       document.documentElement.dir = 'ltr'
       document.documentElement.lang = languageCode
+    }
+    if (typeof window !== 'undefined') {
+      const pathLocale = parsePath(window.location.pathname).locale
+      if (pathLocale !== languageCode) {
+        switchLocalePath(languageCode)
+      }
     }
   }
 

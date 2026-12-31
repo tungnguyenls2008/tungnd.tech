@@ -10,7 +10,12 @@
     "certified": "Certified",
     "contact": "Let's Connect",
     "craft": "Craft",
-    "architecture": "Stack"
+    "architecture": "Stack",
+    "services": "Services",
+    "notes": "Notes",
+    "resume": "Resume",
+    "hire": "Hire me",
+    "bookCall": "Book a call"
   },
   "mobile": {
     "navigation": "Navigation",
@@ -386,6 +391,103 @@
     "copied": "Copied!",
     "successTitle": "Thanks — your message is on its way!",
     "successBody": "It has been saved and I will get back to you as soon as possible.",
-    "sendAnother": "Send another message"
+    "sendAnother": "Send another message",
+    "topic": "I’m reaching out about",
+    "topicPlaceholder": "Select a topic (optional)",
+    "topicCall": "Booking a 15-min call",
+    "topicJob": "Job opportunity",
+    "topicProject": "Project / freelance work",
+    "topicAudit": "AWS / architecture review",
+    "topicOther": "Something else",
+    "preferredDate": "Preferred date",
+    "preferredTime": "Preferred time",
+    "timeNote": "I’ll confirm a slot by email — times shown are in UTC+7 (Ho Chi Minh City) unless you note otherwise."
+  },
+  "seo": {
+    "homeTitle": "Tung Nguyen — Senior Web Developer & Solution Architect",
+    "homeDescription": "Senior Web Developer & Solution Architect with 7+ years building scalable platforms, fintech and enterprise systems — now AI-augmented with GitHub Copilot, Cursor and Claude Code."
+  },
+  "growth": {
+    "hireBarLabel": "Hiring or freelance availability",
+    "hireBarText": "Open to senior roles & freelance projects",
+    "bookCall": "Book a call",
+    "downloadCv": "Download CV",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "dismiss": "Dismiss"
+  },
+  "lead": {
+    "eyebrow": "Free resource",
+    "title": "Get my 1-page CV + 3 case studies",
+    "text": "Leave your email and I’ll send my CV and a short case-study pack. Perfect for recruiters and teams evaluating a project.",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "recruiter{'@'}company.com",
+    "submit": "Send me the CV pack",
+    "sending": "Sending…",
+    "privacy": "Only used to send the CV pack. Unsubscribe anytime by replying.",
+    "successTitle": "On its way!",
+    "successText": "Thanks — check your inbox shortly. You can also download the CV or view the ATS resume right now.",
+    "downloadCv": "Download CV (PDF)",
+    "viewResume": "View ATS resume",
+    "close": "Close"
+  },
+  "share": {
+    "label": "Share",
+    "linkedin": "Share on LinkedIn",
+    "x": "Share on X",
+    "facebook": "Share on Facebook",
+    "email": "Share by email",
+    "copy": "Copy link",
+    "more": "More sharing options"
+  },
+  "footer": {
+    "tagline": "Senior Web Developer & Solution Architect — building scalable platforms, AI-augmented workflows and lean AWS infrastructure.",
+    "pagesTitle": "Pages",
+    "sectionsTitle": "Explore",
+    "connectTitle": "Connect"
+  },
+  "services": {
+    "bestFor": "Best for",
+    "engagement": "Engagement"
+  },
+  "notes": {
+    "eyebrow": "Notes & insights",
+    "title": "Notes from building & shipping",
+    "lead": "Practical write-ups on architecture, AWS costs and AI-augmented delivery — lessons from real production work.",
+    "readMore": "Read the note",
+    "backToList": "All notes",
+    "metaTitle": "Notes — AWS, Laravel & AI-augmented delivery | Tung Nguyen",
+    "metaDescription": "Practical engineering notes by Tung Nguyen on AWS architecture, cost-efficient static platforms, Laravel and AI-augmented delivery.",
+    "ctaTitle": "Want this kind of thinking on your team?",
+    "ctaText": "Book a short intro call or send a brief about your project or role."
+  },
+  "resume": {
+    "eyebrow": "Resume",
+    "name": "Tung Nguyen",
+    "subtitle": "Senior Web Developer & Solution Architect",
+    "location": "Ho Chi Minh City, Vietnam (UTC+7) — remote / hybrid",
+    "metaTitle": "Resume — Tung Nguyen | Senior Web Developer & Solution Architect",
+    "metaDescription": "ATS-friendly resume of Tung Nguyen — Senior Web Developer & Solution Architect with 7+ years in PHP/Laravel, Vue, AWS and AI-augmented delivery.",
+    "summaryTitle": "Professional summary",
+    "summary": "Senior Web Developer & Solution Architect with 7+ years of experience building scalable platforms, fintech and enterprise systems. I combine strong backend architecture (PHP/Laravel, MySQL, Redis, AWS) with polished Vue interfaces and an AI-first delivery workflow using GitHub Copilot, Cursor and Claude Code.",
+    "skillsTitle": "Core skills",
+    "experienceTitle": "Experience",
+    "certsTitle": "Certifications & training",
+    "languagesTitle": "Languages",
+    "availabilityTitle": "Availability",
+    "availabilityText": "Open to senior engineering / architect roles and freelance projects — remote or hybrid, English & Vietnamese.",
+    "print": "Print / Save as PDF",
+    "downloadPdf": "Download CV (PDF)",
+    "downloadTxt": "Download ATS text CV",
+    "downloadJson": "Download JSON Resume",
+    "saveContact": "Save contact (vCard)"
+  },
+  "twin": {
+    "label": "Ask my AI twin",
+    "title": "Tung's AI twin",
+    "status": "Scripted assistant · instant answers",
+    "close": "Close chat",
+    "placeholder": "Ask about experience, skills, availability…",
+    "send": "Send question"
   }
 }

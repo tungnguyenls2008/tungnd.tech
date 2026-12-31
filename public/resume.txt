@@ -1,0 +1,46 @@
+TUNG NGUYEN — NGUYEN DUC TUNG
+Senior Web Developer & Solution Architect
+Ho Chi Minh City, Vietnam (UTC+7) — Remote / Hybrid
+Email: tungnguyenls2008@gmail.com
+Phone: +84 914 831 089
+Website: https://tungnd.tech
+LinkedIn: https://www.linkedin.com/in/tungnguyen0a280/
+GitHub: https://github.com/tungnguyenls2008
+
+PROFESSIONAL SUMMARY
+Senior Web Developer & Solution Architect with 7+ years of experience building scalable platforms, fintech and enterprise systems. Combines strong backend architecture (PHP/Laravel, MySQL, Redis, AWS) with polished Vue interfaces and an AI-first delivery workflow (GitHub Copilot, Cursor, Claude Code).
+
+CORE SKILLS
+PHP · Laravel · MySQL · Redis · Vue.js · JavaScript/TypeScript · AWS (S3, CloudFront, Route53, Lambda, DynamoDB, SES) · Docker & CI/CD · AI tooling & Prompt engineering · Workflow automation
+
+EXPERIENCE
+Mitsui & Co., Ltd — Solution Architect / Technical Leader
+- Led microservice platform increasing user engagement by 25%
+- Managed 10+ external vendors, cutting 30% forecasted man-hours
+- Built comprehensive platform including social network, marketplace, and OMS
+- Reduced repetitive task time and cost by over 70%
+
+FPT Software — Technical Leader / Senior Developer
+- Achieved 100% customer satisfaction across all projects
+- Delivered 5+ major systems within two years
+- Improved team productivity by 20%
+- CSS score of 99+/100 across all projects
+
+NEXTTECH - Ngan Luong JSC — Senior Developer (Fintech - Payment Gateway)
+- Developed secure payment gateway processing 50,000+ daily transactions
+- Implemented multi-bank integration with 99.8% success rate
+- Built fraud detection system reducing chargebacks by 40%
+- Optimized API response time to under 200ms
+
+CERTIFICATIONS
+- AWS Cloud Architect — UDACITY, 2023
+- Certified PHP Developer — CODEGYM JSC, 2020
+- Security Network Professional — BACHKHOA-APTECH, 2018
+
+LANGUAGES
+Vietnamese (native), English (TOEIC 804)
+
+AVAILABILITY
+Open to senior engineering / architect roles and freelance projects — remote or hybrid.
+
+PDF CV: https://tungnd.tech/pdf/NGUYEN-DUC-TUNG.pdf

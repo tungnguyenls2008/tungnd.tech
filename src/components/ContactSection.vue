@@ -25,6 +25,13 @@
                 </span>
               </div>
             </div>
+
+            <div class="contact-extra">
+              <ShareButtons />
+              <a class="contact-vcard" :href="localePath('/tung-nguyen.vcf')" download>
+                <i class="fas fa-address-card" aria-hidden="true"></i> {{ $t('resume.saveContact') }}
+              </a>
+            </div>
           </div>
         </div>
 
@@ -143,6 +150,31 @@
                       {{ $t(errors.email) }}
                     </p>
                   </div>
+                  <div class="col-md-6">
+                    <label class="field-label" for="cf-topic">{{ $t('contactForm.topic') }}</label>
+                    <select id="cf-topic" v-model="form.topic" class="field-input">
+                      <option value="">{{ $t('contactForm.topicPlaceholder') }}</option>
+                      <option value="call">{{ $t('contactForm.topicCall') }}</option>
+                      <option value="job">{{ $t('contactForm.topicJob') }}</option>
+                      <option value="project">{{ $t('contactForm.topicProject') }}</option>
+                      <option value="audit">{{ $t('contactForm.topicAudit') }}</option>
+                      <option value="other">{{ $t('contactForm.topicOther') }}</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3 col-6">
+                    <label class="field-label" for="cf-date">{{ $t('contactForm.preferredDate') }}</label>
+                    <input id="cf-date" v-model="form.preferredDate" class="field-input" type="date" />
+                  </div>
+                  <div class="col-md-3 col-6">
+                    <label class="field-label" for="cf-time">{{ $t('contactForm.preferredTime') }}</label>
+                    <input id="cf-time" v-model="form.preferredTime" class="field-input" type="time" />
+                  </div>
+                  <div class="col-12 time-note-row" v-if="form.topic === 'call'">
+                    <p class="time-note">
+                      <i class="fas fa-clock" aria-hidden="true"></i>
+                      {{ $t('contactForm.timeNote') }}
+                    </p>
+                  </div>
                   <div class="col-12">
                     <label class="field-label" for="cf-message">{{ $t('contactForm.message') }}</label>
                     <textarea
@@ -224,8 +256,11 @@
 </template>
 
 <script setup>
-import { reactive, ref, computed } from 'vue'
+import { reactive, ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { CONTACT_ENDPOINT, CONTACT_EMAIL } from '@/config'
+import { localePath } from '@/composables/useRouting'
+import { getAttribution, trackEvent } from '@/composables/useAnalytics'
+import ShareButtons from '@/components/ShareButtons.vue'
 
 const contactLinks = [
   {
@@ -270,7 +305,16 @@ const contactLinks = [
 ]
 
 /* Contact form */
-const form = reactive({ name: '', email: '', message: '', company: '' })
+const form = reactive({
+  name: '',
+  email: '',
+  message: '',
+  company: '',
+  topic: '',
+  preferredDate: '',
+  preferredTime: '',
+  service: '',
+})
 const errors = reactive({ name: '', email: '', message: '' })
 const touched = reactive({ name: false, email: false, message: false })
 const state = ref('idle')
@@ -360,23 +404,72 @@ const submitForm = async () => {
     return
   }
   try {
+    const attr = getAttribution()
     const response = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
+        kind: 'contact',
         name: form.name,
         email: form.email,
         message: form.message,
         company: form.company,
+        topic: form.topic,
+        preferredDate: form.preferredDate,
+        preferredTime: form.preferredTime,
+        service: form.service,
+        page: window.location.pathname,
+        ...attr,
       }),
     })
     const data = await response.json().catch(() => ({}))
     if (!response.ok || data.ok === false) throw new Error('submit_failed')
+    trackEvent('contact_submit', { topic: form.topic || 'general', service: form.service || '' })
     state.value = 'success'
   } catch {
     state.value = 'error'
   }
 }
+
+const topicDefaultMessage = topic => {
+  if (topic === 'call') return 'Hi Tung, I’d like to book a 15-min call.'
+  if (topic === 'job') return 'Hi Tung, I’d like to talk about a role on our team.'
+  if (topic === 'project') return 'Hi Tung, I have a project I’d like to discuss.'
+  if (topic === 'audit') return 'Hi Tung, I’d like an AWS / architecture review.'
+  return ''
+}
+
+const applyTopicPrefill = (topic, service = '') => {
+  if (!topic) return
+  form.topic = ['call', 'job', 'project', 'audit', 'other'].includes(topic) ? topic : 'other'
+  if (service) form.service = service
+  if (!form.message) form.message = topicDefaultMessage(form.topic)
+  if (form.topic === 'project' && service && !form.message) {
+    form.message = `Hi Tung, I’m interested in the "${service}" service.`
+  }
+}
+
+const onPrefillEvent = event => {
+  const { topic, service } = event.detail || {}
+  applyTopicPrefill(topic, service)
+}
+
+const onQueryPrefill = () => {
+  if (typeof window === 'undefined') return
+  const params = new URLSearchParams(window.location.search)
+  const topic = params.get('topic')
+  const service = params.get('service')
+  if (topic || service) applyTopicPrefill(topic, service || '')
+}
+
+onMounted(() => {
+  onQueryPrefill()
+  window.addEventListener('contact:prefill', onPrefillEvent)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('contact:prefill', onPrefillEvent)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -821,5 +914,65 @@ html[data-motion='reduced'] .btn-spinner {
 
 html[data-motion='reduced'] .success-icon {
   animation: none;
+}
+
+.contact-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.contact-vcard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--t-accent, #6b46c1);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.16));
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contact-vcard:hover {
+  border-color: var(--t-accent, #6b46c1);
+  transform: translateY(-1px);
+}
+
+select.field-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--t-muted, #6c757d) 50%),
+    linear-gradient(135deg, var(--t-muted, #6c757d) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+
+.time-note-row {
+  margin-top: -0.25rem;
+}
+
+.time-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--t-muted, #6c757d);
+}
+
+.time-note i {
+  color: var(--t-accent, #6b46c1);
 }
 </style>
