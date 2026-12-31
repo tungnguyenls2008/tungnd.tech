@@ -41,7 +41,7 @@ from a WSL path).
 ## Structure
 
 - `index.html` — Vite entry (SEO meta, fonts)
-- `src/` — Vue 3 components (incl. `ThemeChooser.vue`, `CraftSection.vue`, `ScrollProgress.vue`), composables (incl. `useLenis.js` smooth scroll), i18n (`en.json`, `vi.json`), styles (`assets/styles/`, incl. `themes.css`)
+- `src/` — Vue 3 components (incl. `ThemeChooser.vue`, `CraftSection.vue`, `ArchitectureSection.vue`, `CommandPalette.vue`, `UtilityDock.vue`, `ScrollProgress.vue`), composables (incl. `useLenis.js`, `useMotionPreference.js`, `useTheme.js`), i18n (`en.json`, `vi.json`), styles (`assets/styles/`, incl. `themes.css`), public runtime config `config.js`
 - **Themes:** header/mobile chooser switches between Classic (default), Digital, Designer, Sketch, Swiss Print and Glass Sunset — see `DESIGN-REVIEW.md`
 - `public/` — fonts, CV PDF (`NGUYEN-DUC-TUNG.pdf`), flags, robots.txt, favicon, profile photo, craft case-study covers (`images/craft/`) and vendored Lenis (`vendor/lenis.min.js`)
 - `cv-src/` — CV HTML source + profile photo
@@ -52,3 +52,12 @@ from a WSL path).
 
 - Design review (2026-12-31) found concrete enhancement opportunities — see `DESIGN-REVIEW.md`.
 - `.gitignore` excludes `node_modules`, `dist`, `.cvtools` and `public/_cvbuild`.
+
+
+## Contact form backend (AWS serverless, no secrets in the browser)
+
+- Frontend posts JSON to the public Lambda Function URL in `src/config.js` (endpoint URL is public, not a credential).
+- **AWS Lambda** `tungnd-contact-handler` (`ap-southeast-1`, Python 3.12) validates the payload server-side, stores it in **DynamoDB** table `tungnd-contact` (`id` partition key, PAY_PER_REQUEST), and sends an email via **SES** using its IAM execution role (`tungnd-contact-lambda-role`).
+- CORS on the Function URL allows `https://tungnd.tech`, `https://www.tungnd.tech`, `http://localhost:4173`.
+- **SES sandbox:** sender/recipient `tungnguyenls2008@gmail.com` must be verified once via the AWS verification email; until then submissions still store in DynamoDB with `emailSent=false`.
+- Inspect submissions: `aws dynamodb scan --table-name tungnd-contact --profile portfolio --region ap-southeast-1`.

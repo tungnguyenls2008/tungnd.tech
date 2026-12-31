@@ -9,7 +9,8 @@
     "domains": "Domains",
     "certified": "Certified",
     "contact": "Let's Connect",
-    "craft": "Craft"
+    "craft": "Craft",
+    "architecture": "Stack"
   },
   "mobile": {
     "navigation": "Navigation",
@@ -225,5 +226,138 @@
     "metricAiAssistants": "AI assistants in daily workflow",
     "metricWorkflow": "AI-first delivery",
     "metricPrompt": "prompt-optimised pipelines"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "dock": {
+    "label": "Quick controls"
+  },
+  "clock": {
+    "label": "HCM",
+    "hint": "Ho Chi Minh City local time (UTC+7)"
+  },
+  "palette": {
+    "label": "Command palette",
+    "short": "Jump to",
+    "trigger": "Open command palette (Ctrl/⌘ + K)",
+    "placeholder": "Search sections, themes, actions…",
+    "empty": "No matching commands",
+    "hintNav": "navigate",
+    "hintSelect": "select",
+    "hintClose": "close",
+    "brand": "tungnd.tech",
+    "groupNavigate": "Navigate",
+    "groupTheme": "Theme",
+    "groupLanguage": "Language",
+    "groupActions": "Actions",
+    "groupLinks": "Links",
+    "themeHint": "Switch theme"
+  },
+  "motion": {
+    "label": "Motion",
+    "full": "Full",
+    "reduced": "Reduced",
+    "switchToFull": "Switch to full motion",
+    "switchToReduced": "Switch to reduced motion"
+  },
+  "architecture": {
+    "title": "The full-stack platform behind the portfolio",
+    "description": "Before this lean static site, tungnd.tech was a full web application: a Vue 3 SPA, a Laravel 10 API, a Go AI service, a queue worker, a polyglot performance lab, MySQL, Redis and MinIO — orchestrated with Docker Compose, Nginx and Certbot. Tap any node to see what it does.",
+    "colEdge": "Edge",
+    "colServices": "Application services",
+    "colData": "Data & AI",
+    "flowRequest": "requests",
+    "flowData": "read / write",
+    "detailLabel": "Selected architecture node",
+    "factContainers": "Docker services in production",
+    "factNetworks": "isolated Docker networks",
+    "factRuntimes": "languages in the performance lab",
+    "factAiProviders": "AI providers with failover",
+    "footnote": "This portfolio now runs as a lean static Vue 3 + Vite build on S3 + CloudFront (near-zero cost, instant deploys) — the full-stack platform above powered the earlier tungnd.tech and still lives in the doantu-v2 repository.",
+    "repoButton": "View the full-stack repo on GitHub",
+    "nodes": {
+      "nginx": {
+        "title": "Nginx + TLS edge",
+        "sub": "Reverse proxy & Let's Encrypt",
+        "desc": "Terminates TLS with Certbot auto-renewal, serves the Vue SPA, and routes /api → Laravel, /ai → Go service, /perf/* → the polyglot lab and /api/omr → Java with gzip and security headers."
+      },
+      "frontend": {
+        "title": "Vue 3 SPA",
+        "sub": "Vite · Pinia · Vue Router",
+        "desc": "Rich portfolio & OMS front end with vue-i18n, prerendered SEO pages and interactive visualisations (three.js, globe.gl, Leaflet, D3, Cytoscape, Tone.js, VexFlow), served by nginx in production."
+      },
+      "backend": {
+        "title": "Laravel 10 API",
+        "sub": "PHP 8.3 · JWT · Eloquent",
+        "desc": "REST API for portfolio projects, media gallery, comments, contact, admin CRUD, analytics and a game engine; talks to MinIO, MySQL and Redis and dispatches heavy media work to the queue."
+      },
+      "ai": {
+        "title": "Go AI service",
+        "sub": "Go 1.21 · multi-provider failover",
+        "desc": "Context-aware AI chat, suggestions, translation, missing-person extraction and text reformatting with automatic failover between Gemini, OpenAI and Groq, Redis response cache and per-IP rate limiting."
+      },
+      "worker": {
+        "title": "Queue worker",
+        "sub": "Laravel queues · Redis",
+        "desc": "Runs ProcessAudioJob, ProcessImageJob and ProcessVideoJob with retries and backoff so uploads and media processing never block HTTP requests."
+      },
+      "perf": {
+        "title": "Polyglot performance lab",
+        "sub": "7 runtimes behind /perf/*",
+        "desc": "Node.js, Python, C++, PHP, .NET, Go and Java microservices for benchmarking, race-condition demos and Note Dance OMR integration — all routed through the same Nginx edge."
+      },
+      "mysql": {
+        "title": "MySQL 8",
+        "sub": "Primary relational store",
+        "desc": "Runs the main Laravel schema plus a separate game_theory_nations schema; persistent volume, strict SQL mode, healthchecks and Docker-secret credentials."
+      },
+      "redis": {
+        "title": "Redis 7.2",
+        "sub": "Cache · session · queue",
+        "desc": "Stores Laravel cache, session and queue plus the AI response cache; password-protected, memory cap with LRU policy and shared by backend, worker and AI service."
+      },
+      "minio": {
+        "title": "MinIO S3",
+        "sub": "Media & asset storage",
+        "desc": "S3-compatible object storage for portfolio media, images, audio and video; Laravel streams objects through /api/files with long cache headers."
+      },
+      "providers": {
+        "title": "AI providers",
+        "sub": "Gemini · OpenAI · Groq",
+        "desc": "External LLM providers with health tracking and automatic fallback: Google Gemini primary, OpenAI and Groq as backups, keys mounted via Docker secrets."
+      }
+    }
+  },
+  "contactForm": {
+    "eyebrow": "Have a project in mind?",
+    "title": "Send a message",
+    "subtitle": "Validated client-side, stored in DynamoDB and delivered by AWS Lambda + SES — no backend servers, no credentials in the browser.",
+    "name": "Your name",
+    "namePlaceholder": "Jane Doe",
+    "email": "Email",
+    "emailPlaceholder": "jane{'@'}company.com",
+    "message": "Message",
+    "messagePlaceholder": "Tell me about the project, team or role…",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "statusReady": "Ready to send",
+    "statusSent": "Message sent",
+    "statusFailed": "Delivery failed",
+    "errNameRequired": "Please enter your name.",
+    "errNameLong": "Name is too long (120 characters max).",
+    "errEmailRequired": "Please enter your email.",
+    "errEmailInvalid": "Please enter a valid email address.",
+    "errMessageRequired": "Please write a short message.",
+    "errMessageLong": "Message is too long (5000 characters max).",
+    "privacyNote": "Your details are sent over HTTPS to a Lambda function and stored privately in DynamoDB.",
+    "errorTitle": "Could not send right now.",
+    "errorBody": "The message was not submitted — please try again, or use the email fallback below.",
+    "mailtoFallback": "Open in email app",
+    "copyDraft": "Copy message",
+    "copied": "Copied!",
+    "successTitle": "Thanks — your message is on its way!",
+    "successBody": "It has been saved and I will get back to you as soon as possible.",
+    "sendAnother": "Send another message"
   }
 }

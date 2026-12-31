@@ -9,7 +9,8 @@
     "domains": "Lĩnh Vực",
     "certified": "Chứng Chỉ",
     "contact": "Kết Nối",
-    "craft": "Tay nghề"
+    "craft": "Tay nghề",
+    "architecture": "Hệ thống"
   },
   "mobile": {
     "navigation": "Điều hướng",
@@ -225,5 +226,138 @@
     "metricAiAssistants": "trợ lý AI dùng hằng ngày",
     "metricWorkflow": "quy trình AI-first",
     "metricPrompt": "pipeline tối ưu prompt"
+  },
+  "a11y": {
+    "skip": "Bỏ qua đến nội dung"
+  },
+  "dock": {
+    "label": "Điều khiển nhanh"
+  },
+  "clock": {
+    "label": "HCM",
+    "hint": "Giờ TP. Hồ Chí Minh (UTC+7)"
+  },
+  "palette": {
+    "label": "Bảng lệnh",
+    "short": "Tìm nhanh",
+    "trigger": "Mở bảng lệnh (Ctrl/⌘ + K)",
+    "placeholder": "Tìm mục, giao diện, hành động…",
+    "empty": "Không có lệnh phù hợp",
+    "hintNav": "di chuyển",
+    "hintSelect": "chọn",
+    "hintClose": "đóng",
+    "brand": "tungnd.tech",
+    "groupNavigate": "Điều hướng",
+    "groupTheme": "Giao diện",
+    "groupLanguage": "Ngôn ngữ",
+    "groupActions": "Hành động",
+    "groupLinks": "Liên kết",
+    "themeHint": "Đổi giao diện"
+  },
+  "motion": {
+    "label": "Chuyển động",
+    "full": "Đầy đủ",
+    "reduced": "Rút gọn",
+    "switchToFull": "Chuyển sang chuyển động đầy đủ",
+    "switchToReduced": "Chuyển sang chuyển động rút gọn"
+  },
+  "architecture": {
+    "title": "Kiến trúc full-stack phía sau portfolio",
+    "description": "Trước khi trở thành site tĩnh gọn nhẹ này, tungnd.tech từng là một web app đầy đủ: Vue 3 SPA, Laravel 10 API, dịch vụ AI Go, queue worker, phòng thí nghiệm hiệu năng đa ngôn ngữ, MySQL, Redis và MinIO — vận hành bằng Docker Compose, Nginx và Certbot. Bấm vào từng node để xem chi tiết.",
+    "colEdge": "Edge",
+    "colServices": "Dịch vụ ứng dụng",
+    "colData": "Dữ liệu & AI",
+    "flowRequest": "request",
+    "flowData": "đọc / ghi",
+    "detailLabel": "Node kiến trúc đang chọn",
+    "factContainers": "dịch vụ Docker ở production",
+    "factNetworks": "mạng Docker cô lập",
+    "factRuntimes": "ngôn ngữ trong lab hiệu năng",
+    "factAiProviders": "nhà cung cấp AI có failover",
+    "footnote": "Portfolio này giờ là bản tĩnh Vue 3 + Vite trên S3 + CloudFront (chi phí gần bằng 0, deploy tức thì) — hệ thống full-stack ở trên đã vận hành tungnd.tech trước đây và vẫn nằm trong repo doantu-v2.",
+    "repoButton": "Xem repo full-stack trên GitHub",
+    "nodes": {
+      "nginx": {
+        "title": "Nginx + TLS edge",
+        "sub": "Reverse proxy & Let's Encrypt",
+        "desc": "Kết thúc TLS với Certbot tự động gia hạn, phục vụ SPA Vue và định tuyến /api → Laravel, /ai → dịch vụ Go, /perf/* → phòng thí nghiệm đa ngôn ngữ và /api/omr → Java, kèm gzip và security headers."
+      },
+      "frontend": {
+        "title": "Vue 3 SPA",
+        "sub": "Vite · Pinia · Vue Router",
+        "desc": "Frontend portfolio & OMS với vue-i18n, các trang SEO prerender và trực quan hoá tương tác (three.js, globe.gl, Leaflet, D3, Cytoscape, Tone.js, VexFlow), được nginx phục vụ ở production."
+      },
+      "backend": {
+        "title": "Laravel 10 API",
+        "sub": "PHP 8.3 · JWT · Eloquent",
+        "desc": "REST API cho dự án portfolio, thư viện media, bình luận, liên hệ, admin CRUD, analytics và game engine; làm việc với MinIO, MySQL, Redis và đẩy tác vụ media nặng vào queue."
+      },
+      "ai": {
+        "title": "Dịch vụ AI Go",
+        "sub": "Go 1.21 · đa nhà cung cấp",
+        "desc": "AI chat theo ngữ cảnh, gợi ý, dịch, trích xuất thông tin người mất tích và định dạng lại văn bản với cơ chế failover tự động giữa Gemini, OpenAI và Groq, cache Redis và giới hạn tốc độ theo IP."
+      },
+      "worker": {
+        "title": "Queue worker",
+        "sub": "Laravel queues · Redis",
+        "desc": "Chạy ProcessAudioJob, ProcessImageJob và ProcessVideoJob với retry và backoff để upload và xử lý media không chặn HTTP request."
+      },
+      "perf": {
+        "title": "Phòng thí nghiệm hiệu năng đa ngôn ngữ",
+        "sub": "7 runtime sau /perf/*",
+        "desc": "Các microservice Node.js, Python, C++, PHP, .NET, Go và Java cho benchmark, demo race-condition và tích hợp Note Dance OMR — tất cả đi qua cùng một Nginx edge."
+      },
+      "mysql": {
+        "title": "MySQL 8",
+        "sub": "Kho dữ liệu quan hệ chính",
+        "desc": "Chạy schema Laravel chính cùng schema game_theory_nations riêng; volume bền vững, chế độ SQL nghiêm ngặt, healthcheck và mật khẩu qua Docker secret."
+      },
+      "redis": {
+        "title": "Redis 7.2",
+        "sub": "Cache · session · queue",
+        "desc": "Lưu cache, session, queue của Laravel và cache phản hồi AI; có mật khẩu, giới hạn bộ nhớ với LRU và dùng chung cho backend, worker và AI service."
+      },
+      "minio": {
+        "title": "MinIO S3",
+        "sub": "Lưu trữ media & tài nguyên",
+        "desc": "Object storage tương thích S3 cho media portfolio, ảnh, audio và video; Laravel stream qua /api/files với cache header dài."
+      },
+      "providers": {
+        "title": "Nhà cung cấp AI",
+        "sub": "Gemini · OpenAI · Groq",
+        "desc": "Các LLM bên ngoài có theo dõi sức khoẻ và tự động fallback: Google Gemini chính, OpenAI và Groq dự phòng, key gắn qua Docker secrets."
+      }
+    }
+  },
+  "contactForm": {
+    "eyebrow": "Có dự án muốn trao đổi?",
+    "title": "Gửi tin nhắn",
+    "subtitle": "Được kiểm tra phía client, lưu vào DynamoDB và gửi qua AWS Lambda + SES — không cần server riêng, không lộ credential trên trình duyệt.",
+    "name": "Họ tên",
+    "namePlaceholder": "Nguyễn Văn A",
+    "email": "Email",
+    "emailPlaceholder": "ban{'@'}congty.com",
+    "message": "Lời nhắn",
+    "messagePlaceholder": "Kể cho tôi nghe về dự án, đội ngũ hoặc vị trí bạn đang tuyển…",
+    "submit": "Gửi tin nhắn",
+    "sending": "Đang gửi…",
+    "statusReady": "Sẵn sàng gửi",
+    "statusSent": "Đã gửi",
+    "statusFailed": "Gửi chưa thành công",
+    "errNameRequired": "Vui lòng nhập họ tên.",
+    "errNameLong": "Họ tên quá dài (tối đa 120 ký tự).",
+    "errEmailRequired": "Vui lòng nhập email.",
+    "errEmailInvalid": "Email chưa đúng định dạng.",
+    "errMessageRequired": "Vui lòng nhập lời nhắn.",
+    "errMessageLong": "Lời nhắn quá dài (tối đa 5000 ký tự).",
+    "privacyNote": "Thông tin được gửi qua HTTPS tới Lambda và lưu riêng tư trong DynamoDB.",
+    "errorTitle": "Chưa gửi được lúc này.",
+    "errorBody": "Tin nhắn chưa được gửi đi — vui lòng thử lại hoặc dùng phương án email bên dưới.",
+    "mailtoFallback": "Mở ứng dụng email",
+    "copyDraft": "Copy nội dung",
+    "copied": "Đã copy!",
+    "successTitle": "Cảm ơn — tin nhắn đã được gửi!",
+    "successBody": "Tin nhắn đã được lưu lại, tôi sẽ phản hồi bạn sớm nhất có thể.",
+    "sendAnother": "Gửi tin khác"
   }
 }

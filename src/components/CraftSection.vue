@@ -792,7 +792,11 @@ const copyEmail = async () => {
     }
     document.body.removeChild(area)
   }
-  toast.value = t('craft.copiedToast')
+  showToast(t('craft.copiedToast'))
+}
+
+const showToast = message => {
+  toast.value = message
   if (toastTimer) clearTimeout(toastTimer)
   toastTimer = setTimeout(() => {
     toast.value = ''
@@ -806,6 +810,16 @@ const onGlobalKeydown = event => {
   if (event.key === 'Escape') {
     if (selectedStudy.value) closeStudy()
   }
+}
+
+const onOpenStudyEvent = event => {
+  const key = event.detail && event.detail.key
+  const study = studies.find(item => item.key === key)
+  if (study) openStudy(study)
+}
+
+const onToastEvent = event => {
+  if (event.detail && event.detail.message) showToast(event.detail.message)
 }
 
 // New rows/cards created by pagination, filtering or sorting must be observed too,
@@ -845,6 +859,8 @@ onMounted(() => {
   observePendingReveals()
 
   window.addEventListener('keydown', onGlobalKeydown)
+  window.addEventListener('craft:open-study', onOpenStudyEvent)
+  window.addEventListener('craft:toast', onToastEvent)
 })
 
 // Re-observe dynamic rows whenever the table page / filtered set / active tab changes.
@@ -870,6 +886,8 @@ onBeforeUnmount(() => {
   pendingTimers.clear()
   if (typeof window !== 'undefined' && window.__lenis) window.__lenis.start()
   window.removeEventListener('keydown', onGlobalKeydown)
+  window.removeEventListener('craft:open-study', onOpenStudyEvent)
+  window.removeEventListener('craft:toast', onToastEvent)
 })
 </script>
 
@@ -2050,6 +2068,7 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) {
   /* Short opacity/simple transitions only (no springs, loops or parallax) — never instant on/off */
   .craft-reveal,
   .table-row.craft-reveal {
@@ -2103,5 +2122,56 @@ onBeforeUnmount(() => {
   .accordion-body {
     transition-duration: 0.24s !important;
   }
+  }
+}
+
+/* Runtime motion toggle: reduced mode (short simple transitions, no loops) */
+html[data-motion='reduced'] .craft-reveal,
+html[data-motion='reduced'] .table-row.craft-reveal {
+  transform: none !important;
+  transition: opacity 0.24s ease !important;
+  transition-delay: var(--reveal-delay, 0ms) !important;
+}
+
+html[data-motion='reduced'] .chart-bar {
+  transition: transform 0.24s ease !important;
+  transition-delay: var(--bar-delay, 0s) !important;
+}
+
+html[data-motion='reduced'] .craft-reveal.is-visible .gauge-fg {
+  animation-duration: 0.24s !important;
+}
+
+html[data-motion='reduced'] .media-skeleton,
+html[data-motion='reduced'] .status-dot,
+html[data-motion='reduced'] .lazy-dot {
+  animation: none !important;
+}
+
+html[data-motion='reduced'] .mini-spinner,
+html[data-motion='reduced'] .detail-spinner {
+  animation-duration: 1.6s !important;
+}
+
+html[data-motion='reduced'] .study-card:hover,
+html[data-motion='reduced'] .study-card:active,
+html[data-motion='reduced'] .kpi:hover,
+html[data-motion='reduced'] .filter-chip:hover,
+html[data-motion='reduced'] .craft-copy-btn:hover,
+html[data-motion='reduced'] .craft-copy-btn:active {
+  transform: none !important;
+}
+
+html[data-motion='reduced'] .study-card:hover .study-media.is-loaded img {
+  transform: scale(1) !important;
+}
+
+html[data-motion='reduced'] .accordion-collapse,
+html[data-motion='reduced'] .accordion-body {
+  transition-duration: 0.24s !important;
+}
+
+html[data-motion='reduced'] .craft-toast {
+  animation-duration: 0.24s !important;
 }
 </style>

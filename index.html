@@ -15,6 +15,20 @@
           document.documentElement.setAttribute('data-theme', 'classic')
         }
       })()
+      ;(function () {
+        try {
+          var m = localStorage.getItem('preferred-motion')
+          if (m !== 'full' && m !== 'reduce') {
+            m =
+              window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'reduce'
+                : 'full'
+          }
+          document.documentElement.setAttribute('data-motion', m)
+        } catch (e) {
+          document.documentElement.setAttribute('data-motion', 'full')
+        }
+      })()
     </script>
 
     <title>Tung Nguyen - Senior Web Developer & Solution Architect</title>

@@ -200,6 +200,7 @@ const navItems = [
   { id: 'experience', label: 'nav.experience', icon: 'fas fa-briefcase' },
   { id: 'skills', label: 'nav.skills', icon: 'fas fa-tools' },
   { id: 'craft', label: 'nav.craft', icon: 'fas fa-layer-group' },
+  { id: 'architecture', label: 'nav.architecture', icon: 'fas fa-sitemap' },
   { id: 'domains', label: 'nav.domains', icon: 'fas fa-globe' },
   { id: 'certified', label: 'nav.certified', icon: 'fas fa-trophy' },
   { id: 'contact', label: 'nav.contact', icon: 'fas fa-envelope' },

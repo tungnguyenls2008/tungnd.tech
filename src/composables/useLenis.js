@@ -1,6 +1,7 @@
 // Inertial smooth scrolling via vendored Lenis (MIT, 1.3.32).
-// Runs for everyone; under prefers-reduced-motion it uses a snappier lerp
-// (short, gentle glide) so the page still feels smooth rather than abrupt.
+// Full motion -> responsive lerp 0.09; reduced motion -> snappier gentle lerp 0.16.
+
+import { isMotionReduced } from './useMotionPreference'
 
 let lenisInstance = null
 let rafId = null
@@ -14,9 +15,7 @@ export const initSmoothScroll = () => {
     console.log('[ui-design] motion mode: CSS fallback · lenis not loaded')
     return null
   }
-  const prefersReduced =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const prefersReduced = isMotionReduced()
 
   lenisInstance = new LenisCtor({
     lerp: prefersReduced ? 0.16 : 0.09,
@@ -51,4 +50,9 @@ export const destroySmoothScroll = () => {
   }
   lenisInstance = null
   if (typeof window !== 'undefined') delete window.__lenis
+}
+
+export const restartSmoothScroll = () => {
+  destroySmoothScroll()
+  initSmoothScroll()
 }

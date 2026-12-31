@@ -1422,3 +1422,64 @@ html[data-theme='print'] .accordion-item {
 html[data-theme='print'] .cap-table th {
   border-bottom: 2px solid #111111;
 }
+
+/* Skip link + architecture/contact-form panels */
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 16px;
+  z-index: 3200;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--t-accent, #6b46c1);
+  color: var(--t-on-accent, #ffffff);
+  font-family: var(--t-body, 'Quicksand', sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(20, 10, 40, 0.25);
+  transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid var(--t-ink, #2d2e5f);
+  outline-offset: 2px;
+}
+
+html[data-theme='sunset'] .arch-panel,
+html[data-theme='sunset'] .arch-fact,
+html[data-theme='sunset'] .arch-footnote,
+html[data-theme='sunset'] .contact-form-panel {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-theme='sunset'] .arch-detail {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-theme='sketch'] .arch-panel,
+html[data-theme='sketch'] .contact-form-panel,
+html[data-theme='sketch'] .arch-fact,
+html[data-theme='sketch'] .arch-node,
+html[data-theme='sketch'] .arch-detail {
+  border-width: 2px !important;
+}
+
+html[data-theme='print'] .arch-panel,
+html[data-theme='print'] .contact-form-panel,
+html[data-theme='print'] .arch-node,
+html[data-theme='print'] .arch-detail {
+  border-color: #111111 !important;
+}
+
+html[data-theme='print'] .arch-footnote {
+  border-color: #111111 !important;
+  background: #ffffff !important;
+}
