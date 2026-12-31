@@ -124,3 +124,9 @@ capability with live, working elements instead of more content cards:
   current-section highlight on desktop and mobile.
 - All elements read the theme CSS variables with Classic fallbacks, so they automatically
   adapt to all six themes; all copy is localized in `en.json` and `vi.json`.
+
+## Smooth scrolling + motion polish — 2026-12-31
+
+- **Inertial smooth scrolling** wired with vendored Lenis 1.3.32 (`public/vendor/lenis.min.js`, MIT, loaded as a classic script before the app), initialised in `App.vue` via `src/composables/useLenis.js`; anchor navigation (`useSmoothScroll.js`) routes through Lenis so wheel + nav jumps share the same feel. Logs `[ui-design] motion mode: …` to the console.
+- **Reduced-motion fix:** the user's Chrome reports `prefers-reduced-motion: reduce`; previously that turned reveals/charts into instant on/off. Now reduced mode still shows short 0.24s fades / bar + gauge fills (no loops/springs/parallax), and Lenis uses a snappier gentle lerp instead of being disabled.
+- **New-element motion:** chart bars grow when the dashboard enters view (staggered), gauges fill on reveal (stroke-dashoffset keyframe), table rows + case-study cards + accordion items reveal with staggered `--reveal-delay`, accordion expands with a grid-rows transition, modal fades/scales in/out, cards lift + image zoom on hover, filters/tabs/pager/accordion buttons have press feedback, KPI tiles lift on hover, copy button lifts + presses, skeleton shimmer + status pulse remain.

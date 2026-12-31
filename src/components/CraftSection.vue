@@ -40,7 +40,10 @@
                     cy="40"
                     r="32"
                     :stroke-dasharray="gaugeDash(g.value)"
-                    :stroke-dashoffset="gaugeOffset(g.value)"
+                    :style="{
+                      '--gauge-circ': GAUGE_CIRCUMFERENCE,
+                      '--gauge-target': gaugeOffset(g.value),
+                    }"
                   />
                 </svg>
                 <div class="gauge-text">
@@ -86,7 +89,7 @@
                   width="64"
                   :height="bar.h"
                   rx="8"
-                  :style="{ animationDelay: bar.delay }"
+                  :style="{ '--bar-delay': bar.delay }"
                 />
                 <text class="bar-value" :x="bar.x + 32" :y="bar.y - 10" text-anchor="middle">
                   {{ bar.delta }}
@@ -162,7 +165,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="row in pagedRows" :key="row.key">
+                  <tr
+                    v-for="(row, rowIndex) in pagedRows"
+                    :key="row.key"
+                    class="craft-reveal table-row"
+                    :style="{ '--reveal-delay': rowIndex * 45 + 'ms' }"
+                  >
                     <td data-label="Skill"><strong>{{ row.label }}</strong></td>
                     <td data-label="Category">
                       <span class="tag">{{ categoryLabel(row.category) }}</span>
@@ -260,14 +268,19 @@
       </div>
 
       <!-- 4. Lazy-loaded case studies + accordion -->
-      <div class="row g-4 craft-reveal">
+      <div class="row g-4">
         <div class="col-lg-7">
-          <div class="panel-head panel-head--between">
+          <div class="panel-head panel-head--between craft-reveal">
             <h5 class="panel-title mb-0">{{ $t('craft.caseStudiesTitle') }}</h5>
             <span class="panel-hint">{{ $t('craft.caseStudiesHint') }}</span>
           </div>
           <div class="row g-3">
-            <div v-for="study in studies" :key="study.key" class="col-md-4">
+            <div
+              v-for="(study, index) in studies"
+              :key="study.key"
+              class="col-md-4 craft-reveal"
+              :style="{ '--reveal-delay': index * 120 + 'ms' }"
+            >
               <article
                 class="study-card"
                 role="button"
@@ -306,11 +319,16 @@
         </div>
 
         <div class="col-lg-5">
-          <div class="panel-head">
+          <div class="panel-head craft-reveal">
             <h5 class="panel-title mb-0">{{ $t('craft.faqTitle') }}</h5>
           </div>
           <div class="accordion">
-            <div v-for="item in faqs" :key="item.key" class="accordion-item">
+            <div
+              v-for="(item, index) in faqs"
+              :key="item.key"
+              class="accordion-item craft-reveal"
+              :style="{ '--reveal-delay': index * 110 + 'ms' }"
+            >
               <button
                 :id="`craft-faq-btn-${item.key}`"
                 type="button"
@@ -323,13 +341,15 @@
                 <i class="fas" :class="openFaq === item.key ? 'fa-minus' : 'fa-plus'" aria-hidden="true"></i>
               </button>
               <div
-                v-show="openFaq === item.key"
                 :id="`craft-faq-${item.key}`"
-                class="accordion-body"
+                class="accordion-collapse"
+                :class="{ 'is-open': openFaq === item.key }"
                 role="region"
                 :aria-labelledby="`craft-faq-btn-${item.key}`"
               >
-                {{ $t(item.aKey) }}
+                <div class="accordion-body">
+                  {{ $t(item.aKey) }}
+                </div>
               </div>
             </div>
           </div>
@@ -355,7 +375,8 @@
   </section>
 
   <Teleport to="body">
-    <div v-if="selectedStudy" class="study-modal-backdrop" @click.self="closeStudy">
+    <Transition name="modal">
+      <div v-if="selectedStudy" class="study-modal-backdrop" @click.self="closeStudy">
       <div
         class="study-modal"
         role="dialog"
@@ -380,8 +401,9 @@
         <span class="tag">{{ $t(selectedStudy.tagKey) }}</span>
         <h4>{{ $t(selectedStudy.titleKey) }}</h4>
         <p>{{ $t(selectedStudy.detailKey) }}</p>
+        </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -796,6 +818,15 @@ onBeforeUnmount(() => {
   border-radius: calc(var(--t-card-radius, 16px) - 4px);
   background: var(--t-surface-2, rgba(107, 70, 193, 0.06));
   border: 1px solid var(--t-border, rgba(45, 46, 95, 0.08));
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-3px);
+  border-color: var(--t-accent, #6b46c1);
 }
 
 .kpi-value {
@@ -844,7 +875,19 @@ onBeforeUnmount(() => {
   stroke: var(--t-accent, #2ec774);
   stroke-width: 7;
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s ease;
+}
+
+.craft-reveal.is-visible .gauge-fg {
+  animation: gaugeFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gaugeFill {
+  from {
+    stroke-dashoffset: var(--gauge-circ);
+  }
+  to {
+    stroke-dashoffset: var(--gauge-target);
+  }
 }
 
 .gauge-text {
@@ -889,18 +932,21 @@ onBeforeUnmount(() => {
   opacity: 0.82;
   transform-box: fill-box;
   transform-origin: bottom;
-  animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: opacity 0.2s ease;
+  transform: scaleY(0);
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+  transition-delay: var(--bar-delay, 0s), 0s;
+}
+
+.craft-reveal.is-visible .chart-bar {
+  transform: scaleY(1);
 }
 
 .bar-group.is-hovered .chart-bar {
   opacity: 1;
-}
-
-@keyframes growBar {
-  from {
-    transform: scaleY(0);
-  }
+  fill: var(--t-accent, #6b46c1);
+  filter: brightness(1.15);
 }
 
 .bar-value {
@@ -975,11 +1021,20 @@ onBeforeUnmount(() => {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .filter-chip:hover {
   border-color: var(--t-accent, #6b46c1);
+  transform: translateY(-1px);
+}
+
+.filter-chip:active,
+.tab-btn:active,
+.pager-btn:active,
+.th-sort:active,
+.accordion-trigger:active {
+  transform: scale(0.96);
 }
 
 .filter-chip.is-active {
@@ -1241,7 +1296,12 @@ onBeforeUnmount(() => {
 }
 
 .study-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(45, 46, 95, 0.18);
+}
+
+.study-card:active {
+  transform: translateY(-3px) scale(0.985);
 }
 
 .study-media {
@@ -1257,11 +1317,19 @@ onBeforeUnmount(() => {
   object-fit: cover;
   display: block;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transform: scale(1.02);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .study-media.is-loaded img {
   opacity: 1;
+  transform: scale(1);
+}
+
+.study-card:hover .study-media.is-loaded img {
+  transform: scale(1.06);
 }
 
 .media-skeleton {
@@ -1345,16 +1413,49 @@ onBeforeUnmount(() => {
   font-size: 0.78rem;
 }
 
+.accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-collapse.is-open {
+  grid-template-rows: 1fr;
+}
+
 .accordion-body {
-  padding: 0 1rem 0.9rem;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 1rem;
   font-size: 0.86rem;
   line-height: 1.55;
   color: var(--t-ink-2, #4a4a6a);
+  opacity: 0.2;
+  transition:
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.accordion-collapse.is-open .accordion-body {
+  padding-bottom: 0.9rem;
+  opacity: 1;
 }
 
 /* Copy CTA + toast */
 .craft-copy-btn {
   margin: 0;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.craft-copy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(73, 194, 223, 0.35);
+}
+
+.craft-copy-btn:active {
+  transform: scale(0.97);
 }
 
 .copy-hint {
@@ -1389,17 +1490,54 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Reveal animation */
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.28s ease;
+}
+
+.modal-enter-active .study-modal,
+.modal-leave-active .study-modal {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .study-modal,
+.modal-leave-to .study-modal {
+  transform: translateY(20px) scale(0.96);
+  opacity: 0;
+}
+
+/* Reveal animation (staggered by --reveal-delay) */
 .craft-reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(24px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .craft-reveal.is-visible {
   opacity: 1;
+  transform: none;
+}
+
+.table-row.craft-reveal {
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.table-row.craft-reveal.is-visible {
   transform: none;
 }
 
@@ -1514,24 +1652,52 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .craft-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  /* Short opacity/simple transitions only (no springs, loops or parallax) — never instant on/off */
+  .craft-reveal,
+  .table-row.craft-reveal {
+    transform: none !important;
+    transition: opacity 0.24s ease !important;
+    transition-delay: var(--reveal-delay, 0ms) !important;
   }
 
-  .chart-bar,
+  .chart-bar {
+    transition: transform 0.24s ease !important;
+    transition-delay: var(--bar-delay, 0s) !important;
+  }
+
+  .craft-reveal.is-visible .gauge-fg {
+    animation-duration: 0.24s !important;
+  }
+
   .media-skeleton,
-  .status-dot,
-  .tab-panel,
-  .craft-toast {
-    animation: none;
+  .status-dot {
+    animation: none !important;
   }
 
-  .level-bar span,
-  .gauge-fg,
-  .study-card {
-    transition: none;
+  .tab-panel,
+  .craft-toast,
+  .modal-enter-active,
+  .modal-leave-active {
+    animation-duration: 0.24s !important;
+    transition-duration: 0.24s !important;
+  }
+
+  .study-card:hover,
+  .study-card:active,
+  .kpi:hover,
+  .filter-chip:hover,
+  .craft-copy-btn:hover,
+  .craft-copy-btn:active {
+    transform: none !important;
+  }
+
+  .study-card:hover .study-media.is-loaded img {
+    transform: scale(1) !important;
+  }
+
+  .accordion-collapse,
+  .accordion-body {
+    transition-duration: 0.24s !important;
   }
 }
 </style>

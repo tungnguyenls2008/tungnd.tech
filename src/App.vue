@@ -16,6 +16,8 @@
 </template>
 
 <script setup>
+import { onMounted, onBeforeUnmount } from 'vue'
+import { initSmoothScroll, destroySmoothScroll } from '@/composables/useLenis'
 import ScrollProgress from '@/components/ScrollProgress.vue'
 import ParticlesBackground from '@/components/ParticlesBackground.vue'
 import AppHeader from '@/components/AppHeader.vue'
@@ -28,6 +30,14 @@ import DomainsSection from '@/components/DomainsSection.vue'
 import CertificationsSection from '@/components/CertificationsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import ScrollToTop from '@/components/ScrollToTop.vue'
+
+onMounted(() => {
+  initSmoothScroll()
+})
+
+onBeforeUnmount(() => {
+  destroySmoothScroll()
+})
 </script>
 
 <style scoped>

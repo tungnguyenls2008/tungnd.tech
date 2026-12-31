@@ -22,6 +22,19 @@ export const smoothScrollTo = (targetY, duration) => {
   const computedDuration =
     duration ?? Math.min(1100, Math.max(450, Math.abs(distance) * 0.5))
 
+  // Prefer the inertial Lenis instance when it is running so anchor jumps share
+  // the same smooth feel as wheel scrolling.
+  const lenis = typeof window !== 'undefined' ? window.__lenis : null
+  if (lenis && typeof lenis.scrollTo === 'function') {
+    activeAnimation++
+    lenis.scrollTo(destination, {
+      duration: Math.min(1.2, Math.max(0.45, computedDuration / 1000)),
+      easing: easeInOutCubic,
+      force: true,
+    })
+    return
+  }
+
   const animationId = ++activeAnimation
   let startTime = null
 

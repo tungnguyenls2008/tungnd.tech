@@ -41,9 +41,9 @@ from a WSL path).
 ## Structure
 
 - `index.html` — Vite entry (SEO meta, fonts)
-- `src/` — Vue 3 components (incl. `ThemeChooser.vue`, `CraftSection.vue`, `ScrollProgress.vue`), i18n (`en.json`, `vi.json`), styles (`assets/styles/`, incl. `themes.css`)
+- `src/` — Vue 3 components (incl. `ThemeChooser.vue`, `CraftSection.vue`, `ScrollProgress.vue`), composables (incl. `useLenis.js` smooth scroll), i18n (`en.json`, `vi.json`), styles (`assets/styles/`, incl. `themes.css`)
 - **Themes:** header/mobile chooser switches between Classic (default), Digital, Designer, Sketch, Swiss Print and Glass Sunset — see `DESIGN-REVIEW.md`
-- `public/` — fonts, CV PDF (`NGUYEN-DUC-TUNG.pdf`), flags, robots.txt, favicon, profile photo and craft case-study covers (`images/craft/`)
+- `public/` — fonts, CV PDF (`NGUYEN-DUC-TUNG.pdf`), flags, robots.txt, favicon, profile photo, craft case-study covers (`images/craft/`) and vendored Lenis (`vendor/lenis.min.js`)
 - `cv-src/` — CV HTML source + profile photo
 - `deploy.sh` — S3 sync + CloudFront invalidation
 - `DESIGN-REVIEW.md` — UI design review and enhancement backlog
