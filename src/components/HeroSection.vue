@@ -19,11 +19,11 @@
 
           <div class="d-flex justify-content-center gap-4 mb-5 flex-wrap mt-4">
             <a href="/pdf/NGUYEN-DUC-TUNG.pdf" target="_blank" class="button button--primary">
-              <span class="me-2">📄</span>
+              <i class="fas fa-file-alt me-2" aria-hidden="true"></i>
               {{ $t('hero.cvButton') }}
             </a>
             <a href="#contact" class="button button--secondary">
-              <span class="me-2">📧</span>
+              <i class="fas fa-envelope me-2" aria-hidden="true"></i>
               {{ $t('hero.contactButton') }}
             </a>
           </div>
@@ -35,7 +35,7 @@
                 :target-value="7"
                 suffix="+"
                 :label="$t('hero.yearsExperience')"
-                icon="💼"
+                icon="fas fa-briefcase"
                 :delay="500"
               />
             </div>
@@ -44,7 +44,7 @@
                 :target-value="20"
                 suffix="+"
                 :label="$t('hero.projectsCompleted')"
-                icon="🚀"
+                icon="fas fa-rocket"
                 :delay="700"
               />
             </div>
@@ -53,7 +53,7 @@
                 :target-value="99.9"
                 suffix="%"
                 :label="$t('hero.systemUptime')"
-                icon="⚡"
+                icon="fas fa-bolt"
                 :delay="900"
               />
             </div>
@@ -84,34 +84,60 @@ import AnimatedCounter from '@/components/AnimatedCounter.vue'
   overflow: visible;
   position: relative;
 
+  /* Readability scrim: keeps the white handwritten copy high-contrast over the pastel gradient */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(35, 38, 90, 0.5) 0%,
+      rgba(35, 38, 90, 0.28) 55%,
+      rgba(35, 38, 90, 0.1) 100%
+    );
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container-fluid {
+    position: relative;
+    z-index: 2;
+  }
+
   .hero-pre-title {
     position: relative;
     z-index: 2;
     color: #fff;
     font-family: 'Quicksand', sans-serif;
     font-size: clamp(1rem, 2vw, 1.3rem);
-    font-weight: 500;
+    font-weight: 600;
+    margin-top: 1rem;
     margin-bottom: 1rem;
-    display: block;
-    text-shadow:
-      0 1px 4px rgba(0, 0, 0, 0.55),
-      0 0 2px rgba(0, 0, 0, 0.45);
+    padding: 0.4rem 1.1rem;
+    display: inline-block;
+    border-radius: 999px;
+    background: rgba(35, 38, 90, 0.55);
+    backdrop-filter: blur(4px);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
   .portfolio-title {
     color: white !important;
     text-shadow:
-      0 2px 8px rgba(0, 0, 0, 0.45),
-      0 0 3px rgba(0, 0, 0, 0.35);
+      0 2px 8px rgba(0, 0, 0, 0.55),
+      0 0 3px rgba(0, 0, 0, 0.45);
     position: relative;
     z-index: 999;
     overflow: visible;
+    line-height: 1.02 !important;
+    padding-bottom: 0.18em;
+    margin-bottom: 0 !important;
 
     .text-golden {
       color: #efc940 !important;
       text-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.6),
-        0 0 3px rgba(0, 0, 0, 0.45);
+        0 2px 8px rgba(0, 0, 0, 0.65),
+        0 0 3px rgba(0, 0, 0, 0.5);
     }
   }
 

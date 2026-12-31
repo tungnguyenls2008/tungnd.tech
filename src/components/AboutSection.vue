@@ -15,6 +15,16 @@
       <div class="row align-items-center">
         <div class="col-lg-6">
           <div class="handwritten-content">
+            <div class="about-photo-wrap">
+              <img
+                src="/images/profile.png"
+                alt="Nguyen Duc Tung"
+                class="about-photo"
+                width="132"
+                height="132"
+                loading="lazy"
+              />
+            </div>
             <p class="lead">
               {{ $t('about.description1') }}
             </p>
@@ -28,7 +38,7 @@
             <div class="col-6 mb-2">
               <div class="card h-100 border-0 shadow-sm">
                 <div class="card-body text-center">
-                  <span class="display-4 mb-3">🎯</span>
+                  <i class="fas fa-bullseye display-4 mb-3" aria-hidden="true"></i>
                   <h6 class="card-title">{{ $t('about.solutionOriented') }}</h6>
                 </div>
               </div>
@@ -36,7 +46,7 @@
             <div class="col-6 mb-2">
               <div class="card h-100 border-0 shadow-sm">
                 <div class="card-body text-center">
-                  <span class="display-4 mb-3">🤝</span>
+                  <i class="fas fa-handshake display-4 mb-3" aria-hidden="true"></i>
                   <h6 class="card-title">{{ $t('about.collaborative') }}</h6>
                 </div>
               </div>
@@ -44,7 +54,7 @@
             <div class="col-6 mb-2">
               <div class="card h-100 border-0 shadow-sm">
                 <div class="card-body text-center">
-                  <span class="display-4 mb-3">🚀</span>
+                  <i class="fas fa-rocket display-4 mb-3" aria-hidden="true"></i>
                   <h6 class="card-title">{{ $t('about.innovation') }}</h6>
                 </div>
               </div>
@@ -52,7 +62,7 @@
             <div class="col-6 mb-2">
               <div class="card h-100 border-0 shadow-sm">
                 <div class="card-body text-center">
-                  <span class="display-4 mb-3">🌍</span>
+                  <i class="fas fa-globe display-4 mb-3" aria-hidden="true"></i>
                   <h6 class="card-title">{{ $t('about.crossCultural') }}</h6>
                 </div>
               </div>
@@ -141,6 +151,21 @@
       overflow: visible;
     }
   }
+}
+
+.about-photo-wrap {
+  margin-bottom: 1.25rem;
+  display: flex;
+}
+
+.about-photo {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 30px rgba(45, 46, 95, 0.2);
 }
 
 /* Blue gradient background for About section */

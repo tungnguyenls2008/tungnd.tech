@@ -78,7 +78,7 @@
           <h3>{{ $t('mobile.navigation') }}</h3>
           <ul class="mobile-nav-list">
             <li v-for="item in navItems" :key="item.id">
-              <a :href="`#${item.id}`" @click="smoothScroll">{{ item.emoji }} {{ $t(item.label) }}</a>
+              <a :href="`#${item.id}`" @click="smoothScroll"><i :class="item.icon" class="me-2" aria-hidden="true"></i>{{ $t(item.label) }}</a>
             </li>
           </ul>
         </div>
@@ -104,19 +104,19 @@
           <h3>{{ $t('mobile.getInTouch') }}</h3>
           <div class="contact-info">
             <a href="https://tungnd.tech" target="_blank" class="contact-link">
-              <span class="icon">🌐</span>
+              <span class="icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
               <span>tungnd.tech</span>
             </a>
             <a href="mailto:tungnguyenls2008@gmail.com" class="contact-link">
-              <span class="icon">📧</span>
+              <span class="icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
               <span>tungnguyenls2008@gmail.com</span>
             </a>
             <a href="tel:+84914831089" class="contact-link">
-              <span class="icon">📱</span>
+              <span class="icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span>
               <span>0914 831 089</span>
             </a>
             <a href="/pdf/NGUYEN-DUC-TUNG.pdf" target="_blank" class="contact-link">
-              <span class="icon">📄</span>
+              <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span>
               <span>{{ $t('hero.cvButton') }}</span>
             </a>
           </div>
@@ -137,19 +137,21 @@ const isMobileMenuOpen = ref(false)
 const { availableLanguages, currentLanguage, changeLanguage: setLanguage } = useLanguage()
 
 const navItems = [
-  { id: 'about', label: 'nav.about', emoji: '👤' },
-  { id: 'experience', label: 'nav.experience', emoji: '💼' },
-  { id: 'skills', label: 'nav.skills', emoji: '🛠️' },
-  { id: 'domains', label: 'nav.domains', emoji: '🌐' },
-  { id: 'certified', label: 'nav.certified', emoji: '🏆' },
-  { id: 'contact', label: 'nav.contact', emoji: '📧' },
+  { id: 'about', label: 'nav.about', icon: 'fas fa-user' },
+  { id: 'experience', label: 'nav.experience', icon: 'fas fa-briefcase' },
+  { id: 'skills', label: 'nav.skills', icon: 'fas fa-tools' },
+  { id: 'domains', label: 'nav.domains', icon: 'fas fa-globe' },
+  { id: 'certified', label: 'nav.certified', icon: 'fas fa-trophy' },
+  { id: 'contact', label: 'nav.contact', icon: 'fas fa-envelope' },
 ]
 
 const scrollToSection = sectionId => {
   const element = typeof document !== 'undefined' ? document.getElementById(sectionId) : null
   if (element) {
     const headerHeight = headerRef.value ? headerRef.value.offsetHeight : 80
-    smoothScrollToElement(element, headerHeight + 20)
+    // Extra offset so the large script section headings (which have a negative top margin)
+    // are not hidden behind the sticky header after an anchor jump.
+    smoothScrollToElement(element, headerHeight + 110)
   }
 }
 

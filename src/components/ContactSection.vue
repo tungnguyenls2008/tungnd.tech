@@ -1,5 +1,5 @@
 <template>
-  <section id="contact" class="py-5 bg-light">
+  <section id="contact" class="contact-section py-5">
     <div class="container-fluid">
       <div class="row align-items-center justify-content-center">
         <!-- Left Column - Contact Info -->
@@ -14,13 +14,15 @@
             <!-- Language Badges -->
             <div class="language-badges">
               <h6 class="mb-3">{{ $t('contactSection.languagesTitle') }}</h6>
-              <div class="d-flex flex-wrap gap-3">
-                <span class="badge bg-primary text-white p-2"
-                  >🇻🇳 {{ $t('contactSection.vietnamese') }}</span
-                >
-                <span class="badge bg-primary text-white p-2"
-                  >🇬🇧 {{ $t('contactSection.english') }}</span
-                >
+              <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                <span class="badge lang-badge">
+                  <img src="/flags/vn.svg" alt="" class="lang-badge__flag" />
+                  {{ $t('contactSection.vietnamese') }}
+                </span>
+                <span class="badge lang-badge">
+                  <img src="/flags/gb.svg" alt="" class="lang-badge__flag" />
+                  {{ $t('contactSection.english') }}
+                </span>
               </div>
             </div>
           </div>
@@ -31,7 +33,11 @@
           <div class="card border-0 shadow-lg">
             <div class="card-body p-4 p-lg-5">
               <div class="row g-3">
-                <div v-for="link in contactLinks" :key="link.id" class="col-md-6">
+                <div
+                  v-for="link in contactLinks"
+                  :key="link.id"
+                  :class="link.wide ? 'col-12' : 'col-md-6'"
+                >
                   <a
                     :href="link.href"
                     :target="link.external ? '_blank' : null"
@@ -74,6 +80,7 @@ const contactLinks = [
     value: 'tungnguyenls2008@gmail.com',
     href: 'mailto:tungnguyenls2008@gmail.com',
     icon: 'fas fa-envelope',
+    wide: true,
   },
   {
     id: 'phone',
@@ -101,7 +108,7 @@ const contactLinks = [
   {
     id: 'github',
     label: 'contactSection.github',
-    value: 'github.com/tungnguyenls2008',
+    value: 'tungnguyenls2008',
     href: 'https://github.com/tungnguyenls2008',
     icon: 'fab fa-github',
     external: true,
@@ -110,19 +117,28 @@ const contactLinks = [
 </script>
 
 <style lang="scss" scoped>
+.contact-section {
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.12) 0%,
+    rgba(73, 194, 223, 0.14) 50%,
+    rgba(46, 199, 116, 0.12) 100%
+  );
+}
+
 .contact-content {
   .heading__pre-title {
     font-size: 1rem;
-    color: #6c757d;
+    color: #6b46c1;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .heading__title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #343a40;
+    color: #2d2e5f;
     line-height: 1.2;
 
     @media (max-width: 768px) {
@@ -134,9 +150,9 @@ const contactLinks = [
 .contact-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   height: 100%;
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 1.1rem;
   border: 2px solid #e9ecef;
   border-radius: 12px;
   text-decoration: none;
@@ -145,9 +161,9 @@ const contactLinks = [
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: #007bff;
+    border-color: #6b46c1;
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.15);
+    box-shadow: 0 10px 25px rgba(107, 70, 193, 0.18);
   }
 
   &__icon {
@@ -158,7 +174,7 @@ const contactLinks = [
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    background: linear-gradient(135deg, #6b46c1 0%, #49c2df 100%);
     color: #fff;
     font-size: 1.2rem;
   }
@@ -166,36 +182,46 @@ const contactLinks = [
   &__body {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    min-width: 0;
 
     strong {
       font-weight: 600;
       margin-bottom: 2px;
+      color: #2d2e5f;
     }
   }
 
   &__value {
     font-size: 0.9rem;
-    color: #6c757d;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: #5a5d8a;
+    overflow-wrap: anywhere;
   }
 }
 
 .language-badges {
   h6 {
-    color: #343a40;
+    color: #2d2e5f;
     font-weight: 600;
     margin-bottom: 0.75rem;
   }
 
-  .badge {
+  .lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-size: 0.85rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    font-weight: 500;
-    margin: 0.25rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #6b46c1 0%, #49c2df 100%);
+    color: #fff;
+  }
+
+  .lang-badge__flag {
+    width: 18px;
+    height: 13px;
+    border-radius: 2px;
+    object-fit: cover;
   }
 }
 

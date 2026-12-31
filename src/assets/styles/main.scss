@@ -56,6 +56,57 @@ body {
   filter: drop-shadow(2px 3px 3px rgba(45, 46, 95, 0.18));
 }
 
+.text-section__title {
+  margin-top: clamp(-32px, -2.6vw, -10px) !important;
+  margin-bottom: 2.25rem !important;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-radius: 50px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+
+  &--primary {
+    background: linear-gradient(135deg, #49c2df 0%, #2ec774 100%);
+    color: #fff;
+
+    &:hover {
+      background: linear-gradient(135deg, #2eb0cf 0%, #24b165 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(73, 194, 223, 0.35);
+    }
+  }
+
+  &--secondary {
+    background: linear-gradient(135deg, #f8ac3a 0%, #f36f8f 100%);
+    color: #fff;
+
+    &:hover {
+      background: linear-gradient(135deg, #ef9c20 0%, #e6557a 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(248, 172, 58, 0.35);
+    }
+  }
+}
+
+// Anchor targets clear the sticky header when navigated to
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 // Shared sub-heading used by About / Experience / Skills / Domains / Certifications.
 // Pull it up under the big handwritten heading so the script descenders overlap it,
 // mirroring the hero title/subtitle overlap.

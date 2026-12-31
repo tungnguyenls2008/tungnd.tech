@@ -68,7 +68,12 @@
     "toolsCloud": "Công cụ & Cloud",
     "aiTools": "AI & Công cụ phát triển",
     "promptEngineering": "Tối ưu Prompt",
-    "aiToolBuilding": "Xây dựng công cụ AI"
+    "aiToolBuilding": "Xây dựng công cụ AI",
+    "proficiencyTitle": "Điểm mạnh cốt lõi trong một cái nhìn",
+    "backendArchitecture": "Backend & Kiến trúc hệ thống",
+    "frontendUx": "Frontend & UX",
+    "cloudDevops": "Cloud & DevOps",
+    "aiEngineering": "AI & Prompt Engineering"
   },
   "domains": {
     "title": "Lĩnh vực & kinh nghiệm theo ngành",

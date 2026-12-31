@@ -17,7 +17,7 @@
           <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
               <div class="text-center mb-3">
-                <span class="display-4">🏢</span>
+                <i class="fas fa-building display-4" aria-hidden="true"></i>
               </div>
               <h5 class="card-title text-center">{{ $t('experience.mitsui.company') }}</h5>
               <p class="text-center text-muted mb-3">{{ $t('experience.mitsui.position') }}</p>
@@ -47,7 +47,7 @@
           <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
               <div class="text-center mb-3">
-                <span class="display-4">💼</span>
+                <i class="fas fa-briefcase display-4" aria-hidden="true"></i>
               </div>
               <h5 class="card-title text-center">{{ $t('experience.fpt.company') }}</h5>
               <p class="text-center text-muted mb-3">{{ $t('experience.fpt.position') }}</p>
@@ -77,7 +77,7 @@
           <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
               <div class="text-center mb-3">
-                <span class="display-4">💳</span>
+                <i class="fas fa-credit-card display-4" aria-hidden="true"></i>
               </div>
               <h5 class="card-title text-center">{{ $t('experience.nexttech.company') }}</h5>
               <p class="text-center text-muted mb-3">{{ $t('experience.nexttech.position') }}</p>

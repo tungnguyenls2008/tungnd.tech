@@ -68,7 +68,12 @@
     "toolsCloud": "Tools & Cloud",
     "aiTools": "AI & Dev Tools",
     "promptEngineering": "Prompt Engineering",
-    "aiToolBuilding": "AI Tool Building"
+    "aiToolBuilding": "AI Tool Building",
+    "proficiencyTitle": "Core strengths at a glance",
+    "backendArchitecture": "Backend & System Architecture",
+    "frontendUx": "Frontend & UX",
+    "cloudDevops": "Cloud & DevOps",
+    "aiEngineering": "AI & Prompt Engineering"
   },
   "domains": {
     "title": "Domains & Industry Expertise",

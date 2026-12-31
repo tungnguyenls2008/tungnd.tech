@@ -12,6 +12,32 @@
         </div>
       </div>
 
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 col-md-10">
+          <div class="proficiency-card">
+            <div class="proficiency-title">{{ $t('skills.proficiencyTitle') }}</div>
+            <div
+              v-for="(item, index) in proficiency"
+              :key="item.key"
+              class="proficiency-row"
+            >
+              <span class="proficiency-label">{{ $t(item.key) }}</span>
+              <div class="proficiency-track">
+                <div
+                  class="proficiency-fill"
+                  :style="{
+                    width: item.level + '%',
+                    background: item.color,
+                    animationDelay: index * 0.12 + 's',
+                  }"
+                ></div>
+              </div>
+              <span class="proficiency-value">{{ item.level }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="row g-4 justify-content-center">
         <div class="col-lg-3 col-md-6">
           <div class="card h-100 border-0 shadow-sm skill-card">
@@ -187,6 +213,12 @@
 // Make sure Font Awesome is included in your project:
 // npm install @fortawesome/fontawesome-free
 // And import it in your main.js or globally
+const proficiency = [
+  { key: 'skills.backendArchitecture', level: 95, color: 'linear-gradient(90deg, #6b46c1, #49c2df)' },
+  { key: 'skills.frontendUx', level: 86, color: 'linear-gradient(90deg, #49c2df, #2ec774)' },
+  { key: 'skills.cloudDevops', level: 82, color: 'linear-gradient(90deg, #2ec774, #f8ac3a)' },
+  { key: 'skills.aiEngineering', level: 92, color: 'linear-gradient(90deg, #f36f8f, #6b46c1)' },
+]
 </script>
 
 <style lang="scss" scoped>
@@ -509,6 +541,83 @@
 
   .skill-icon-wrapper .skill-category-icon {
     font-size: 1.8rem;
+  }
+}
+
+.proficiency-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 30px rgba(45, 46, 95, 0.08);
+}
+
+.proficiency-title {
+  font-weight: 700;
+  color: #2d2e5f;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.proficiency-row {
+  display: grid;
+  grid-template-columns: 230px 1fr 52px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+  color: #2d2e5f;
+}
+
+.proficiency-label {
+  font-weight: 600;
+}
+
+.proficiency-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #eef1f8;
+  overflow: hidden;
+}
+
+.proficiency-fill {
+  height: 100%;
+  border-radius: 999px;
+  animation: barGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.proficiency-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #5a5d8a;
+}
+
+@keyframes barGrow {
+  from {
+    width: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .proficiency-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .proficiency-row {
+    grid-template-columns: 1fr 44px;
+    row-gap: 0.3rem;
+    font-size: 0.82rem;
+  }
+
+  .proficiency-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proficiency-fill {
+    animation: none;
   }
 }
 </style>

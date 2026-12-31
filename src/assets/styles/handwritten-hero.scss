@@ -1,21 +1,6 @@
 // Handwritten Hero Styles - Inspired by Helpo Template
-// Font imports with Unicode support
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+Arabic:wght@100..900&family=Dancing+Script:wght@400..700&family=Kalam:wght@300;400;700&family=Caveat:wght@400..700&display=swap');
-
-// Fallback to similar Google Font if Storytella is not available
-@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
-
-// Temporary: Comment out custom font to test error resolution
-/*
-@font-face {
-  font-family: 'Storytella';
-  src: url('/fonts/storytella/storytella.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-*/
+// Fonts (Quicksand, Kalam, Caveat, Permanent Marker, Noto + Dancing Script) are
+// loaded once from index.html and unicode-fonts.css — avoid duplicate @imports here.
 
 // Color palette
 $golden-yellow: #efc940;

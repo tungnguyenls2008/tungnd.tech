@@ -1,8 +1,8 @@
 <template>
   <div ref="counterElement" class="counter-card card border-0 shadow-sm h-100">
     <div class="card-body text-center">
-      <div class="counter-icon display-4 mb-3">{{ icon }}</div>
-      <div class="counter-number" :style="{ color: '#efc940' }">
+      <i v-if="icon" :class="icon" class="counter-icon display-4 mb-3 d-block" aria-hidden="true"></i>
+      <div class="counter-number" :style="{ color: '#a97c00' }">
         <span>{{ displayValue }}</span
         >{{ suffix }}
       </div>
@@ -42,16 +42,25 @@ const props = defineProps({
 })
 
 const counterElement = ref(null)
-const numberElement = ref(null)
 const displayValue = ref(0)
 let observer = null
 let animationId = null
 let hasAnimated = false
+let fallbackTimer = null
+
+const decimals = (String(props.targetValue).split('.')[1] || '').length
+
+const formatValue = value => (decimals ? Number(value).toFixed(decimals) : String(Math.floor(value)))
 
 const animateCounter = () => {
   if (hasAnimated) return
 
   hasAnimated = true
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    displayValue.value = formatValue(props.targetValue)
+    return
+  }
+
   const startTime = Date.now()
   const startValue = 0
   const endValue = props.targetValue
@@ -65,10 +74,12 @@ const animateCounter = () => {
     // Easing function for smooth animation
     const easeOutCubic = 1 - Math.pow(1 - progress, 3)
 
-    displayValue.value = Math.floor(startValue + (endValue - startValue) * easeOutCubic)
+    displayValue.value = formatValue(startValue + (endValue - startValue) * easeOutCubic)
 
     if (progress < 1) {
       animationId = requestAnimationFrame(updateCounter)
+    } else {
+      displayValue.value = formatValue(endValue)
     }
   }
 
@@ -78,6 +89,10 @@ const animateCounter = () => {
 }
 
 onMounted(() => {
+  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    animateCounter()
+    return
+  }
   // Intersection Observer for triggering animation when element comes into view
   observer = new IntersectionObserver(
     entries => {
@@ -87,12 +102,15 @@ onMounted(() => {
         }
       })
     },
-    { threshold: 0.5 }
+    { threshold: 0.15 }
   )
 
   if (counterElement.value) {
     observer.observe(counterElement.value)
   }
+
+  // Safety net: never leave the hero stats stuck at 0 if the observer does not fire
+  fallbackTimer = setTimeout(animateCounter, 1800)
 })
 
 onUnmounted(() => {
@@ -101,6 +119,9 @@ onUnmounted(() => {
   }
   if (animationId) {
     cancelAnimationFrame(animationId)
+  }
+  if (fallbackTimer) {
+    clearTimeout(fallbackTimer)
   }
 })
 </script>
@@ -134,6 +155,11 @@ onUnmounted(() => {
 
 .counter-icon {
   transition: transform 0.3s ease;
+  color: #2d2e5f;
+}
+
+.counter-number {
+  color: #a97c00;
 }
 
 .counter-card:hover .counter-icon {

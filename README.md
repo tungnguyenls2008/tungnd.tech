@@ -29,11 +29,14 @@ npm run preview  # preview dist/
 `deploy.sh` syncs `dist/` to S3 and invalidates CloudFront. It uses the `portfolio` AWS profile by default (override `AWS_PROFILE`, `BUCKET`, `DISTRIBUTION_ID`):
 
 ```bash
-export PATH="$HOME/.awscli/bin:$PATH"
-AWS_PROFILE=portfolio ./deploy.sh
+export PATH="$HOME/.awscli/bin:$HOME/.node/bin:$PATH"   # AWS CLI + Linux node for this machine
+PATH="$HOME/.awscli/bin:$HOME/.node/bin:$PATH" AWS_PROFILE=portfolio ./deploy.sh
 ```
 
-The AWS CLI on this machine lives at `~/.awscli/bin/aws` (not on PATH by default); the credentials are in `~/.aws/credentials` under profile `[portfolio]`.
+On this machine: AWS CLI is at `~/.awscli/bin/aws` (not on PATH by default), Linux node is at
+`~/.node/bin/node` (not on PATH), and the AWS credentials are in `~/.aws/credentials` under
+profile `[portfolio]`. `npm run build` needs the Linux node on PATH (the Windows npm cannot build
+from a WSL path).
 
 ## Structure
 

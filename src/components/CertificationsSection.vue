@@ -16,7 +16,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="card border-0 shadow-sm text-center">
             <div class="card-body">
-              <span class="display-4 mb-3 d-block">☁️</span>
+              <i class="fas fa-cloud display-4 mb-3 d-block" aria-hidden="true"></i>
               <h5 class="card-title">{{ $t('certifications.awsCloudArchitect') }}</h5>
               <p class="text-muted">UDACITY, 2023</p>
             </div>
@@ -25,7 +25,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="card border-0 shadow-sm text-center">
             <div class="card-body">
-              <span class="display-4 mb-3 d-block">🐘</span>
+              <i class="fab fa-php display-4 mb-3 d-block" aria-hidden="true"></i>
               <h5 class="card-title">{{ $t('certifications.certifiedPhpDeveloper') }}</h5>
               <p class="text-muted">CODEGYM JSC, 2020</p>
             </div>
@@ -34,7 +34,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="card border-0 shadow-sm text-center">
             <div class="card-body">
-              <span class="display-4 mb-3 d-block">🔒</span>
+              <i class="fas fa-shield-alt display-4 mb-3 d-block" aria-hidden="true"></i>
               <h5 class="card-title">{{ $t('certifications.securityNetworkProfessional') }}</h5>
               <p class="text-muted">BACHKHOA-APTECH, 2018</p>
             </div>

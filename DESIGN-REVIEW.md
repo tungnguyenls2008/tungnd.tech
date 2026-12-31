@@ -1,5 +1,28 @@
 # Design review — tungnd.tech
 
+## Implemented — 2026-12-31 (deployed live)
+
+All high-impact fixes plus the bigger visual enhancements below were implemented and deployed to
+https://tungnd.tech (S3 sync + CloudFront invalidation `E1GCBRGE88KNVB`):
+
+- Replaced every emoji icon with Font Awesome icons across hero buttons/stats, About, Experience,
+  Certifications, mobile menu and contact language badges (flag SVGs).
+- Hero: added a readable dark scrim, pill pre-title, fixed title line-height/margins so the
+  script title no longer covers the subtitle, and counters now render the final value on
+  reduced motion / if the observer never fires (with decimal formatting `99.9%`).
+- Section headings: reduced subtitle overlap and offset anchor scrolling so sticky header no
+  longer hides the section title.
+- Added a profile photo (`public/images/profile.png`) in About and a "Core strengths at a
+  glance" proficiency bar chart in Skills (with EN/VI i18n labels and reduced-motion support).
+- Contact: consistent gradient styling, full-width email card (no truncation), themed badges,
+  proper primary CV button.
+- SEO/meta: canonical, Open Graph, Twitter card, JSON-LD Person, theme-color; removed duplicate
+  Google Fonts `@import` from `handwritten-hero.scss`.
+- Verified live at 1440×900 and 390×844: no horizontal overflow, no console errors, all
+  images/assets load, counters reach `7+ / 20+ / 99.9%`.
+
+Dimensions to implement earlier notes were removed; the original review notes remain below for context.
+
 Reviewed live at https://tungnd.tech on 2026-12-31 (desktop 1440×900, mobile 390×844) against the
 `ui-design` doctrine. Verdict: distinctive handwritten identity and a solid content structure,
 but there are several concrete issues worth fixing — and the page is missing imagery/charts that
