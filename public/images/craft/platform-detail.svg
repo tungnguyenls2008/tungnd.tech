@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Microservice architecture diagram">
+  <defs>
+    <linearGradient id="pl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1244"/><stop offset="0.55" stop-color="#1b2d5c"/><stop offset="1" stop-color="#0f3f46"/>
+    </linearGradient>
+    <linearGradient id="pl-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b46c1"/><stop offset="1" stop-color="#49c2df"/></linearGradient>
+    <linearGradient id="pl-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ec774"/><stop offset="1" stop-color="#49c2df"/></linearGradient>
+    <linearGradient id="pl-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ac3a"/><stop offset="1" stop-color="#f36f8f"/></linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#pl-bg)"/>
+  <g opacity="0.15" stroke="#c4b5fd" stroke-width="1.5">
+    <path d="M0 100 H1200 M0 200 H1200 M0 300 H1200 M0 400 H1200 M0 500 H1200 M0 600 H1200"/>
+    <path d="M100 0 V750 M200 0 V750 M300 0 V750 M400 0 V750 M500 0 V750 M600 0 V750 M700 0 V750 M800 0 V750 M900 0 V750 M1000 0 V750 M1100 0 V750"/>
+  </g>
+  <g fill="#ffffff" opacity="0.06">
+    <rect x="80" y="90" width="240" height="150" rx="18"/><rect x="80" y="310" width="240" height="150" rx="18"/>
+    <rect x="80" y="530" width="240" height="150" rx="18"/>
+    <rect x="440" y="200" width="250" height="160" rx="18"/><rect x="440" y="440" width="250" height="160" rx="18"/>
+    <rect x="800" y="90" width="240" height="150" rx="18"/><rect x="800" y="310" width="240" height="150" rx="18"/>
+    <rect x="800" y="530" width="240" height="150" rx="18"/>
+  </g>
+  <g stroke="#49c2df" stroke-width="4" stroke-opacity="0.55" fill="none">
+    <path d="M320 165 C380 165 380 240 440 260"/><path d="M320 385 C380 385 380 320 440 300"/>
+    <path d="M320 605 C390 605 390 520 440 500"/><path d="M690 260 C740 260 740 190 800 165"/>
+    <path d="M690 280 C760 300 760 360 800 385"/><path d="M690 500 C760 480 760 420 800 405"/>
+    <path d="M690 520 C740 560 740 590 800 605"/>
+  </g>
+  <g>
+    <rect x="80" y="90" width="240" height="150" rx="18" fill="url(#pl-a)" opacity="0.9"/>
+    <rect x="80" y="310" width="240" height="150" rx="18" fill="url(#pl-b)" opacity="0.9"/>
+    <rect x="80" y="530" width="240" height="150" rx="18" fill="url(#pl-c)" opacity="0.9"/>
+    <rect x="440" y="200" width="250" height="160" rx="18" fill="url(#pl-b)" opacity="0.9"/>
+    <rect x="440" y="440" width="250" height="160" rx="18" fill="url(#pl-a)" opacity="0.9"/>
+    <rect x="800" y="90" width="240" height="150" rx="18" fill="url(#pl-c)" opacity="0.9"/>
+    <rect x="800" y="310" width="240" height="150" rx="18" fill="url(#pl-a)" opacity="0.9"/>
+    <rect x="800" y="530" width="240" height="150" rx="18" fill="url(#pl-b)" opacity="0.9"/>
+  </g>
+  <g fill="#0a1124" opacity="0.45">
+    <rect x="104" y="130" width="110" height="14" rx="7"/><rect x="104" y="160" width="160" height="10" rx="5"/>
+    <rect x="104" y="350" width="130" height="14" rx="7"/><rect x="104" y="380" width="150" height="10" rx="5"/>
+    <rect x="104" y="570" width="120" height="14" rx="7"/><rect x="104" y="600" width="170" height="10" rx="5"/>
+    <rect x="468" y="240" width="130" height="14" rx="7"/><rect x="468" y="270" width="170" height="10" rx="5"/>
+    <rect x="468" y="480" width="150" height="14" rx="7"/><rect x="468" y="510" width="160" height="10" rx="5"/>
+    <rect x="828" y="130" width="120" height="14" rx="7"/><rect x="828" y="160" width="160" height="10" rx="5"/>
+    <rect x="828" y="350" width="110" height="14" rx="7"/><rect x="828" y="380" width="160" height="10" rx="5"/>
+    <rect x="828" y="570" width="130" height="14" rx="7"/><rect x="828" y="600" width="150" height="10" rx="5"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="440" cy="260" r="8"/><circle cx="440" cy="300" r="8"/><circle cx="440" cy="500" r="8"/>
+    <circle cx="800" cy="165" r="8"/><circle cx="800" cy="385" r="8"/><circle cx="800" cy="405" r="8"/><circle cx="800" cy="605" r="8"/>
+  </g>
+</svg>

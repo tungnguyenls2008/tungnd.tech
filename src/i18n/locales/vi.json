@@ -191,7 +191,7 @@
     "tabDeliveryP2": "Accessibility, bố cục responsive và progressive enhancement là mặc định.",
     "tabDeliveryP3": "Bàn giao sạch với tài liệu, script deploy và lịch sử commit dễ đọc.",
     "caseStudiesTitle": "Case study lazy-load",
-    "caseStudiesHint": "Ảnh chỉ tải khi cuộn tới, có skeleton placeholder — bấm để xem chi tiết.",
+    "caseStudiesHint": "Ảnh bìa lazy-load khi cuộn; ảnh chi tiết tải khi bấm — chọn một thẻ để xem.",
     "openStudy": "Xem case study",
     "study1Tag": "Fintech",
     "study1Title": "Cổng thanh toán tại NEXTTECH",
@@ -212,6 +212,18 @@
     "copyEmail": "Copy email",
     "copyHint": "Không form, không ràng buộc — copy địa chỉ và nhắn cho tôi nhé.",
     "copiedToast": "Đã copy email vào clipboard",
-    "closeStudy": "Đóng case study"
+    "closeStudy": "Đóng case study",
+    "lazyLoadedLabel": "ảnh đã tải",
+    "replayLazy": "Tải lại lazy",
+    "detailTitle": "Góc nhìn chi tiết",
+    "detailLoading": "Đang tải ảnh chi tiết…",
+    "detailLoadedLabel": "Tải theo nhu cầu",
+    "stackLabel": "Công nghệ",
+    "metricVendors": "đối tác bên ngoài được điều phối",
+    "metricManhours": "giờ công dự kiến tiết kiệm",
+    "metricTaskTime": "thời gian tác vụ lặp cắt giảm",
+    "metricAiAssistants": "trợ lý AI dùng hằng ngày",
+    "metricWorkflow": "quy trình AI-first",
+    "metricPrompt": "pipeline tối ưu prompt"
   }
 }

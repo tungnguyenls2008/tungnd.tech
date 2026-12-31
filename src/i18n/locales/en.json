@@ -191,7 +191,7 @@
     "tabDeliveryP2": "Accessibility, responsive layouts and progressive enhancement as defaults.",
     "tabDeliveryP3": "Clean hand-offs with documentation, deploy scripts and readable history.",
     "caseStudiesTitle": "Lazy-loaded case studies",
-    "caseStudiesHint": "Images load on scroll with skeleton placeholders — click for details.",
+    "caseStudiesHint": "Covers lazy-load on scroll; detail visuals load on click — pick a card.",
     "openStudy": "Open case study",
     "study1Tag": "Fintech",
     "study1Title": "Payment gateway at NEXTTECH",
@@ -212,6 +212,18 @@
     "copyEmail": "Copy email",
     "copyHint": "No form, no friction — copy the address and say hello.",
     "copiedToast": "Email copied to clipboard",
-    "closeStudy": "Close case study"
+    "closeStudy": "Close case study",
+    "lazyLoadedLabel": "images loaded",
+    "replayLazy": "Replay lazy load",
+    "detailTitle": "A deeper look",
+    "detailLoading": "Loading detail image…",
+    "detailLoadedLabel": "Loaded on demand",
+    "stackLabel": "Stack",
+    "metricVendors": "external vendors coordinated",
+    "metricManhours": "forecast man-hours saved",
+    "metricTaskTime": "repetitive task time cut",
+    "metricAiAssistants": "AI assistants in daily workflow",
+    "metricWorkflow": "AI-first delivery",
+    "metricPrompt": "prompt-optimised pipelines"
   }
 }

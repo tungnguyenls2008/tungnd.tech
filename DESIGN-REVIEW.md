@@ -130,3 +130,14 @@ capability with live, working elements instead of more content cards:
 - **Inertial smooth scrolling** wired with vendored Lenis 1.3.32 (`public/vendor/lenis.min.js`, MIT, loaded as a classic script before the app), initialised in `App.vue` via `src/composables/useLenis.js`; anchor navigation (`useSmoothScroll.js`) routes through Lenis so wheel + nav jumps share the same feel. Logs `[ui-design] motion mode: …` to the console.
 - **Reduced-motion fix:** the user's Chrome reports `prefers-reduced-motion: reduce`; previously that turned reveals/charts into instant on/off. Now reduced mode still shows short 0.24s fades / bar + gauge fills (no loops/springs/parallax), and Lenis uses a snappier gentle lerp instead of being disabled.
 - **New-element motion:** chart bars grow when the dashboard enters view (staggered), gauges fill on reveal (stroke-dashoffset keyframe), table rows + case-study cards + accordion items reveal with staggered `--reveal-delay`, accordion expands with a grid-rows transition, modal fades/scales in/out, cards lift + image zoom on hover, filters/tabs/pager/accordion buttons have press feedback, KPI tiles lift on hover, copy button lifts + presses, skeleton shimmer + status pulse remain.
+
+### Lazy-loaded case studies — made visible (2026-12-31)
+
+- Added a live **`X/3 images loaded` indicator** + **Replay lazy load** button so the lazy loading is
+  observable: covers re-request with a new version query, show shimmer skeletons for ~0.35–0.75s
+  and count up 0→3.
+- Each case-study modal now has richer content (KPI highlight tiles + stack tags) and a
+  **second visual loaded on demand**: a "Deeper look" detail illustration (payment dashboard /
+  architecture diagram / AI workflow) fetched lazily when the modal opens, with a spinner +
+  "Loading detail image…" → "Loaded on demand" status.
+- New detail covers: `public/images/craft/payment-detail.svg`, `platform-detail.svg`, `ai-detail.svg`.

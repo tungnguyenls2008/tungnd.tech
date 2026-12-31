@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="AI-augmented delivery workflow">
+  <defs>
+    <linearGradient id="ai-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#160a30"/><stop offset="0.55" stop-color="#341250"/><stop offset="1" stop-color="#4d184a"/>
+    </linearGradient>
+    <linearGradient id="ai-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb86b"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient>
+    <linearGradient id="ai-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#ai-bg)"/>
+  <circle cx="1010" cy="160" r="180" fill="#c084fc" opacity="0.15"/>
+  <circle cx="180" cy="600" r="200" fill="#ffb86b" opacity="0.12"/>
+  <g font-family="sans-serif">
+    <rect x="80" y="150" width="250" height="120" rx="22" fill="url(#ai-a)" opacity="0.92"/>
+    <text x="112" y="200" fill="#2a1230" font-size="20" font-weight="700">01 · Understand</text>
+    <text x="112" y="232" fill="#2a1230" font-size="14" opacity="0.75">prompt · context · constraints</text>
+    <rect x="470" y="150" width="250" height="120" rx="22" fill="url(#ai-b)" opacity="0.92"/>
+    <text x="502" y="200" fill="#12082a" font-size="20" font-weight="700">02 · Generate</text>
+    <text x="502" y="232" fill="#12082a" font-size="14" opacity="0.75">Copilot · Cursor · Claude Code</text>
+    <rect x="860" y="150" width="250" height="120" rx="22" fill="url(#ai-a)" opacity="0.92"/>
+    <text x="892" y="200" fill="#2a1230" font-size="20" font-weight="700">03 · Verify</text>
+    <text x="892" y="232" fill="#2a1230" font-size="14" opacity="0.75">tests · runtime · review</text>
+    <path d="M330 210 H460" stroke="#ffd6a5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M720 210 H850" stroke="#ffd6a5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1090 210 V420 H660 V480" stroke="#ffd6a5" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="10 12"/>
+    <rect x="210" y="420" width="300" height="130" rx="22" fill="#ffffff" opacity="0.08" stroke="#ffd6a5" stroke-opacity="0.35"/>
+    <text x="242" y="470" fill="#fff7f2" font-size="19" font-weight="700">Custom AI tools</text>
+    <text x="242" y="504" fill="#ead9e8" font-size="14">repeatable workflows · tiny automations</text>
+    <rect x="700" y="420" width="300" height="130" rx="22" fill="#ffffff" opacity="0.08" stroke="#ffd6a5" stroke-opacity="0.35"/>
+    <text x="732" y="470" fill="#fff7f2" font-size="19" font-weight="700">Prompt pipelines</text>
+    <text x="732" y="504" fill="#ead9e8" font-size="14">optimise · reuse · measure</text>
+    <path d="M510 485 H690" stroke="#ffd6a5" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>
+  </g>
+</svg>

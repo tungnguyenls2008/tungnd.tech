@@ -270,9 +270,21 @@
       <!-- 4. Lazy-loaded case studies + accordion -->
       <div class="row g-4">
         <div class="col-lg-7">
-          <div class="panel-head panel-head--between craft-reveal">
-            <h5 class="panel-title mb-0">{{ $t('craft.caseStudiesTitle') }}</h5>
-            <span class="panel-hint">{{ $t('craft.caseStudiesHint') }}</span>
+          <div class="panel-head panel-head--between craft-reveal study-head">
+            <div>
+              <h5 class="panel-title mb-1">{{ $t('craft.caseStudiesTitle') }}</h5>
+              <span class="panel-hint">{{ $t('craft.caseStudiesHint') }}</span>
+            </div>
+            <div class="lazy-controls">
+              <span class="lazy-chip" :class="{ 'is-complete': loadedCount === studies.length }">
+                <span class="lazy-dot" aria-hidden="true"></span>
+                {{ loadedCount }}/{{ studies.length }} {{ $t('craft.lazyLoadedLabel') }}
+              </span>
+              <button type="button" class="lazy-replay-btn" @click="replayLazyLoad">
+                <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                {{ $t('craft.replayLazy') }}
+              </button>
+            </div>
           </div>
           <div class="row g-3">
             <div
@@ -292,7 +304,8 @@
               >
                 <div class="study-media" :class="{ 'is-loaded': loadedMedia[study.key] }">
                   <img
-                    :src="study.image"
+                    :key="study.key + '-' + mediaVersion"
+                    :src="study.image + '?v=' + mediaVersion"
                     :alt="$t(study.titleKey)"
                     class="craft-lazy"
                     :data-key="study.key"
@@ -401,6 +414,42 @@
         <span class="tag">{{ $t(selectedStudy.tagKey) }}</span>
         <h4>{{ $t(selectedStudy.titleKey) }}</h4>
         <p>{{ $t(selectedStudy.detailKey) }}</p>
+
+        <div v-if="selectedStudy.highlights && selectedStudy.highlights.length" class="modal-highlights">
+          <div v-for="item in selectedStudy.highlights" :key="item.labelKey" class="modal-highlight">
+            <strong>{{ item.value }}</strong>
+            <span>{{ $t(item.labelKey) }}</span>
+          </div>
+        </div>
+
+        <div v-if="selectedStudy.stack && selectedStudy.stack.length" class="modal-stack">
+          <span class="stack-label">{{ $t('craft.stackLabel') }}</span>
+          <span v-for="item in selectedStudy.stack" :key="item" class="tag">{{ item }}</span>
+        </div>
+
+        <div class="modal-detail-block">
+          <div class="modal-detail-head">
+            <span class="detail-title">{{ $t('craft.detailTitle') }}</span>
+            <span class="detail-status" role="status">
+              <span v-if="!detailLoaded" class="mini-spinner" aria-hidden="true"></span>
+              <i v-else class="fas fa-check" aria-hidden="true"></i>
+              {{ detailLoaded ? $t('craft.detailLoadedLabel') : $t('craft.detailLoading') }}
+            </span>
+          </div>
+          <div class="modal-detail-media" :class="{ 'is-loaded': detailLoaded }">
+            <img
+              v-if="detailShow"
+              :src="selectedStudy.detailImage"
+              loading="lazy"
+              decoding="async"
+              :alt="$t(selectedStudy.titleKey) + ' — ' + $t('craft.detailTitle')"
+              @load="markDetailLoaded"
+            />
+            <div v-if="!detailLoaded" class="detail-placeholder" aria-hidden="true">
+              <span class="detail-spinner"></span>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </Transition>
@@ -601,35 +650,105 @@ const studies = [
   {
     key: 'payment',
     image: '/images/craft/payment.svg',
+    detailImage: '/images/craft/payment-detail.svg',
     tagKey: 'craft.study1Tag',
     titleKey: 'craft.study1Title',
     detailKey: 'craft.study1Detail',
+    highlights: [
+      { value: '50k+', labelKey: 'craft.kpiTx' },
+      { value: '99.8%', labelKey: 'craft.kpiSuccess' },
+      { value: '<200ms', labelKey: 'craft.kpiApi' },
+    ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'Redis', 'Multi-bank APIs'],
   },
   {
     key: 'platform',
     image: '/images/craft/platform.svg',
+    detailImage: '/images/craft/platform-detail.svg',
     tagKey: 'craft.study2Tag',
     titleKey: 'craft.study2Title',
     detailKey: 'craft.study2Detail',
+    highlights: [
+      { value: '10+', labelKey: 'craft.metricVendors' },
+      { value: '30%', labelKey: 'craft.metricManhours' },
+      { value: '70%', labelKey: 'craft.metricTaskTime' },
+    ],
+    stack: ['Microservices', 'OMS', 'Marketplace', 'Social network', '10+ vendors'],
   },
   {
     key: 'ai',
     image: '/images/craft/ai.svg',
+    detailImage: '/images/craft/ai-detail.svg',
     tagKey: 'craft.study3Tag',
     titleKey: 'craft.study3Title',
     detailKey: 'craft.study3Detail',
+    highlights: [
+      { value: '3+', labelKey: 'craft.metricAiAssistants' },
+      { value: 'Daily', labelKey: 'craft.metricWorkflow' },
+      { value: 'Custom', labelKey: 'craft.metricPrompt' },
+    ],
+    stack: ['GitHub Copilot', 'Cursor', 'Claude Code', 'Custom AI tools', 'Prompt engineering'],
   },
 ]
+const mediaVersion = ref(0)
 const loadedMedia = reactive({})
+const mediaStartedAt = {}
+const pendingTimers = new Set()
+const MIN_SKELETON_MS = 350
+const loadedCount = computed(() => studies.filter(study => loadedMedia[study.key]).length)
+
 const markMediaLoaded = key => {
-  loadedMedia[key] = true
+  if (!mediaStartedAt[key]) mediaStartedAt[key] = Date.now()
+  const index = Math.max(0, studies.findIndex(study => study.key === key))
+  const minimum = MIN_SKELETON_MS + index * 200
+  const remaining = Math.max(0, minimum - (Date.now() - mediaStartedAt[key]))
+  if (remaining === 0) {
+    loadedMedia[key] = true
+    return
+  }
+  const timer = setTimeout(() => {
+    loadedMedia[key] = true
+    pendingTimers.delete(timer)
+  }, remaining)
+  pendingTimers.add(timer)
 }
+
+const replayLazyLoad = () => {
+  pendingTimers.forEach(timer => clearTimeout(timer))
+  pendingTimers.clear()
+  Object.keys(loadedMedia).forEach(key => delete loadedMedia[key])
+  Object.keys(mediaStartedAt).forEach(key => delete mediaStartedAt[key])
+  mediaVersion.value += 1
+}
+
 const selectedStudy = ref(null)
+const detailShow = ref(false)
+const detailLoaded = ref(false)
+let detailTimer = null
+let detailLoadTimer = null
+
 const openStudy = study => {
   selectedStudy.value = study
+  detailShow.value = false
+  detailLoaded.value = false
+  if (detailTimer) clearTimeout(detailTimer)
+  if (detailLoadTimer) clearTimeout(detailLoadTimer)
+  detailTimer = setTimeout(() => {
+    detailShow.value = true
+  }, 380)
+}
+const markDetailLoaded = () => {
+  if (detailLoadTimer) clearTimeout(detailLoadTimer)
+  detailLoadTimer = setTimeout(() => {
+    detailLoaded.value = true
+  }, 260)
 }
 const closeStudy = () => {
   selectedStudy.value = null
+  detailShow.value = false
+  detailLoaded.value = false
+  if (detailTimer) clearTimeout(detailTimer)
+  if (detailLoadTimer) clearTimeout(detailLoadTimer)
 }
 
 const faqs = [
@@ -695,7 +814,9 @@ onMounted(() => {
   // If an image was cached and already complete before the load handler ran, mark it loaded.
   document.querySelectorAll('img.craft-lazy').forEach(img => {
     const key = img.getAttribute('data-key')
-    if (key && img.complete) loadedMedia[key] = true
+    if (!key) return
+    mediaStartedAt[key] = Date.now()
+    if (img.complete) markMediaLoaded(key)
   })
 
   if (typeof IntersectionObserver !== 'undefined') {
@@ -733,6 +854,10 @@ watch(activeTab, async () => {
 onBeforeUnmount(() => {
   if (revealObserver) revealObserver.disconnect()
   if (toastTimer) clearTimeout(toastTimer)
+  if (detailTimer) clearTimeout(detailTimer)
+  if (detailLoadTimer) clearTimeout(detailLoadTimer)
+  pendingTimers.forEach(timer => clearTimeout(timer))
+  pendingTimers.clear()
   window.removeEventListener('keydown', onGlobalKeydown)
 })
 </script>
@@ -1629,6 +1754,226 @@ onBeforeUnmount(() => {
   z-index: 1;
 }
 
+/* Lazy-load controls + indicators */
+.study-head {
+  gap: 0.75rem;
+}
+
+.lazy-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lazy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.16));
+  background: var(--t-badge-bg, rgba(107, 70, 193, 0.08));
+  color: var(--t-ink-2, #4a4a6a);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.lazy-chip.is-complete {
+  border-color: var(--t-accent, #2ec774);
+  color: var(--t-accent, #2ec774);
+}
+
+.lazy-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-accent, #6b46c1);
+  animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+.lazy-chip.is-complete .lazy-dot {
+  animation: none;
+}
+
+.lazy-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.18));
+  background: transparent;
+  color: var(--t-ink-2, #4a4a6a);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.lazy-replay-btn:hover {
+  border-color: var(--t-accent, #6b46c1);
+  color: var(--t-accent, #6b46c1);
+}
+
+.lazy-replay-btn:active {
+  transform: scale(0.95);
+}
+
+.lazy-replay-btn:hover i {
+  transform: rotate(180deg);
+}
+
+.lazy-replay-btn i {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modal richer content + lazy detail visual */
+.modal-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.modal-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: calc(var(--t-card-radius, 14px) - 6px);
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
+  background: var(--t-surface-2, rgba(107, 70, 193, 0.06));
+}
+
+.modal-highlight strong {
+  font-family: var(--t-display, 'Quicksand', sans-serif);
+  font-size: 1.1rem;
+  color: var(--t-accent, #6b46c1);
+  line-height: 1.1;
+}
+
+.modal-highlight span {
+  font-size: 0.68rem;
+  color: var(--t-muted, #6c757d);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modal-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.stack-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--t-muted, #6c757d);
+  margin-right: 0.2rem;
+}
+
+.modal-detail-block {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
+}
+
+.modal-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.detail-title {
+  font-family: var(--t-display, 'Quicksand', sans-serif);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--t-ink, #2d2e5f);
+}
+
+.detail-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--t-accent, #6b46c1);
+}
+
+.mini-spinner,
+.detail-spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid var(--t-border, rgba(45, 46, 95, 0.2));
+  border-top-color: var(--t-accent, #6b46c1);
+  animation: spin 0.8s linear infinite;
+}
+
+.mini-spinner {
+  width: 12px;
+  height: 12px;
+}
+
+.detail-spinner {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-detail-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--t-card-radius, 18px) - 8px);
+  background: var(--t-surface-2, rgba(45, 46, 95, 0.06));
+}
+
+.modal-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-detail-media.is-loaded img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.detail-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--t-surface-2, rgba(45, 46, 95, 0.06));
+}
+
 /* Responsive */
 @media (max-width: 991px) {
   .gauges {
@@ -1653,6 +1998,25 @@ onBeforeUnmount(() => {
 @media (max-width: 576px) {
   .craft-panel {
     padding: 1.1rem 1rem;
+  }
+
+  .study-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lazy-controls {
+    width: 100%;
+  }
+
+  .modal-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
   }
 
   .kpi-grid {
@@ -1693,8 +2057,14 @@ onBeforeUnmount(() => {
   }
 
   .media-skeleton,
-  .status-dot {
+  .status-dot,
+  .lazy-dot {
     animation: none !important;
+  }
+
+  .mini-spinner,
+  .detail-spinner {
+    animation-duration: 1.6s !important;
   }
 
   .tab-panel,
