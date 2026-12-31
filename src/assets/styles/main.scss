@@ -1,0 +1,91 @@
+// Storytella handwritten display font (used by headings/logo)
+@font-face {
+  font-family: 'Storytella';
+  src:
+    url('/fonts/storytella/storytella.woff') format('woff'),
+    url('/fonts/storytella/storytella.ttf') format('truetype'),
+    url('/fonts/storytella/storytella.svg#storytella') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Smooth scrolling is handled in JS (composables/useSmoothScroll) so it works
+// even when the OS has "reduce motion" enabled, which disables CSS smooth scroll.
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: 'Quicksand', Arial, sans-serif;
+  margin: 0;
+  // `clip` (not `hidden`) prevents horizontal scroll WITHOUT turning the body into
+  // a scroll container, which would otherwise break `position: sticky` on the header
+  // (most noticeably on mobile). Fallback to hidden for very old browsers.
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+// Prevent horizontal scroll caused by the large rotated handwritten headings.
+// Same `clip` trick so the sticky header keeps working.
+#app {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+// Large handwritten section headings (About / Experience / Skills / Domains / Certified).
+// These styles must be GLOBAL (the original copy lived in a scoped component file,
+// which is why the headings were rendering plain black). The per-language font-family
+// is set in unicode-fonts.css; here we own the color + display treatment so every
+// section heading shares the page's purple -> blue -> green scheme.
+.text-section__heading {
+  // The gradient is painted via background-clip:text, so it only fills glyphs
+  // INSIDE the element's box. A tall line-height + vertical padding guarantee the
+  // script font's ascenders/descenders stay inside the box and don't get clipped.
+  line-height: 1.25;
+  padding: 0.12em 0 0.18em;
+  margin: 0;
+  transform: rotate(-1.5deg);
+  display: block;
+  overflow: visible;
+  background: linear-gradient(120deg, #6b46c1 0%, #49c2df 50%, #2ec774 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(2px 3px 3px rgba(45, 46, 95, 0.18));
+}
+
+// Shared sub-heading used by About / Experience / Skills / Domains / Certifications.
+// Pull it up under the big handwritten heading so the script descenders overlap it,
+// mirroring the hero title/subtitle overlap.
+.text-section__title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #2d2e5f;
+  margin-top: clamp(-56px, -5vw, -18px);
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+// Contact heading helpers (kept for parity with the original template)
+.heading__pre-title {
+  font-size: 1rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.heading__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #343a40;
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}

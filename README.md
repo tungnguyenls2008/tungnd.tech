@@ -1,0 +1,50 @@
+# tungnd.tech — personal portfolio
+
+Source for **https://tungnd.tech** — a static, handwritten-style portfolio (Vue 3 + Vite) written by Nguyen Duc Tung.
+
+## Where it lives (AWS)
+
+The site was previously only present as untracked files in `doantu-v2/site/`, deployed to AWS account `641830597299` (profile `portfolio`):
+
+| Piece | Resource |
+|---|---|
+| Hosting (private S3 origin) | bucket `tungnd-tech-portfolio` (`ap-southeast-1`) |
+| CDN + HTTPS | CloudFront distribution `E1GCBRGE88KNVB` (`du37je2ix3ai3.cloudfront.net`) with OAC + ACM cert (`tungnd.tech`, `www.tungnd.tech`) |
+| DNS | Route53 hosted zone `Z1032610H5HN8FKSVPTN` (`tungnd.tech`) — A/AAAA aliases to CloudFront |
+| Related redirect | `doantu.vn` → `tungnd.tech` (`doantu-vn-redirect` bucket + CloudFront `E1518I4U1W8DSP`) |
+
+The deployed artifact is just the Vite `dist/` build (26 files) synced to the bucket by `deploy.sh`.
+
+## Local development
+
+```bash
+npm install
+npm run dev      # Vite dev server
+npm run build    # outputs dist/
+npm run preview  # preview dist/
+```
+
+## Deploy
+
+`deploy.sh` syncs `dist/` to S3 and invalidates CloudFront. It uses the `portfolio` AWS profile by default (override `AWS_PROFILE`, `BUCKET`, `DISTRIBUTION_ID`):
+
+```bash
+export PATH="$HOME/.awscli/bin:$PATH"
+AWS_PROFILE=portfolio ./deploy.sh
+```
+
+The AWS CLI on this machine lives at `~/.awscli/bin/aws` (not on PATH by default); the credentials are in `~/.aws/credentials` under profile `[portfolio]`.
+
+## Structure
+
+- `index.html` — Vite entry (SEO meta, fonts)
+- `src/` — Vue 3 components, i18n (`en.json`, `vi.json`), styles (`assets/styles/`)
+- `public/` — fonts, CV PDF (`NGUYEN-DUC-TUNG.pdf`), flags, robots.txt, favicon
+- `cv-src/` — CV HTML source + profile photo
+- `deploy.sh` — S3 sync + CloudFront invalidation
+- `DESIGN-REVIEW.md` — UI design review and enhancement backlog
+
+## Notes
+
+- Design review (2026-12-31) found concrete enhancement opportunities — see `DESIGN-REVIEW.md`.
+- `.gitignore` excludes `node_modules`, `dist`, `.cvtools` and `public/_cvbuild`.

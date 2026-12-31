@@ -1,0 +1,129 @@
+/* Unicode Font Support for Multilingual Content */
+
+/* Google Fonts with comprehensive Unicode support */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+Arabic:wght@100..900&family=Noto+Sans+Thai:wght@100..900&family=Noto+Sans+Devanagari:wght@100..900&display=swap');
+
+/* Handwritten/Decorative fonts with fallbacks */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Kalam:wght@300;400;700&family=Caveat:wght@400..700&family=Permanent+Marker&display=swap');
+
+/* Define font stacks for different language groups */
+:root {
+  /* Main decorative font stack with comprehensive fallbacks */
+  --font-storytella: 'Storytella', 'Dancing Script', 'Kalam', 'Caveat', 'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Sans Devanagari', 'Source Han Sans', 'Helvetica Neue', 'Arial Unicode MS', 'Permanent Marker', cursive;
+  
+  /* Body text font stack with Unicode support */
+  --font-body: 'Quicksand', 'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Sans Devanagari', 'Source Han Sans', 'Helvetica Neue', 'Arial Unicode MS', sans-serif;
+  
+  /* Monospace font stack with Unicode support */
+  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Noto Sans Mono', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+/* Language-specific font optimizations */
+
+/* Latin scripts (English, French, German, Spanish, etc.) */
+html:lang(en), html:lang(fr), html:lang(de), html:lang(es), html:lang(ru) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Dancing Script', 'Caveat', 'Permanent Marker', cursive;
+  }
+}
+
+/* Vietnamese — Storytella has no Vietnamese glyphs, so use a handwriting
+   font that fully supports Vietnamese diacritics (Dancing Script / Caveat). */
+html:lang(vi) .handwritten-heading,
+html:lang(vi) .text-section__heading {
+  font-family: 'Dancing Script', 'Caveat', 'Kalam', cursive;
+  font-weight: 700;
+}
+
+/* Chinese (Simplified) */
+html:lang(zh), html:lang(zh-CN) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Ma Shan Zheng', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+/* Chinese (Traditional) */
+html:lang(zh-TW) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Ma Shan Zheng', 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans CNS', 'Source Han Sans TC', 'Microsoft JhengHei', sans-serif;
+  }
+}
+
+/* Japanese */
+html:lang(ja) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Klee One', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Source Han Sans JP', 'Yu Gothic', 'Meiryo', sans-serif;
+  }
+}
+
+/* Korean */
+html:lang(ko) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Gamja Flower', 'Noto Sans KR', 'Malgun Gothic', 'Source Han Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  }
+}
+
+/* Arabic */
+html:lang(ar) {
+  .handwritten-heading, .text-section__heading {
+    font-family: 'Storytella', 'Amiri', 'Noto Sans Arabic', 'Tahoma', 'Arial Unicode MS', sans-serif;
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* Fallback for unsupported characters */
+.font-fallback {
+  font-family: 'Noto Sans', 'Arial Unicode MS', 'Lucida Grande', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+}
+
+/* Font loading optimization */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    font-display: block;
+  }
+}
+
+/* RTL language support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .handwritten-heading,
+[dir="rtl"] .text-section__heading {
+  transform: rotate(1.5deg); /* Opposite rotation for RTL */
+}
+
+/* Font weight adjustments for better readability in different languages */
+html:lang(zh) .handwritten-heading,
+html:lang(zh-CN) .handwritten-heading,
+html:lang(zh-TW) .handwritten-heading,
+html:lang(ja) .handwritten-heading,
+html:lang(ko) .handwritten-heading {
+  font-weight: 500; /* Slightly heavier for CJK characters */
+}
+
+html:lang(ar) .handwritten-heading {
+  font-weight: 600; /* Heavier for Arabic script */
+  letter-spacing: 0.02em;
+}
+
+/* Performance optimization - preload critical fonts */
+.font-preload {
+  font-display: swap;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure proper line height for different scripts */
+html:lang(zh) p, html:lang(ja) p, html:lang(ko) p {
+  line-height: 1.8; /* Better spacing for CJK */
+}
+
+html:lang(ar) p {
+  line-height: 1.9; /* Better spacing for Arabic */
+}
+
+html:lang(th) p {
+  line-height: 1.8; /* Better spacing for Thai */
+} 

@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# CV PDF build tooling (local puppeteer + extracted libs); regenerate with .cvtools/render.mjs
+.cvtools
+public/_cvbuild

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nguyen Duc Tung — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   CV — Electric Studio preset (frontend-slides skill)
+   A4 portrait · Manrope · black / white / cobalt
+   ========================================================= */
+:root {
+  --ink: #0b0d12;          /* near-black primary text */
+  --muted: #565d72;        /* secondary text */
+  --faint: #8a90a3;        /* tertiary / meta */
+  --line: #e6e9f2;         /* hairlines */
+  --panel: #f4f6fc;        /* light fill panels */
+  --paper: #ffffff;
+  --cobalt: #1f4cff;       /* saturated cobalt accent */
+  --cobalt-deep: #0e2bc7;
+  --cobalt-tint: #eaf0ff;
+
+  --page-pad: 13mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #dde3ee;            /* desk color for on-screen preview only */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.45;
+}
+
+/* ---- A4 page model ---- */
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 8mm auto;
+  padding: var(--page-pad);
+  background: var(--paper);
+  box-shadow: 0 6px 30px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+
+/* print-exact colors so cobalt fills render in the PDF */
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: auto;
+    min-height: auto;
+    height: 297mm;
+  }
+}
+
+/* =====================  TYPOGRAPHY  ===================== */
+h1, h2, h3, h4, h5 { margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+.eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+/* Section heading: cobalt tick + label, sharp editorial alignment */
+.section { margin-top: 16px; }
+.section__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.section__head::before {
+  content: "";
+  width: 14px;
+  height: 3px;
+  background: var(--cobalt);
+  border-radius: 2px;
+}
+.section__title {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.section__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* =====================  HEADER (page 1)  ===================== */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.masthead__name {
+  font-size: 41px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.masthead__name .accent { color: var(--cobalt); }
+.masthead__role {
+  margin-top: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.005em;
+}
+.masthead__tag {
+  display: inline-block;
+  margin-top: 11px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--cobalt);
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+.masthead__photo {
+  flex: none;
+}
+.masthead__photo img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  box-shadow: -6px 6px 0 var(--cobalt);   /* editorial offset accent */
+}
+
+/* contact strip */
+.contactbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 11px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.contactbar a { color: var(--muted); text-decoration: none; }
+.contactbar span b { color: var(--ink); font-weight: 700; }
+.contactbar .k {
+  color: var(--cobalt);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* =====================  TWO-PANEL SPLIT BODY  ===================== */
+.split {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 22px;
+  margin-top: 20px;
+}
+.col-main { min-width: 0; }
+.col-rail { min-width: 0; }
+
+/* profile */
+.lead {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #2b3040;
+}
+.lead .hl { color: var(--ink); font-weight: 700; }
+
+/* AI highlight block */
+.ai-block {
+  margin-top: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 13px 14px 14px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--cobalt-tint) 0%, rgba(255,255,255,0) 55%);
+}
+.ai-block__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.ai-block__title .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-tint);
+}
+.ai-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.ai-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 10.7px;
+  line-height: 1.42;
+  color: #2b3040;
+}
+.ai-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0; top: -1px;
+  color: var(--cobalt);
+  font-weight: 800;
+}
+.ai-list b { color: var(--ink); font-weight: 700; }
+
+/* competencies tags */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+.tag--solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* rail metrics */
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 10px;
+  background: var(--paper);
+}
+.metric b { display: block; font-size: 19px; letter-spacing: -0.02em; color: var(--cobalt); }
+.metric span { font-size: 8.7px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+
+/* rail skill groups */
+.skillgroup { margin-bottom: 11px; }
+.skillgroup__label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 5px;
+}
+.skillgroup__items { font-size: 10.6px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+
+/* simple list (languages / facts) */
+.facts { display: grid; gap: 6px; }
+.fact { display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; }
+.fact .lab { color: var(--faint); font-weight: 700; letter-spacing: 0.03em; }
+.fact .val { color: var(--ink); font-weight: 600; text-align: right; }
+
+/* rail panel wrapper */
+.rail-card {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 12px 13px;
+  background: var(--panel);
+  margin-bottom: 14px;
+}
+.rail-card:last-child { margin-bottom: 0; }
+.rail-card__title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.rail-card__title::before {
+  content:""; width: 10px; height: 2.5px; background: var(--cobalt); border-radius: 2px;
+}
+
+/* =====================  EXPERIENCE  ===================== */
+.xp { position: relative; padding-left: 16px; margin-bottom: 14px; }
+.xp::before {
+  content:""; position: absolute; left: 0; top: 4px; bottom: 4px;
+  width: 2px; background: var(--line);
+}
+.xp::after {
+  content:""; position: absolute; left: -2.5px; top: 5px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cobalt); border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--cobalt);
+}
+.xp__top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+.xp__co { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+.xp__date {
+  font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff; background: var(--ink); padding: 3px 7px; border-radius: 2px; white-space: nowrap;
+}
+.xp__role { font-size: 10.5px; font-weight: 700; color: var(--cobalt); margin-top: 2px; }
+.xp__list { margin: 7px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.xp__list li { position: relative; padding-left: 13px; font-size: 10.4px; line-height: 1.4; color: #2b3040; }
+.xp__list li::before { content:""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; background: var(--cobalt); border-radius: 50%; }
+.xp__list li b { color: var(--ink); font-weight: 700; }
+.xp__stack { margin-top: 6px; font-size: 9.3px; font-weight: 600; color: var(--faint); letter-spacing: 0.01em; }
+.xp__stack span { color: var(--muted); }
+
+/* =====================  PROJECTS  ===================== */
+.projgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.proj {
+  border: 1px solid var(--line); border-radius: 5px; padding: 11px 12px; background: var(--paper);
+}
+.proj__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.proj__name { font-size: 11.5px; font-weight: 800; }
+.proj__meta { font-size: 8.6px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.proj__desc { margin-top: 5px; font-size: 9.8px; line-height: 1.42; color: #2b3040; }
+.proj__stack { margin-top: 7px; font-size: 8.8px; font-weight: 600; color: var(--cobalt); }
+.proj__link { font-size: 8.8px; font-weight: 700; color: var(--muted); }
+
+/* =====================  SKILLS MATRIX  ===================== */
+.matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px; }
+.mrow { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.mrow .mlab { font-size: 9px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); }
+.mrow .mval { font-size: 10.2px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.mrow.ai { background: var(--cobalt-tint); border-radius: 4px; padding: 8px; border-bottom: none; }
+.mrow.ai .mlab { color: var(--cobalt-deep); }
+
+/* two-up generic */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* education / cert rows */
+.line-item { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.line-item:last-child { border-bottom: none; }
+.line-item__top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.line-item__t { font-size: 10.8px; font-weight: 800; }
+.line-item__d { font-size: 9px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+.line-item__s { font-size: 9.8px; color: var(--muted); margin-top: 2px; }
+
+/* references / character */
+.ref { font-size: 10px; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+.ref b { color: var(--ink); font-weight: 700; }
+.character { font-size: 10.6px; line-height: 1.55; color: #2b3040; }
+
+.footer-note {
+  position: absolute;
+  bottom: 7mm; left: var(--page-pad); right: var(--page-pad);
+  display: flex; justify-content: space-between;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);
+  border-top: 1px solid var(--line); padding-top: 6px;
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== PAGE 1 ====================== -->
+<section class="page">
+  <header class="masthead">
+    <div>
+      <h1 class="masthead__name">Nguyen Duc <span class="accent">Tung</span></h1>
+      <p class="masthead__role">Technical Leader · Principal Engineer · Solution Architect</p>
+      <span class="masthead__tag">AI-Augmented Engineer</span>
+    </div>
+    <div class="masthead__photo">
+      <img src="profile.png" alt="Nguyen Duc Tung" />
+    </div>
+  </header>
+
+  <div class="contactbar">
+    <span class="k">HANOI, VN</span>
+    <span><b>0914 831 089</b></span>
+    <a href="mailto:tungnguyenls2008@gmail.com"><b>tungnguyenls2008@gmail.com</b></a>
+    <a href="https://tungnd.tech"><b>tungnd.tech</b></a>
+    <a href="https://www.linkedin.com/in/tungnguyen0a280/"><b>in/tungnguyen0a280</b></a>
+    <a href="https://github.com/tungnguyenls2008"><b>github.com/tungnguyenls2008</b></a>
+  </div>
+
+  <div class="split">
+    <!-- MAIN -->
+    <div class="col-main">
+      <div class="section" style="margin-top: 4px;">
+        <div class="section__head">
+          <span class="section__title">Profile</span>
+          <span class="section__rule"></span>
+        </div>
+        <p class="lead">
+          Senior engineer and solution architect with <span class="hl">7+ years</span> building
+          scalable PHP and full-stack platforms from the ground up across fintech, e-commerce,
+          and enterprise. I now work <span class="hl">AI-first</span> — pairing deep engineering
+          experience with GitHub Copilot, Cursor, and Claude Code to ship faster and smarter,
+          build custom AI tools, and turn ideas into production features. Seeking forward-thinking
+          teams where scalable architecture and AI-augmented development are valued.
+        </p>
+      </div>
+
+      <div class="ai-block">
+        <div class="ai-block__title"><span class="dot"></span> AI-Augmented Workflow</div>
+        <ul class="ai-list">
+          <li><b>Daily AI pair-programming</b> with GitHub Copilot, Cursor &amp; Claude Code — agentic, multi-file coding.</li>
+          <li><b>LLM integration</b> into products via OpenAI &amp; Anthropic APIs (chat, extraction, classification).</li>
+          <li><b>Prompt engineering &amp; optimization</b> — reusable, evaluated prompts for reliable production output.</li>
+          <li><b>Custom AI tooling</b> — internal automations, MCP-based tools &amp; RAG-style retrieval workflows.</li>
+          <li><b>AI in the loop</b> — e.g. automated data-accuracy assessment &amp; credit scoring (NEXTLEND).</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section__head">
+          <span class="section__title">Core Competencies</span>
+          <span class="section__rule"></span>
+        </div>
+        <div class="tags">
+          <span class="tag tag--solid">Solution Architecture</span>
+          <span class="tag tag--solid">Microservices</span>
+          <span class="tag">System Design</span>
+          <span class="tag">API Design (REST)</span>
+          <span class="tag">Team &amp; Vendor Leadership</span>
+          <span class="tag">Cloud &amp; Serverless (AWS)</span>
+          <span class="tag">Full-Stack Development</span>
+          <span class="tag">Performance &amp; Scale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAIL -->
+    <div class="col-rail">
+      <div class="rail-card">
+        <div class="rail-card__title">By the numbers</div>
+        <div class="metrics">
+          <div class="metric"><b>7+</b><span>Years building</span></div>
+          <div class="metric"><b>25+</b><span>Systems shipped</span></div>
+          <div class="metric"><b>70%</b><span>Ops time saved</span></div>
+          <div class="metric"><b>100%</b><span>Client satisfaction</span></div>
+        </div>
+      </div>
+
+      <div class="rail-card">
+        <div class="rail-card__title">Industry Focus</div>
+        <div class="skillgroup">
+          <div class="skillgroup__label" style="color:var(--cobalt);">Current</div>
+          <div class="skillgroup__items">Automotive · Insurance</div>
+        </div>
+        <div class="skillgroup">
+          <div class="skillgroup__label">Deep Experience</div>
+          <div class="skillgroup__items">Fintech &amp; Payments · E-commerce &amp; Marketplace · Enterprise / OMS</div>
+        </div>
+        <div class="skillgroup" style="margin-bottom:0;">
+          <div class="skillgroup__label">Also Shipped</div>
+          <div class="skillgroup__items">Real Estate / PropTech · Social Platforms · AI Tooling</div>
+        </div>
+      </div>
+
+      <div class="rail-card">
+        <div class="rail-card__title">Languages</div>
+        <div class="facts">
+          <div class="fact"><span class="lab">Vietnamese</span><span class="val">Native</span></div>
+          <div class="fact"><span class="lab">English</span><span class="val">TOEIC 804 · ES 532</span></div>
+          <div class="fact"><span class="lab">Chinese</span><span class="val">HSK Level IV</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Nguyen Duc Tung — Curriculum Vitae</span>
+    <span>tungnd.tech</span>
+  </div>
+</section>
+
+<!-- ====================== PAGE 2 ====================== -->
+<section class="page">
+  <div class="section" style="margin-top:0;">
+    <div class="section__head">
+      <span class="section__title">Professional Experience</span>
+      <span class="section__rule"></span>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">FPT Software</div>
+        <div class="xp__date">2025 — Present</div>
+      </div>
+      <div class="xp__role">Technical Leader / Principal Engineer</div>
+      <ul class="xp__list">
+        <li>Returned full-time to lead engineering across <b>automotive</b> and <b>insurance</b> domain platforms.</li>
+        <li>Own solution architecture, technical standards, and code quality as <b>Principal Engineer</b>; mentor and unblock teams.</li>
+        <li>Champion an <b>AI-augmented delivery</b> workflow — Copilot, Cursor &amp; Claude Code — to raise throughput and quality.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Laravel · Symfony · Vue.js · MySQL · AWS · AI tooling</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">Mitsui &amp; Co., Ltd</div>
+        <div class="xp__date">2024 — Jul 2025</div>
+      </div>
+      <div class="xp__role">Solution Architect / Technical Leader / Senior Developer</div>
+      <ul class="xp__list">
+        <li>Technical lead for a B2B/B2C construction &amp; interior <b>microservice platform</b> — <b>+25% user engagement</b> within three months of launch.</li>
+        <li>Directed <b>10+ external vendors</b>, cutting <b>~30% of forecasted man-hours</b> while maintaining product quality.</li>
+        <li>Architected core components across social, marketplace, merchant portal, super-admin &amp; an internal <b>OMS that cut repetitive-task time &amp; cost by 70%+</b>.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Laravel · Filament · Bagisto · Vue.js · MySQL · MongoDB · REST</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">FPT Software</div>
+        <div class="xp__date">2022 — 2024</div>
+      </div>
+      <div class="xp__role">Technical Leader / Senior Developer</div>
+      <ul class="xp__list">
+        <li>Delivered comprehensive systems for corporate clients with <b>100% customer satisfaction</b> and a <b>CSS score of 99+/100</b> — <b>5+ major systems in two years</b>.</li>
+        <li>Led end-to-end development and mentored peers, <b>improving team productivity by 20%+</b>.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Symfony · Laravel · CakePHP · Node.js · MySQL · AWS · Serverless</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">HQPAY <span style="font-weight:600;color:var(--faint);font-size:9.5px;">· Expense Management</span></div>
+        <div class="xp__date">2021 — 2022</div>
+      </div>
+      <div class="xp__role">Technical Leader (Remote)</div>
+      <ul class="xp__list">
+        <li>Built &amp; maintained a merchant collection-and-payment platform processing <b>10,000+ transactions / month</b> at <b>99.9% uptime</b>.</li>
+        <li>Implemented robust, secure APIs and clean interfaces for merchants and back-office users.</li>
+        <li>Delivered multilingual integration guidance (EN/VI/ZH), onboarding <b>100+ merchants</b>.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Laravel · Node.js · MySQL · REST</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">CEN Group — Revex JSC <span style="font-weight:600;color:var(--faint);font-size:9.5px;">· Real Estate</span></div>
+        <div class="xp__date">2021 — 2022</div>
+      </div>
+      <div class="xp__role">Main Developer</div>
+      <ul class="xp__list">
+        <li>Built a real-estate joint-investment platform — <b>+20% investor engagement</b> in the first quarter.</li>
+        <li>Leveraged <b>blockchain</b> for transparency and reliability; integrated GPAY for frictionless payments.</li>
+        <li>Created a centralized API portal managing inbound/outbound integrations.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Yii2 · Laravel · MongoDB · MySQL · REST</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">NEXTTECH — Ngan Luong JSC <span style="font-weight:600;color:var(--faint);font-size:9.5px;">· Fintech Paygate</span></div>
+        <div class="xp__date">2020 — 2021</div>
+      </div>
+      <div class="xp__role">Software Engineer</div>
+      <ul class="xp__list">
+        <li>Operated an intermediary payment gateway serving <b>10,000+ customers daily</b> at a <b>99.5% transaction success rate</b>.</li>
+        <li>Pioneered an installment-conversion feature for a major Big-4 bank's payment gateway.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Yii2 · MySQL · Java · REST · SOAP</span></div>
+    </div>
+
+    <div class="xp">
+      <div class="xp__top">
+        <div class="xp__co">NEXTTECH — NEXTLEND JSC <span style="font-weight:600;color:var(--faint);font-size:9.5px;">· Fintech Capital</span></div>
+        <div class="xp__date">2019 — 2021</div>
+      </div>
+      <div class="xp__role">PHP Developer</div>
+      <ul class="xp__list">
+        <li>Built an automation suite: a dynamic form builder, service-provider integrations, and an <b>AI-assisted credit-scoring tool</b> using authenticated user data.</li>
+        <li>Also maintained Vaymuon.vn — a P2P lending platform serving <b>1M+ users</b> across Southeast Asia.</li>
+      </ul>
+      <div class="xp__stack">STACK · <span>Laravel · REST · MySQL · MongoDB · AI services</span></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Professional Experience</span>
+    <span>Page 2</span>
+  </div>
+</section>
+
+<!-- ====================== PAGE 3 ====================== -->
+<section class="page">
+  <div class="section" style="margin-top:0;">
+    <div class="section__head">
+      <span class="section__title">Selected Projects</span>
+      <span class="section__rule"></span>
+    </div>
+    <div class="projgrid">
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">Xaytoam Platform</div><div class="proj__meta">Mitsui · Team 10+</div></div>
+        <div class="proj__desc">B2B/B2C construction microservice platform: social hub, marketplace, merchant portal, OMS &amp; super-admin.</div>
+        <div class="proj__stack">Laravel · Filament · Bagisto · Vue.js · MongoDB</div>
+      </div>
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">NganLuong Paygate</div><div class="proj__meta">Banks · Team ~50</div></div>
+        <div class="proj__desc">Online payment processing between banks and service customers — admin, credit assessment, fees &amp; reconciliation.</div>
+        <div class="proj__stack">Yii2 · MySQL · Java · REST · SOAP</div>
+      </div>
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">NEXTLEND Automation</div><div class="proj__meta">NEXTTECH · Team 5+</div></div>
+        <div class="proj__desc">Automated capital-advance cycle with <b>AI-driven data validation</b> and credit-limit scoring.</div>
+        <div class="proj__stack">Laravel · REST · MySQL · MongoDB · AI</div>
+      </div>
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">REVEX Co-Invest</div><div class="proj__meta">CEN Group · Team 10+</div></div>
+        <div class="proj__desc">Real-estate joint-investment platform with blockchain transparency and a centralized API portal.</div>
+        <div class="proj__stack">Yii2 · Laravel · MongoDB · MySQL</div>
+      </div>
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">Doan Tu</div><div class="proj__meta">Personal · doantu.vn</div></div>
+        <div class="proj__desc">A social network for finding missing people — posts, comments, messaging, favorites &amp; media upload.</div>
+        <div class="proj__stack">Laravel · Filament · MySQL · Tailwind · AWS</div>
+      </div>
+      <div class="proj">
+        <div class="proj__top"><div class="proj__name">THUCHI</div><div class="proj__meta">Personal · thuchi.tungnd.tech</div></div>
+        <div class="proj__desc">Finance-management platform optimizing revenue &amp; expense tracking for individuals and SMBs.</div>
+        <div class="proj__stack">Laravel · MySQL · Node.js · REST · AWS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section__head">
+      <span class="section__title">Technical Skills</span>
+      <span class="section__rule"></span>
+    </div>
+    <div class="matrix">
+      <div class="mrow"><div class="mlab">Languages</div><div class="mval">PHP, Python, JavaScript, TypeScript, SQL, HTML5, CSS3, jQuery</div></div>
+      <div class="mrow"><div class="mlab">Frameworks</div><div class="mval">Laravel, Symfony, Yii2, CakePHP, Vue.js, Filament, Bagisto, Magento</div></div>
+      <div class="mrow"><div class="mlab">Databases</div><div class="mval">MySQL, MongoDB, Redis, SQLite</div></div>
+      <div class="mrow"><div class="mlab">Cloud / DevOps</div><div class="mval">AWS, Serverless, Docker, Linux CLI, Nginx, CI/CD</div></div>
+      <div class="mrow"><div class="mlab">Tools</div><div class="mval">PhpStorm, WebStorm, VS Code, Git, Postman, Navicat</div></div>
+      <div class="mrow"><div class="mlab">Security</div><div class="mval">Offensive security &amp; penetration testing, Metasploit</div></div>
+      <div class="mrow ai" style="grid-column:1 / -1;"><div class="mlab">AI &amp; LLM</div><div class="mval">GitHub Copilot · Cursor · Claude Code (agentic coding) · OpenAI &amp; Anthropic APIs · Prompt engineering &amp; optimization · LLM integration · MCP tooling · RAG retrieval · AI-driven automation</div></div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:16px;">
+    <div class="section" style="margin-top:0;">
+      <div class="section__head">
+        <span class="section__title">Education</span>
+        <span class="section__rule"></span>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">UDACITY</div><div class="line-item__d">2023</div></div>
+        <div class="line-item__s">AWS Cloud Architect · AWS Cloud Developer</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">CODEGYM JSC Hanoi</div><div class="line-item__d">2020</div></div>
+        <div class="line-item__s">Coding Bootcamp PHP 2.0</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">BACHKHOA-APTECH</div><div class="line-item__d">2018</div></div>
+        <div class="line-item__s">Security Certified Network Professional</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">BKACAD</div><div class="line-item__d">2021</div></div>
+        <div class="line-item__s">CCNA v7</div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:0;">
+      <div class="section__head">
+        <span class="section__title">Certifications</span>
+        <span class="section__rule"></span>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">AWS Cloud Architect</div><div class="line-item__d">2023</div></div>
+        <div class="line-item__s">UDACITY</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">Certified PHP Web Developer</div><div class="line-item__d">2020</div></div>
+        <div class="line-item__s">CODEGYM JSC Hanoi</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">Security Certified Network Pro.</div><div class="line-item__d">2018</div></div>
+        <div class="line-item__s">BACHKHOA-APTECH</div>
+      </div>
+      <div class="line-item">
+        <div class="line-item__top"><div class="line-item__t">TOEIC 804 · HSK IV</div><div class="line-item__d">2014 · 2008</div></div>
+        <div class="line-item__s">IIG Education · Institute of Overseas Chinese</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:16px;">
+    <div class="section" style="margin-top:0;">
+      <div class="section__head">
+        <span class="section__title">Character</span>
+        <span class="section__rule"></span>
+      </div>
+      <p class="character">
+        Driven and adaptable, with an enthusiastic, open-minded approach. Empathetic and
+        supportive, I keep a positive outlook and a good sense of humor — and connect easily
+        with people across ages and cultures.
+      </p>
+    </div>
+
+    <div class="section" style="margin-top:0;">
+      <div class="section__head">
+        <span class="section__title">References</span>
+        <span class="section__rule"></span>
+      </div>
+      <p class="ref"><b>Nguyen Duc Luu</b> — FHN-GLC Business Unit Leader, FPT<br/>luund@fpt.com</p>
+      <p class="ref"><b>Ha Anh Vu</b> — PO, NganLuong-Paygate<br/>0936 006 616 · vuha@peacesoft.net</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Projects · Skills · Education</span>
+    <span>Page 3</span>
+  </div>
+</section>
+
+</body>
+</html>

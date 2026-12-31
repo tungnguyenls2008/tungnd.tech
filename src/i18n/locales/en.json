@@ -1,0 +1,122 @@
+{
+  "brand": {
+    "name": "TungND"
+  },
+  "nav": {
+    "about": "About Me",
+    "experience": "Experience",
+    "skills": "Skills",
+    "domains": "Domains",
+    "certified": "Certified",
+    "contact": "Let's Connect"
+  },
+  "mobile": {
+    "navigation": "Navigation",
+    "getInTouch": "Get In Touch"
+  },
+  "languagesTitle": "Language",
+  "hero": {
+    "preTitle": "Senior Web Developer & Solution Architect · AI-Augmented",
+    "subtitle": "I build scalable platforms from the ground up with 7+ years of PHP and full-stack experience — now supercharged with AI. I ship faster and smarter using GitHub Copilot, Cursor, and Claude Code, build custom AI tools, and craft prompts that get the most out of modern models.",
+    "cvButton": "My CV",
+    "contactButton": "Get In Touch",
+    "yearsExperience": "Years Experience",
+    "projectsCompleted": "Projects Completed",
+    "systemUptime": "System Uptime"
+  },
+  "about": {
+    "title": "Get to know me",
+    "description1": "I'm a driven and adaptable web developer with a positive outlook and a keen sense of humor. I easily connect with diverse individuals across age groups and cultural backgrounds, making me a supportive teammate in any collaborative environment.",
+    "description2": "I pair deep engineering experience with an AI-first workflow — using GitHub Copilot, Cursor, and Claude Code daily, building my own AI tools, and optimizing prompts to turn ideas into shipped features fast. I'm always looking for forward-thinking teams where scalable platforms and creative, AI-augmented development are valued.",
+    "solutionOriented": "Solution-oriented mindset",
+    "collaborative": "Collaborative team player",
+    "innovation": "AI-augmented innovator",
+    "crossCultural": "Cross-cultural communicator"
+  },
+  "experience": {
+    "title": "Professional Journey & Key Achievements",
+    "mitsui": {
+      "company": "Mitsui & Co., Ltd",
+      "position": "Solution Architect / Technical Leader",
+      "achievement1": "Led microservice platform increasing user engagement by 25%",
+      "achievement2": "Managed 10+ external vendors, cutting 30% forecasted man-hours",
+      "achievement3": "Built comprehensive platform including social network, marketplace, and OMS",
+      "achievement4": "Reduced repetitive task time and cost by over 70%"
+    },
+    "fpt": {
+      "company": "FPT Software",
+      "position": "Technical Leader / Senior Developer",
+      "achievement1": "Achieved 100% customer satisfaction across all projects",
+      "achievement2": "Delivered 5+ major systems within two years",
+      "achievement3": "Improved team productivity by 20%",
+      "achievement4": "CSS score of 99+/100 across all projects"
+    },
+    "nexttech": {
+      "company": "NEXTTECH - Ngân Lượng JSC",
+      "position": "Senior Developer (Fintech - Payment Gateway)",
+      "achievement1": "Developed secure payment gateway processing 50,000+ daily transactions",
+      "achievement2": "Implemented multi-bank integration with 99.8% success rate",
+      "achievement3": "Built fraud detection system reducing chargebacks by 40%",
+      "achievement4": "Optimized API response time to under 200ms"
+    }
+  },
+  "skills": {
+    "title": "My Technical Expertise",
+    "languages": "Languages",
+    "frameworks": "Frameworks",
+    "databases": "Databases",
+    "toolsCloud": "Tools & Cloud",
+    "aiTools": "AI & Dev Tools",
+    "promptEngineering": "Prompt Engineering",
+    "aiToolBuilding": "AI Tool Building"
+  },
+  "domains": {
+    "title": "Domains & Industry Expertise",
+    "description": "Years of shipping production systems across industries where reliability, scale, and security matter most.",
+    "items": {
+      "fintech": {
+        "title": "Fintech & Payments",
+        "description": "Payment gateways, multi-bank integrations, and fraud detection handling tens of thousands of daily transactions with high reliability."
+      },
+      "ecommerce": {
+        "title": "E-commerce & Marketplace",
+        "description": "Marketplaces and online retail platforms with catalog, checkout, and seller tooling built for scale."
+      },
+      "enterprise": {
+        "title": "Enterprise & OMS",
+        "description": "Order management systems and enterprise microservice platforms that streamline complex business operations."
+      },
+      "social": {
+        "title": "Social Platforms",
+        "description": "Social networks and community features designed to drive engagement and meaningful connections."
+      },
+      "aiTooling": {
+        "title": "AI Tooling",
+        "description": "Custom AI tools, LLM integrations, and prompt-optimized workflows that automate work and accelerate delivery."
+      },
+      "realEstate": {
+        "title": "Real Estate & PropTech",
+        "description": "Listing platforms and management tools with rich search, media, and workflow automation."
+      }
+    }
+  },
+  "certifications": {
+    "title": "Professional Growth & Certifications",
+    "awsCloudArchitect": "AWS Cloud Architect",
+    "certifiedPhpDeveloper": "Certified PHP Developer",
+    "securityNetworkProfessional": "Security Network Professional"
+  },
+  "contactSection": {
+    "preTitle": "Ready to collaborate?",
+    "title": "Let's Connect",
+    "description": "I'm always open to discussing new opportunities, innovative projects, or just having a friendly chat about technology and AI.",
+    "email": "Email",
+    "phone": "Phone",
+    "website": "Website",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "languagesTitle": "Languages",
+    "vietnamese": "Vietnamese (native)",
+    "english": "English (TOEIC 804)"
+  }
+}

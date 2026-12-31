@@ -1,0 +1,57 @@
+# Design review — tungnd.tech
+
+Reviewed live at https://tungnd.tech on 2026-12-31 (desktop 1440×900, mobile 390×844) against the
+`ui-design` doctrine. Verdict: distinctive handwritten identity and a solid content structure,
+but there are several concrete issues worth fixing — and the page is missing imagery/charts that
+the design doctrine expects.
+
+## High-impact fixes
+
+1. **Emoji icons render as tofu boxes (`□`) on systems without an emoji font.** Observed in
+   headless Chromium for the hero buttons (📄 / 📧), the hero stat cards (💼 / 🚀), About
+   value cards, Experience company icons, and two Certified cards. Font Awesome is already
+   bundled — replace emoji with inline SVG or Font Awesome icons for consistent rendering.
+2. **Hero subtitle is covered by the script title.** "Senior Web Developer & Solution Architect
+   · AI-Augmented" collides with the descender of the script "Nguyen". Increase spacing or
+   reduce heading overlap (and re-check at 1440 and 390 widths).
+3. **Low contrast in the hero.** White pre-title/subtitle text over the pastel gradient is hard
+   to read. Add a darker translucent scrim behind the hero copy or darken the copy colour.
+4. **Section headings clip under the sticky header and collide with subtitles.** "Skills" is
+   cut off at the top and "Experience"/"Certified" descenders overlap the subtitle. Add
+   `scroll-margin-top` to anchor sections and adjust heading margins/line-height so script
+   descenders clear the subtitle.
+5. **Hero stats show `0+ / 0+ / 0%` before the count-up triggers** (and with reduced motion).
+   Ensure the final values are rendered statically as a fallback and animate from there.
+6. **Mobile:** verified separately; header/menu works, but the same emoji/contrast/spacing
+   issues apply. Re-test after fixes.
+
+## Design enhancements (bigger wins)
+
+- **Add real imagery:** no profile photo is used on the page even though `cv-src/profile.png`
+  exists; use a photo in the hero/About and add real project thumbnails/screenshots for a
+  selected-projects showcase (downloaded locally, never hotlinked).
+- **Add a data graphic:** the skills/domains content is all pill lists; a compact skill chart or
+  experience timeline would satisfy the "images + graphics + a chart" checklist and add visual
+  interest.
+- **Unify the icon system:** some sections use Font Awesome, some use emoji, some cards have
+  none. Pick one family (inline SVG / FA) and apply it consistently.
+- **Contact section feels disconnected:** it drops the handwritten/vibrant style for a plain
+  grey/blue panel; email and GitHub entries truncate with `...`. Give it the same visual
+  language and show full labels (or intentional short labels).
+- **Typography & performance:** body font is Quicksand (overused-generic tendency); consider a
+  more distinctive pairing while keeping Storytella. `handwritten-hero.scss` imports several
+  Google font families (Noto Sans CJK/Arabic, Dancing Script, Permanent Marker) on top of
+  `index.html` and unused `.eot`/`.svg` font files are shipped — trim to the fonts actually
+  used and self-host/limit weights (CSS bundle is ~344 KB).
+- **SEO/social:** `index.html` has title + description but no canonical, Open Graph/Twitter
+  card, `og:image`, or JSON-LD Person schema. Add them (the profile photo can be the social
+  image).
+- **Accessibility/motion polish:** add `aria-hidden` to decorative icons, visible focus
+  styles, and confirm `prefers-reduced-motion` disables the particle/counter/scroll animations
+  (particles stay static and content remains readable).
+
+## Deployment note
+
+Any enhancement should be built (`npm run build`) and deployed to the live site with
+`./deploy.sh` (S3 `tungnd-tech-portfolio` + CloudFront invalidation `E1GCBRGE88KNVB`), then
+verified at https://tungnd.tech.

@@ -1,0 +1,122 @@
+{
+  "brand": {
+    "name": "TungND"
+  },
+  "nav": {
+    "about": "Về Tôi",
+    "experience": "Kinh Nghiệm",
+    "skills": "Kỹ Năng",
+    "domains": "Lĩnh Vực",
+    "certified": "Chứng Chỉ",
+    "contact": "Kết Nối"
+  },
+  "mobile": {
+    "navigation": "Điều hướng",
+    "getInTouch": "Liên hệ"
+  },
+  "languagesTitle": "Ngôn ngữ",
+  "hero": {
+    "preTitle": "Lập trình viên Web Cấp cao & Kiến trúc sư Giải pháp · Tăng tốc cùng AI",
+    "subtitle": "Hơn 7 năm \"chinh chiến\" với PHP và full-stack, tôi xây những nền tảng lớn từ con số 0. Giờ đây, với AI làm cánh tay phải — GitHub Copilot, Cursor và Claude Code — tôi code nhanh hơn, thông minh hơn, tự tay tạo ra các công cụ AI và \"thuần hoá\" prompt để vắt kiệt sức mạnh của những mô hình ngôn ngữ lớn (LLM).",
+    "cvButton": "Xem CV của tôi",
+    "contactButton": "Liên hệ ngay",
+    "yearsExperience": "Năm kinh nghiệm",
+    "projectsCompleted": "Dự án đã hoàn thành",
+    "systemUptime": "Thời gian uptime"
+  },
+  "about": {
+    "title": "Làm quen một chút nhé",
+    "description1": "Tôi là một lập trình viên web năng động và dễ thích nghi, luôn giữ tinh thần lạc quan và một chút hài hước. Tôi kết nối khá tự nhiên với mọi người ở mọi độ tuổi và nền văn hoá, và luôn cố gắng là một người đồng đội đáng tin trong bất kỳ tập thể nào.",
+    "description2": "Tôi kết hợp nền tảng kỹ thuật vững vàng với phong cách làm việc \"AI-first\": mỗi ngày đều song hành cùng GitHub Copilot, Cursor và Claude Code, tự xây những công cụ AI của riêng mình và tối ưu prompt để biến ý tưởng thành sản phẩm chạy thật chỉ trong thời gian ngắn. Tôi luôn tìm kiếm những đội ngũ có tầm nhìn — nơi các nền tảng mở rộng và lối tư duy phát triển sáng tạo cùng AI thật sự được trân trọng.",
+    "solutionOriented": "Tư duy hướng giải pháp",
+    "collaborative": "Tinh thần đồng đội",
+    "innovation": "Đổi mới cùng AI",
+    "crossCultural": "Giao tiếp đa văn hoá"
+  },
+  "experience": {
+    "title": "Hành trình sự nghiệp & những dấu ấn đáng nhớ",
+    "mitsui": {
+      "company": "Mitsui & Co., Ltd",
+      "position": "Kiến trúc sư Giải pháp / Trưởng nhóm Kỹ thuật",
+      "achievement1": "Dẫn dắt nền tảng microservice, giúp tăng 25% mức độ tương tác của người dùng.",
+      "achievement2": "Điều phối hơn 10 đối tác bên ngoài, tiết kiệm 30% số giờ công dự kiến.",
+      "achievement3": "Xây dựng nền tảng toàn diện: mạng xã hội, sàn thương mại điện tử và hệ thống quản lý đơn hàng (OMS).",
+      "achievement4": "Cắt giảm hơn 70% thời gian và chi phí cho các tác vụ lặp đi lặp lại."
+    },
+    "fpt": {
+      "company": "FPT Software",
+      "position": "Trưởng nhóm Kỹ thuật / Lập trình viên Cấp cao",
+      "achievement1": "Đạt 100% mức độ hài lòng của khách hàng trên mọi dự án.",
+      "achievement2": "Bàn giao hơn 5 hệ thống lớn chỉ trong vòng hai năm.",
+      "achievement3": "Nâng năng suất của cả nhóm thêm 20%.",
+      "achievement4": "Điểm CSS luôn đạt 99+/100 ở tất cả dự án."
+    },
+    "nexttech": {
+      "company": "NEXTTECH - Ngân Lượng JSC",
+      "position": "Lập trình viên Cấp cao (Fintech - Cổng thanh toán)",
+      "achievement1": "Phát triển cổng thanh toán bảo mật, xử lý hơn 50.000 giao dịch mỗi ngày.",
+      "achievement2": "Tích hợp đa ngân hàng với tỷ lệ thành công 99,8%.",
+      "achievement3": "Xây hệ thống phát hiện gian lận, giảm 40% tỷ lệ hoàn tiền.",
+      "achievement4": "Tối ưu thời gian phản hồi API xuống dưới 200ms."
+    }
+  },
+  "skills": {
+    "title": "Bộ kỹ năng của tôi",
+    "languages": "Ngôn ngữ lập trình",
+    "frameworks": "Frameworks",
+    "databases": "Cơ sở dữ liệu",
+    "toolsCloud": "Công cụ & Cloud",
+    "aiTools": "AI & Công cụ phát triển",
+    "promptEngineering": "Tối ưu Prompt",
+    "aiToolBuilding": "Xây dựng công cụ AI"
+  },
+  "domains": {
+    "title": "Lĩnh vực & kinh nghiệm theo ngành",
+    "description": "Nhiều năm đưa các hệ thống thực chiến lên production, trong những ngành đòi hỏi độ tin cậy, khả năng mở rộng và bảo mật khắt khe nhất.",
+    "items": {
+      "fintech": {
+        "title": "Fintech & Thanh toán",
+        "description": "Cổng thanh toán, tích hợp đa ngân hàng và phát hiện gian lận — xử lý hàng chục nghìn giao dịch mỗi ngày một cách ổn định."
+      },
+      "ecommerce": {
+        "title": "Thương mại điện tử & Sàn giao dịch",
+        "description": "Sàn giao dịch và nền tảng bán lẻ trực tuyến với danh mục, thanh toán và công cụ cho người bán — sẵn sàng mở rộng quy mô."
+      },
+      "enterprise": {
+        "title": "Doanh nghiệp & OMS",
+        "description": "Hệ thống quản lý đơn hàng và nền tảng microservice doanh nghiệp, giúp tinh gọn những quy trình nghiệp vụ phức tạp."
+      },
+      "social": {
+        "title": "Nền tảng mạng xã hội",
+        "description": "Mạng xã hội và các tính năng cộng đồng được thiết kế để tăng tương tác và tạo nên những kết nối thật sự."
+      },
+      "aiTooling": {
+        "title": "Công cụ AI",
+        "description": "Công cụ AI \"may đo\", tích hợp LLM và quy trình tối ưu prompt giúp tự động hoá công việc và rút ngắn thời gian bàn giao."
+      },
+      "realEstate": {
+        "title": "Bất động sản & PropTech",
+        "description": "Nền tảng đăng tin và công cụ quản lý với tìm kiếm thông minh, đa phương tiện và tự động hoá quy trình."
+      }
+    }
+  },
+  "certifications": {
+    "title": "Học hỏi không ngừng & Chứng chỉ",
+    "awsCloudArchitect": "Kiến trúc sư AWS Cloud",
+    "certifiedPhpDeveloper": "Lập trình viên PHP được chứng nhận",
+    "securityNetworkProfessional": "Chuyên gia An ninh mạng"
+  },
+  "contactSection": {
+    "preTitle": "Sẵn sàng hợp tác?",
+    "title": "Cùng kết nối nhé",
+    "description": "Tôi luôn sẵn lòng trò chuyện về những cơ hội mới, các dự án thú vị, hay đơn giản là \"chém gió\" đôi chút về công nghệ và AI.",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "website": "Website",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "languagesTitle": "Ngôn ngữ",
+    "vietnamese": "Tiếng Việt (bản ngữ)",
+    "english": "Tiếng Anh (TOEIC 804)"
+  }
+}
