@@ -340,7 +340,22 @@
     },
     "tapHint": "Bấm vào node để xem chi tiết",
     "legendFlow": "luồng request / dữ liệu",
-    "legendSupport": "hỗ trợ & công cụ"
+    "legendSupport": "hỗ trợ & công cụ",
+    "edges": {
+      "clientNginx": "HTTPS :443",
+      "certbotNginx": "ACME TLS cert",
+      "nginxFrontend": "GET / · SPA",
+      "nginxBackend": "/api/*",
+      "nginxAi": "/ai/*",
+      "nginxPerf": "/perf/* · /api/omr/*",
+      "backendMysql": "SQL :3306",
+      "backendWorker": "dispatch jobs",
+      "backendMinio": "S3 API :9000",
+      "workerRedis": "queue :6379",
+      "aiRedis": "cache :6379",
+      "aiProviders": "LLM HTTPS"
+    },
+    "closeNode": "Đóng chi tiết node"
   },
   "contactForm": {
     "eyebrow": "Có dự án muốn trao đổi?",

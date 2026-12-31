@@ -65,14 +65,20 @@
                       <path d="M0,0 L10,5 L0,10 z" fill="var(--t-accent, #6b46c1)" />
                     </marker>
                   </defs>
-                  <path
-                    v-for="(edge, index) in edges"
-                    :key="index"
-                    :d="edge.d"
-                    class="flow-edge"
-                    :class="{ 'is-dashed': edge.dashed, 'is-flow': edge.flow }"
-                    marker-end="url(#arch-arrow)"
-                  />
+                  <g v-for="(edge, index) in edges" :key="index">
+                    <path
+                      :d="edge.d"
+                      class="flow-edge"
+                      :class="{ 'is-dashed': edge.dashed }"
+                      marker-end="url(#arch-arrow)"
+                    />
+                    <path
+                      v-if="!edge.dashed"
+                      :d="edge.d"
+                      class="flow-edge-pulse"
+                      :style="{ animationDelay: index * 0.35 + 's' }"
+                    />
+                  </g>
                 </svg>
 
                 <button
@@ -80,10 +86,12 @@
                   :key="node.key"
                   type="button"
                   class="flow-node"
-                  :class="{ 'is-active': selected === node.key }"
+                  :class="{ 'is-active': activeKey === node.key }"
                   :style="nodeStyle(node)"
-                  :aria-pressed="selected === node.key"
-                  @click="selected = node.key"
+                  :aria-pressed="activeKey === node.key"
+                  :aria-expanded="activeKey === node.key"
+                  aria-haspopup="dialog"
+                  @click.stop="openNode(node, $event)"
                 >
                   <span class="flow-node__icon">
                     <i :class="nodes[node.key].icon" aria-hidden="true"></i>
@@ -93,31 +101,17 @@
                     <small>{{ $t(nodes[node.key].subKey) }}</small>
                   </span>
                 </button>
+
+                <span
+                  v-for="(edge, index) in edges"
+                  :key="'label-' + index"
+                  class="flow-edge-label"
+                  :style="edgeLabelStyle(edge)"
+                >
+                  {{ $t(edge.labelKey) }}
+                </span>
               </div>
             </div>
-
-            <Transition name="arch-detail" mode="out-in">
-              <div
-                :key="selected"
-                class="arch-detail"
-                role="region"
-                :aria-label="$t('architecture.detailLabel')"
-              >
-                <div class="arch-detail__head">
-                  <span class="arch-detail__icon">
-                    <i :class="nodes[selected].icon" aria-hidden="true"></i>
-                  </span>
-                  <div>
-                    <h5>{{ $t(nodes[selected].titleKey) }}</h5>
-                    <span class="arch-detail__sub">{{ $t(nodes[selected].subKey) }}</span>
-                  </div>
-                </div>
-                <p>{{ $t(nodes[selected].descKey) }}</p>
-                <div class="arch-detail__stack">
-                  <span v-for="tag in nodes[selected].stack" :key="tag" class="tag">{{ tag }}</span>
-                </div>
-              </div>
-            </Transition>
           </div>
         </div>
       </div>
@@ -144,13 +138,104 @@
         </div>
       </div>
     </div>
+
+    <Teleport to="body">
+      <!-- Desktop: anchored popover beside the clicked node -->
+      <Transition name="node-popover">
+        <div
+          v-if="activeKey && !isMobile"
+          ref="popoverEl"
+          class="node-popover"
+          :class="`is-${popoverPos.placement}`"
+          :style="{ left: popoverPos.left + 'px', top: popoverPos.top + 'px' }"
+          role="dialog"
+          :aria-label="$t(nodes[activeKey].titleKey)"
+          @click.stop
+        >
+          <span
+            class="node-popover__arrow"
+            :style="{ left: popoverPos.arrowLeft + 'px' }"
+            aria-hidden="true"
+          ></span>
+          <button
+            type="button"
+            class="node-popover__close"
+            :aria-label="$t('architecture.closeNode')"
+            @click="closeNode"
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+          <div class="node-popover__head">
+            <span class="node-popover__icon">
+              <i :class="nodes[activeKey].icon" aria-hidden="true"></i>
+            </span>
+            <div>
+              <h5>{{ $t(nodes[activeKey].titleKey) }}</h5>
+              <span class="node-popover__sub">{{ $t(nodes[activeKey].subKey) }}</span>
+            </div>
+          </div>
+          <p>{{ $t(nodes[activeKey].descKey) }}</p>
+          <div class="node-popover__stack">
+            <span v-for="tag in nodes[activeKey].stack" :key="tag" class="tag">{{ tag }}</span>
+          </div>
+        </div>
+      </Transition>
+
+      <!-- Mobile: bottom sheet (easier than an anchored popover on small screens) -->
+      <Transition name="node-sheet">
+        <div
+          v-if="activeKey && isMobile"
+          class="node-sheet-backdrop"
+          data-lenis-prevent
+          @click.self="closeNode"
+        >
+          <div
+            class="node-sheet"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="$t(nodes[activeKey].titleKey)"
+            data-lenis-prevent
+          >
+            <div class="node-sheet__handle" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="node-popover__close"
+              :aria-label="$t('architecture.closeNode')"
+              @click="closeNode"
+            >
+              <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="node-popover__head">
+              <span class="node-popover__icon">
+                <i :class="nodes[activeKey].icon" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h5>{{ $t(nodes[activeKey].titleKey) }}</h5>
+                <span class="node-popover__sub">{{ $t(nodes[activeKey].subKey) }}</span>
+              </div>
+            </div>
+            <p>{{ $t(nodes[activeKey].descKey) }}</p>
+            <div class="node-popover__stack">
+              <span v-for="tag in nodes[activeKey].stack" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount, nextTick } from 'vue'
 
-const selected = ref('backend')
+const VIEW_W = 1120
+const VIEW_H = 570
+
+const activeKey = ref(null)
+const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+const popoverEl = ref(null)
+const popoverPos = reactive({ left: 0, top: 0, placement: 'bottom', arrowLeft: 0 })
+let anchorRect = null
 
 const facts = [
   { value: '17', labelKey: 'architecture.factContainers' },
@@ -158,9 +243,6 @@ const facts = [
   { value: '7', labelKey: 'architecture.factRuntimes' },
   { value: '3', labelKey: 'architecture.factAiProviders' },
 ]
-
-const VIEW_W = 1120
-const VIEW_H = 570
 
 const layout = [
   { key: 'client', x: 452, y: 20, w: 216, h: 58 },
@@ -177,27 +259,81 @@ const layout = [
   { key: 'providers', x: 840, y: 460, w: 240, h: 64 },
 ]
 
+// Orthogonal, labeled connectors — solid = request/data flow, dashed = TLS/support.
 const edges = [
-  // Client -> Nginx
-  { d: 'M560 78 C560 102 470 98 430 122', flow: true },
-  // Certbot -> Nginx (support)
-  { d: 'M640 151 H544', dashed: true },
-  // Nginx -> app services
-  { d: 'M430 180 C430 214 140 204 140 240', flow: true },
-  { d: 'M430 180 C430 208 410 214 410 240', flow: true },
-  { d: 'M430 180 C430 214 680 204 680 240', flow: true },
-  { d: 'M430 180 C470 218 960 198 960 240', flow: true },
-  // Laravel -> data & queue
-  { d: 'M330 304 C220 345 140 370 140 460', flow: true },
-  { d: 'M410 304 V350', flow: true },
-  { d: 'M490 304 C620 365 680 370 680 460', flow: true },
-  // Queue -> Redis
-  { d: 'M410 408 V460', flow: true },
-  // AI -> Redis & AI providers
-  { d: 'M620 304 C520 360 460 390 410 460', flow: true },
-  { d: 'M750 304 C860 350 960 370 960 460', flow: true },
-  // Perf lab support link from Nginx already; dashed relation Perf -> backend? keep separate
-  { d: 'M840 272 C760 284 560 284 520 272', dashed: true },
+  {
+    d: 'M560 78 V100 H430 V122',
+    labelKey: 'architecture.edges.clientNginx',
+    lx: 495,
+    ly: 100,
+  },
+  {
+    d: 'M640 151 H538',
+    dashed: true,
+    labelKey: 'architecture.edges.certbotNginx',
+    lx: 589,
+    ly: 151,
+  },
+  {
+    d: 'M350 180 V212 H140 V240',
+    labelKey: 'architecture.edges.nginxFrontend',
+    lx: 245,
+    ly: 212,
+  },
+  {
+    d: 'M410 180 V240',
+    labelKey: 'architecture.edges.nginxBackend',
+    lx: 452,
+    ly: 210,
+  },
+  {
+    d: 'M470 180 V212 H680 V240',
+    labelKey: 'architecture.edges.nginxAi',
+    lx: 585,
+    ly: 212,
+  },
+  {
+    d: 'M510 180 V196 H960 V240',
+    labelKey: 'architecture.edges.nginxPerf',
+    lx: 770,
+    ly: 196,
+  },
+  {
+    d: 'M340 304 V340 H140 V460',
+    labelKey: 'architecture.edges.backendMysql',
+    lx: 240,
+    ly: 340,
+  },
+  {
+    d: 'M410 304 V350',
+    labelKey: 'architecture.edges.backendWorker',
+    lx: 462,
+    ly: 326,
+  },
+  {
+    d: 'M490 304 V340 H680 V460',
+    labelKey: 'architecture.edges.backendMinio',
+    lx: 585,
+    ly: 340,
+  },
+  {
+    d: 'M410 408 V460',
+    labelKey: 'architecture.edges.workerRedis',
+    lx: 462,
+    ly: 434,
+  },
+  {
+    d: 'M570 272 H550 V430 H410 V460',
+    labelKey: 'architecture.edges.aiRedis',
+    lx: 500,
+    ly: 430,
+  },
+  {
+    d: 'M740 304 V340 H960 V460',
+    labelKey: 'architecture.edges.aiProviders',
+    lx: 850,
+    ly: 340,
+  },
 ]
 
 const nodeStyle = node => ({
@@ -205,6 +341,11 @@ const nodeStyle = node => ({
   top: `${(node.y / VIEW_H) * 100}%`,
   width: `${(node.w / VIEW_W) * 100}%`,
   height: `${(node.h / VIEW_H) * 100}%`,
+})
+
+const edgeLabelStyle = edge => ({
+  left: `${(edge.lx / VIEW_W) * 100}%`,
+  top: `${(edge.ly / VIEW_H) * 100}%`,
 })
 
 const nodes = {
@@ -293,6 +434,93 @@ const nodes = {
     stack: ['Google Gemini', 'OpenAI', 'Groq', 'Health failover', 'Docker secrets'],
   },
 }
+
+const positionPopover = () => {
+  if (isMobile.value || !anchorRect || !popoverEl.value) return
+  const rect = anchorRect
+  const el = popoverEl.value
+  const margin = 12
+  const width = el.offsetWidth
+  const height = el.offsetHeight
+  let left = rect.left + rect.width / 2 - width / 2
+  left = Math.min(Math.max(left, margin), window.innerWidth - width - margin)
+  let top = rect.bottom + 14
+  let placement = 'bottom'
+  if (top + height > window.innerHeight - margin) {
+    top = Math.max(margin, rect.top - height - 14)
+    placement = 'top'
+  }
+  const anchorCenter = rect.left + rect.width / 2
+  const arrowLeft = Math.min(Math.max(anchorCenter - left, 18), width - 18)
+  popoverPos.left = left
+  popoverPos.top = top
+  popoverPos.placement = placement
+  popoverPos.arrowLeft = arrowLeft
+}
+
+const openNode = (node, event) => {
+  if (activeKey.value === node.key) {
+    closeNode()
+    return
+  }
+  activeKey.value = node.key
+  if (!isMobile.value) {
+    anchorRect = event.currentTarget.getBoundingClientRect()
+    nextTick(positionPopover)
+  } else if (typeof window !== 'undefined' && window.__lenis) {
+    // Lock page scroll while the mobile bottom sheet is open
+    window.__lenis.stop()
+  }
+}
+
+const closeNode = () => {
+  activeKey.value = null
+  anchorRect = null
+  if (typeof window !== 'undefined' && window.__lenis) window.__lenis.start()
+}
+
+const onDocumentClick = event => {
+  if (!activeKey.value) return
+  if (isMobile.value) return
+  const target = event.target
+  if (target.closest && (target.closest('.node-popover') || target.closest('.flow-node'))) return
+  closeNode()
+}
+
+const onKeydown = event => {
+  if (event.key === 'Escape' && activeKey.value) closeNode()
+}
+
+const onResize = () => {
+  isMobile.value = window.innerWidth < 768
+  if (activeKey.value) {
+    if (isMobile.value) {
+      anchorRect = null
+    } else {
+      anchorRect = null
+    }
+    // keep open and let node anchor recompute next click; close to avoid stale anchor
+    closeNode()
+  }
+}
+
+const onScroll = () => {
+  if (activeKey.value && !isMobile.value) closeNode()
+}
+
+onMounted(() => {
+  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+  document.addEventListener('click', onDocumentClick)
+  window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('scroll', onScroll, { capture: true })
+  document.removeEventListener('click', onDocumentClick)
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -399,11 +627,11 @@ const nodes = {
 }
 
 .flow-legend__line--flow {
-  border-top-style: dashed;
+  border-top-style: solid;
 }
 
 .flow-legend__line--support {
-  border-top-style: dotted;
+  border-top-style: dashed;
   opacity: 0.65;
 }
 
@@ -428,35 +656,60 @@ const nodes = {
   height: 100%;
   overflow: visible;
   pointer-events: none;
+  z-index: 0;
 }
 
 .flow-edge {
   fill: none;
   stroke: var(--t-accent, #6b46c1);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.85;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+  opacity: 0.9;
 }
 
 .flow-edge.is-dashed {
-  stroke-dasharray: 4 6;
+  stroke-dasharray: 4 5;
   opacity: 0.55;
-  stroke-width: 1.5;
+  stroke-width: 1.4;
 }
 
-.flow-edge.is-flow {
-  stroke-dasharray: 9 7;
-  animation: flowDash 1.3s linear infinite;
+.flow-edge-pulse {
+  fill: none;
+  stroke: var(--t-accent, #6b46c1);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 240;
+  opacity: 0.35;
+  animation: flowPulse 3.4s linear infinite;
 }
 
-@keyframes flowDash {
+@keyframes flowPulse {
   to {
-    stroke-dashoffset: -32;
+    stroke-dashoffset: -250;
   }
+}
+
+.flow-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
+  background: var(--t-surface, rgba(255, 255, 255, 0.96));
+  color: var(--t-muted, #6c757d);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .flow-node {
   position: absolute;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -464,7 +717,7 @@ const nodes = {
   text-align: left;
   border-radius: calc(var(--t-card-radius, 16px) - 6px);
   border: 1px solid var(--t-border, rgba(45, 46, 95, 0.16));
-  background: var(--t-surface-2, rgba(255, 255, 255, 0.9));
+  background: var(--t-surface-2, rgba(255, 255, 255, 0.94));
   color: var(--t-ink, #2d2e5f);
   font-family: var(--t-body, 'Quicksand', sans-serif);
   cursor: pointer;
@@ -481,7 +734,7 @@ const nodes = {
   transform: translateY(-2px);
   border-color: var(--t-accent, #6b46c1);
   box-shadow: 0 8px 18px rgba(45, 46, 95, 0.14);
-  z-index: 2;
+  z-index: 3;
 }
 
 .flow-node:active {
@@ -492,13 +745,13 @@ const nodes = {
   border-color: var(--t-accent, #6b46c1);
   background: var(--t-badge-bg, rgba(107, 70, 193, 0.1));
   box-shadow: 0 0 0 1.5px var(--t-accent, #6b46c1);
-  z-index: 2;
+  z-index: 3;
 }
 
 .flow-node:focus-visible {
   outline: 2px solid var(--t-accent, #6b46c1);
   outline-offset: 2px;
-  z-index: 3;
+  z-index: 4;
 }
 
 .flow-node__icon {
@@ -546,75 +799,190 @@ const nodes = {
   text-overflow: ellipsis;
 }
 
-.arch-detail {
-  margin-top: 1rem;
-  padding: 1.05rem 1.1rem;
-  border-radius: calc(var(--t-card-radius, 18px) - 6px);
-  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.12));
-  background: var(--t-surface-2, rgba(45, 46, 95, 0.04));
+/* Shared popover/sheet content */
+.node-popover,
+.node-sheet {
+  color: var(--t-ink, #2d2e5f);
+  font-family: var(--t-body, 'Quicksand', sans-serif);
 }
 
-.arch-detail__head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
+.node-popover {
+  position: fixed;
+  z-index: 2500;
+  width: min(340px, calc(100vw - 24px));
+  padding: 1rem 1.05rem;
+  border-radius: calc(var(--t-card-radius, 18px) - 4px);
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.14));
+  background: var(--t-surface, #ffffff);
+  box-shadow: 0 22px 54px rgba(15, 10, 35, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-.arch-detail__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
+.node-popover__arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--t-surface, #ffffff);
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.14));
+}
+
+.node-popover.is-bottom .node-popover__arrow {
+  top: -7px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.node-popover.is-top .node-popover__arrow {
+  bottom: -7px;
+  border-left: none;
+  border-top: none;
+}
+
+.node-popover__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.14));
+  background: var(--t-surface-2, rgba(45, 46, 95, 0.05));
+  color: var(--t-ink, #2d2e5f);
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  background: var(--t-accent, #6b46c1);
-  color: var(--t-on-accent, #ffffff);
-  font-size: 1.05rem;
+  font-size: 0.7rem;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.arch-detail h5 {
+.node-popover__close:hover {
+  background: var(--t-accent, #6b46c1);
+  color: var(--t-on-accent, #ffffff);
+}
+
+.node-popover__close:active {
+  transform: scale(0.94);
+}
+
+.node-popover__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  padding-right: 1.6rem;
+}
+
+.node-popover__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--t-accent, #6b46c1);
+  color: var(--t-on-accent, #ffffff);
+  font-size: 0.98rem;
+}
+
+.node-popover__head h5 {
   margin: 0;
   font-family: var(--t-display, 'Quicksand', sans-serif);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   color: var(--t-ink, #2d2e5f);
 }
 
-.arch-detail__sub {
-  font-size: 0.76rem;
+.node-popover__sub {
+  font-size: 0.74rem;
   color: var(--t-muted, #6c757d);
 }
 
-.arch-detail p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 0.75rem;
+.node-popover p,
+.node-sheet p {
+  font-size: 0.86rem;
+  line-height: 1.55;
   color: var(--t-ink-2, #4a4a6a);
+  margin-bottom: 0.7rem;
 }
 
-.arch-detail__stack {
+.node-popover__stack {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
-.arch-detail-enter-active,
-.arch-detail-leave-active {
+.node-popover-enter-active,
+.node-popover-leave-active {
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arch-detail-enter-from {
+.node-popover-enter-from,
+.node-popover-leave-to {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(6px) scale(0.97);
 }
 
-.arch-detail-leave-to {
+/* Mobile bottom sheet */
+.node-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(18, 12, 38, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.node-sheet {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 72vh;
+  overflow-y: auto;
+  padding: 1.4rem 1.2rem 1.5rem;
+  border-radius: 22px 22px 0 0;
+  border: 1px solid var(--t-border, rgba(45, 46, 95, 0.14));
+  border-bottom: none;
+  background: var(--t-surface, #ffffff);
+  box-shadow: 0 -18px 44px rgba(15, 10, 35, 0.32);
+}
+
+.node-sheet__handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--t-border, rgba(45, 46, 95, 0.25));
+  margin: 0 auto 0.9rem;
+}
+
+.node-sheet-enter-active,
+.node-sheet-leave-active {
+  transition: opacity 0.24s ease;
+}
+
+.node-sheet-enter-active .node-sheet,
+.node-sheet-leave-active .node-sheet {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.node-sheet-enter-from,
+.node-sheet-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+}
+
+.node-sheet-enter-from .node-sheet,
+.node-sheet-leave-to .node-sheet {
+  transform: translateY(100%);
 }
 
 .arch-footnote {
@@ -672,13 +1040,18 @@ const nodes = {
   }
 }
 
-html[data-motion='reduced'] .flow-edge.is-flow {
+html[data-motion='reduced'] .flow-edge-pulse {
   animation: none;
+  opacity: 0;
 }
 
 html[data-motion='reduced'] .flow-node,
-html[data-motion='reduced'] .arch-detail-enter-active,
-html[data-motion='reduced'] .arch-detail-leave-active {
-  transition-duration: 0.16s;
+html[data-motion='reduced'] .node-popover-enter-active,
+html[data-motion='reduced'] .node-popover-leave-active,
+html[data-motion='reduced'] .node-sheet-enter-active,
+html[data-motion='reduced'] .node-sheet-leave-active,
+html[data-motion='reduced'] .node-sheet-enter-active .node-sheet,
+html[data-motion='reduced'] .node-sheet-leave-active .node-sheet {
+  transition-duration: 0.18s;
 }
 </style>
