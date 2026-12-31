@@ -389,9 +389,15 @@
 
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="selectedStudy" class="study-modal-backdrop" @click.self="closeStudy">
+      <div
+        v-if="selectedStudy"
+        class="study-modal-backdrop"
+        data-lenis-prevent
+        @click.self="closeStudy"
+      >
       <div
         class="study-modal"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         :aria-label="$t(selectedStudy.titleKey)"
@@ -733,6 +739,9 @@ const openStudy = study => {
   detailLoaded.value = false
   if (detailTimer) clearTimeout(detailTimer)
   if (detailLoadTimer) clearTimeout(detailLoadTimer)
+  // Pause inertial page scrolling while the modal is open so wheel/touch scroll
+  // moves the modal's own overflow content instead of the background page.
+  if (typeof window !== 'undefined' && window.__lenis) window.__lenis.stop()
   detailTimer = setTimeout(() => {
     detailShow.value = true
   }, 380)
@@ -749,6 +758,7 @@ const closeStudy = () => {
   detailLoaded.value = false
   if (detailTimer) clearTimeout(detailTimer)
   if (detailLoadTimer) clearTimeout(detailLoadTimer)
+  if (typeof window !== 'undefined' && window.__lenis) window.__lenis.start()
 }
 
 const faqs = [
@@ -794,7 +804,7 @@ let revealObserver = null
 
 const onGlobalKeydown = event => {
   if (event.key === 'Escape') {
-    if (selectedStudy.value) selectedStudy.value = null
+    if (selectedStudy.value) closeStudy()
   }
 }
 
@@ -858,6 +868,7 @@ onBeforeUnmount(() => {
   if (detailLoadTimer) clearTimeout(detailLoadTimer)
   pendingTimers.forEach(timer => clearTimeout(timer))
   pendingTimers.clear()
+  if (typeof window !== 'undefined' && window.__lenis) window.__lenis.start()
   window.removeEventListener('keydown', onGlobalKeydown)
 })
 </script>
